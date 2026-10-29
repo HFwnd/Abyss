@@ -1,0 +1,13 @@
+character,animation,frame,source,mask,prompt_id,status,notes
+ch01_fei,idle,01,sprites_common/common_00_idle_stand_A01.png,armor+weapon,F-BODY+F-WEAPON,todo,定风格第一帧；确认重甲与大剑轮廓
+ch01_fei,run,01,sprites_common/common_12_run01.png,armor+weapon,F-BODY+F-WEAPON,todo,跑动剪影与披风
+ch01_fei,light_1,03,sprites_attack/attack_01_cobination0103.png,armor+weapon,F-BODY+F-WEAPON,todo,挥剑主帧；确认大剑长度
+ch01_fei,light_3,04,sprites_attack/attack_03_cobination0304.png,armor+weapon,F-BODY+F-WEAPON,todo,大幅挥砍；镜头最宽
+ch01_fei,hurt,01,sprites_damage/damage_01_damage_head.png,armor,F-BODY,todo,受击表情与盔甲完整度
+ch01_fei,block,01,sprites_common/common_31_guard_stand01.png,armor+weapon,F-BODY+F-WEAPON,todo,格挡姿态；盾或剑身格挡二选一
+ch02_ling,idle,01,sprites_common/common_00_idle_stand_A01.png,armor+weapon,L-BODY+L-WEAPON,todo,轻甲与双短剑定风格
+ch02_ling,run,01,sprites_common/common_12_run01.png,armor+weapon,L-BODY+L-WEAPON,todo,轻甲剪影
+ch02_ling,light_1,03,sprites_attack/attack_01_cobination0103.png,armor+weapon,L-BODY+L-WEAPON,todo,右手短剑主帧
+ch02_ling,light_3,04,sprites_attack/attack_03_cobination0304.png,armor+weapon,L-BODY+L-WEAPON,todo,双短剑交叉
+ch02_ling,hurt,01,sprites_damage/damage_01_damage_head.png,armor,L-BODY,todo,受击表情
+ch02_ling,sword_throw,05,special/special_05_through05.png,hand+weapon,L-WEAPON+L-HAND,todo,投剑手部需要重绘

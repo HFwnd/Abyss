@@ -1,0 +1,24 @@
+{
+  "source": "C:\\AAA\\001\\ruin_runners_shaia\\sprites\\skeleton",
+  "output": "C:\\AAA\\GodotLianXi\\Abyss\\art_source\\derived\\skeleton_192x192",
+  "crop_box": [
+    48,
+    64,
+    240,
+    256
+  ],
+  "canvas": [
+    192,
+    192
+  ],
+  "cropped_256": 37,
+  "copied_other_sizes": 48,
+  "skipped_non_png": 0,
+  "source_size_counts": {
+    "(256, 256)": 37,
+    "(32, 32)": 24,
+    "(64, 64)": 24
+  },
+  "clipped_frames": [],
+  "clipped_count": 0
+}

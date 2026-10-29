@@ -1,0 +1,506 @@
+{
+  "generated_by": "tools/build_anim_map.py",
+  "source_set": "Ruin Runners Shaia (picopico256), cropped 192x192",
+  "canvas": {
+    "w": 192,
+    "h": 192,
+    "feet_y": 181,
+    "sprite_offset": [
+      0,
+      -85
+    ]
+  },
+  "characters": {
+    "ch01_fei": {
+      "display_name": "绋",
+      "weapon": "greatsword + block",
+      "animations": {
+        "idle": {
+          "files": [
+            "sprites_common/common_00_idle_stand_A01.png",
+            "sprites_common/common_00_idle_stand_A02.png",
+            "sprites_common/common_00_idle_stand_A03.png",
+            "sprites_common/common_00_idle_stand_A04.png",
+            "sprites_common/common_00_idle_stand_A05.png",
+            "sprites_common/common_00_idle_stand_A06.png",
+            "sprites_common/common_00_idle_stand_A07.png",
+            "sprites_common/common_00_idle_stand_A08.png"
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "run": {
+          "files": [
+            "sprites_common/common_12_run01.png",
+            "sprites_common/common_12_run02.png",
+            "sprites_common/common_12_run03.png",
+            "sprites_common/common_12_run04.png",
+            "sprites_common/common_12_run05.png",
+            "sprites_common/common_12_run06.png"
+          ],
+          "fps": 12,
+          "loop": true
+        },
+        "jump_rise": {
+          "files": [
+            "sprites_common/common_21_jump_begin01.png",
+            "sprites_common/common_21_jump_up01.png",
+            "sprites_common/common_21_jump01.png"
+          ],
+          "fps": 12,
+          "loop": false,
+          "note": "起跳过渡，可在 M0 手感阶段补帧"
+        },
+        "jump_fall": {
+          "files": [
+            "sprites_common/common_21_jump_down01.png",
+            "sprites_common/common_21_jump_down02.png",
+            "sprites_common/common_21_jump_down03.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "dash": {
+          "files": [
+            "sprites_append/common_12_guard_dash01.png",
+            "sprites_append/common_12_guard_dash02.png",
+            "sprites_append/common_12_guard_dash03.png",
+            "sprites_append/common_12_guard_dash04.png",
+            "sprites_append/common_12_guard_dash05.png",
+            "sprites_append/common_12_guard_dash06.png"
+          ],
+          "fps": 15,
+          "loop": false,
+          "note": "盾冲底图；正式版改为普通冲刺"
+        },
+        "light_1": {
+          "files": [
+            "sprites_attack/attack_01_cobination0101.png",
+            "sprites_attack/attack_01_cobination0102.png",
+            "sprites_attack/attack_01_cobination0103.png",
+            "sprites_attack/attack_01_cobination0104.png",
+            "sprites_attack/attack_01_cobination0105.png",
+            "sprites_attack/attack_01_cobination0106.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "light_2": {
+          "files": [
+            "sprites_attack/attack_02_cobination0201.png",
+            "sprites_attack/attack_02_cobination0202.png",
+            "sprites_attack/attack_02_cobination0203.png",
+            "sprites_attack/attack_02_cobination0204.png",
+            "sprites_attack/attack_02_cobination0205.png",
+            "sprites_attack/attack_02_cobination0206.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "light_3": {
+          "files": [
+            "sprites_attack/attack_03_cobination0301.png",
+            "sprites_attack/attack_03_cobination0302.png",
+            "sprites_attack/attack_03_cobination0303.png",
+            "sprites_attack/attack_03_cobination0304.png",
+            "sprites_attack/attack_03_cobination0305.png",
+            "sprites_attack/attack_03_cobination0306.png",
+            "sprites_attack/attack_03_cobination0307.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "air_attack": {
+          "files": [
+            "sprites_attack/attack_21_jump_attack01.png",
+            "sprites_attack/attack_21_jump_attack02.png",
+            "sprites_attack/attack_21_jump_attack03.png",
+            "sprites_attack/attack_21_jump_attack04.png",
+            "sprites_attack/attack_21_jump_attack05.png",
+            "sprites_attack/attack_21_jump_attack06.png",
+            "sprites_attack/attack_21_jump_attack07.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "hurt": {
+          "files": [
+            "sprites_damage/damage_01_damage_head.png",
+            "sprites_damage/damage_02_damage_body.png",
+            "sprites_damage/damage_11_blow_begin01.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "files": [
+            "sprites_damage/damage_11_blow_begin01.png",
+            "sprites_damage/damage_11_blow_begin02.png",
+            "sprites_damage/damage_11_blow_begin03.png",
+            "sprites_damage/damage_11_blow_landing_A01.png",
+            "sprites_damage/damage_11_blow_landing_A02.png",
+            "sprites_damage/damage_11_blow_landing_A03.png",
+            "sprites_damage/damage_11_blow_landing_A04.png",
+            "sprites_damage/damage_11_blow_lying_A01.png"
+          ],
+          "fps": 10,
+          "loop": false,
+          "note": "占位：击飞+落地+躺下；需新画 5–8 帧正式死亡"
+        },
+        "block": {
+          "files": [
+            "sprites_common/common_31_guard_stand01.png",
+            "sprites_common/common_31_guard_stand02.png"
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "heavy": {
+          "files": [
+            "sprites_attack/attack_04_cobination0401.png",
+            "sprites_attack/attack_04_cobination0402.png",
+            "sprites_attack/attack_04_cobination0403.png",
+            "sprites_attack/attack_04_cobination0404.png",
+            "sprites_attack/attack_04_cobination0405.png",
+            "sprites_attack/attack_04_cobination0406.png",
+            "sprites_attack/attack_04_cobination0407.png",
+            "sprites_attack/attack_04_cobination0408.png",
+            "sprites_attack/attack_04_cobination0409.png",
+            "sprites_attack/attack_04_cobination0410.png",
+            "sprites_attack/attack_04_cobination0411.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "charge_slash": {
+          "files": [
+            "special/special_03_circle_slash_01.png",
+            "special/special_03_circle_slash_02.png",
+            "special/special_03_circle_slash_03.png",
+            "special/special_03_circle_slash_04.png",
+            "special/special_03_circle_slash_05.png",
+            "special/special_03_circle_slash_06.png",
+            "special/special_03_circle_slash_07.png",
+            "special/special_03_circle_slash_08.png",
+            "special/special_03_circle_slash_09.png",
+            "special/special_03_circle_slash_10.png",
+            "special/special_03_circle_slash_11.png",
+            "special/special_03_circle_slash_12.png",
+            "special/special_03_circle_slash_13.png",
+            "special/special_03_circle_slash_14.png",
+            "special/special_03_circle_slash_15.png",
+            "special/special_03_circle_slash_16.png",
+            "special/special_03_circle_slash_17.png",
+            "special/special_03_circle_slash_18.png"
+          ],
+          "fps": 14,
+          "loop": false
+        },
+        "dash_attack": {
+          "files": [
+            "sprites_attack/attack_06_run_kick_begin01.png",
+            "sprites_attack/attack_06_run_kick_begin02.png",
+            "sprites_attack/attack_06_run_kick_01.png",
+            "sprites_attack/attack_06_run_kick_02.png",
+            "sprites_attack/attack_06_run_kick_end01.png",
+            "sprites_attack/attack_06_run_kick_end02.png",
+            "sprites_attack/attack_06_run_kick_end03.png",
+            "sprites_attack/attack_06_run_kick_end04.png",
+            "sprites_attack/attack_06_run_kick_end05.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "element_enchant": {
+          "files": [
+            "special/special_06_enchant_01.png",
+            "special/special_06_enchant_02.png",
+            "special/special_06_enchant_03.png",
+            "special/special_06_enchant_04.png",
+            "special/special_06_enchant_05.png",
+            "special/special_06_enchant_06.png"
+          ],
+          "fps": 12,
+          "loop": false,
+          "note": "附魔循环待定"
+        },
+        "element_ray": {
+          "files": [
+            "special/special_07_magic_begin_01.png",
+            "special/special_07_magic_loop_01.png",
+            "special/special_07_magic_loop_02.png",
+            "special/special_07_magic_loop_03.png",
+            "special/special_07_magic_end_01.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "shield": {
+          "files": [
+            "sprites_common/common_31_guard_stand01.png",
+            "sprites_common/common_31_guard_stand02.png"
+          ],
+          "fps": 8,
+          "loop": true,
+          "note": "复用格挡帧；护盾值表现走 VFX 层"
+        },
+        "sacrifice_charge": {
+          "files": [
+            "special/special_11_Ultimate_01.png",
+            "special/special_11_Ultimate_02.png"
+          ],
+          "fps": 8,
+          "loop": false,
+          "note": "占位：蓄力 2 帧，需补帧"
+        },
+        "ultimate_enhanced": {
+          "files": [
+            "special/special_11_Ultimate_01.png",
+            "special/special_11_Ultimate_02.png"
+          ],
+          "fps": 8,
+          "loop": false,
+          "note": "演出层单独做，帧只做身体"
+        }
+      },
+      "missing": [
+        "down_slam",
+        "block_counter",
+        "perfect_block_counter",
+        "element_attack",
+        "enchant_cancel",
+        "summon_book",
+        "fusion_summon"
+      ]
+    },
+    "ch02_ling": {
+      "display_name": "泠",
+      "weapon": "dual short swords + sword_throw",
+      "animations": {
+        "idle": {
+          "files": [
+            "sprites_common/common_00_idle_stand_A01.png",
+            "sprites_common/common_00_idle_stand_A02.png",
+            "sprites_common/common_00_idle_stand_A03.png",
+            "sprites_common/common_00_idle_stand_A04.png",
+            "sprites_common/common_00_idle_stand_A05.png",
+            "sprites_common/common_00_idle_stand_A06.png",
+            "sprites_common/common_00_idle_stand_A07.png",
+            "sprites_common/common_00_idle_stand_A08.png"
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "run": {
+          "files": [
+            "sprites_common/common_12_run01.png",
+            "sprites_common/common_12_run02.png",
+            "sprites_common/common_12_run03.png",
+            "sprites_common/common_12_run04.png",
+            "sprites_common/common_12_run05.png",
+            "sprites_common/common_12_run06.png"
+          ],
+          "fps": 12,
+          "loop": true
+        },
+        "jump_rise": {
+          "files": [
+            "sprites_common/common_21_jump_begin01.png",
+            "sprites_common/common_21_jump_up01.png",
+            "sprites_common/common_21_jump01.png"
+          ],
+          "fps": 12,
+          "loop": false,
+          "note": "起跳过渡，可在 M0 手感阶段补帧"
+        },
+        "jump_fall": {
+          "files": [
+            "sprites_common/common_21_jump_down01.png",
+            "sprites_common/common_21_jump_down02.png",
+            "sprites_common/common_21_jump_down03.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "dash": {
+          "files": [
+            "sprites_append/common_12_guard_dash01.png",
+            "sprites_append/common_12_guard_dash02.png",
+            "sprites_append/common_12_guard_dash03.png",
+            "sprites_append/common_12_guard_dash04.png",
+            "sprites_append/common_12_guard_dash05.png",
+            "sprites_append/common_12_guard_dash06.png"
+          ],
+          "fps": 15,
+          "loop": false,
+          "note": "盾冲底图；正式版改为普通冲刺"
+        },
+        "light_1": {
+          "files": [
+            "sprites_attack/attack_01_cobination0101.png",
+            "sprites_attack/attack_01_cobination0102.png",
+            "sprites_attack/attack_01_cobination0103.png",
+            "sprites_attack/attack_01_cobination0104.png",
+            "sprites_attack/attack_01_cobination0105.png",
+            "sprites_attack/attack_01_cobination0106.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "light_2": {
+          "files": [
+            "sprites_attack/attack_02_cobination0201.png",
+            "sprites_attack/attack_02_cobination0202.png",
+            "sprites_attack/attack_02_cobination0203.png",
+            "sprites_attack/attack_02_cobination0204.png",
+            "sprites_attack/attack_02_cobination0205.png",
+            "sprites_attack/attack_02_cobination0206.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "light_3": {
+          "files": [
+            "sprites_attack/attack_03_cobination0301.png",
+            "sprites_attack/attack_03_cobination0302.png",
+            "sprites_attack/attack_03_cobination0303.png",
+            "sprites_attack/attack_03_cobination0304.png",
+            "sprites_attack/attack_03_cobination0305.png",
+            "sprites_attack/attack_03_cobination0306.png",
+            "sprites_attack/attack_03_cobination0307.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "air_attack": {
+          "files": [
+            "sprites_attack/attack_21_jump_attack01.png",
+            "sprites_attack/attack_21_jump_attack02.png",
+            "sprites_attack/attack_21_jump_attack03.png",
+            "sprites_attack/attack_21_jump_attack04.png",
+            "sprites_attack/attack_21_jump_attack05.png",
+            "sprites_attack/attack_21_jump_attack06.png",
+            "sprites_attack/attack_21_jump_attack07.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "hurt": {
+          "files": [
+            "sprites_damage/damage_01_damage_head.png",
+            "sprites_damage/damage_02_damage_body.png",
+            "sprites_damage/damage_11_blow_begin01.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "files": [
+            "sprites_damage/damage_11_blow_begin01.png",
+            "sprites_damage/damage_11_blow_begin02.png",
+            "sprites_damage/damage_11_blow_begin03.png",
+            "sprites_damage/damage_11_blow_landing_A01.png",
+            "sprites_damage/damage_11_blow_landing_A02.png",
+            "sprites_damage/damage_11_blow_landing_A03.png",
+            "sprites_damage/damage_11_blow_landing_A04.png",
+            "sprites_damage/damage_11_blow_lying_A01.png"
+          ],
+          "fps": 10,
+          "loop": false,
+          "note": "占位：击飞+落地+躺下；需新画 5–8 帧正式死亡"
+        },
+        "heavy": {
+          "files": [
+            "sprites_attack/attack_04_cobination0401.png",
+            "sprites_attack/attack_04_cobination0402.png",
+            "sprites_attack/attack_04_cobination0403.png",
+            "sprites_attack/attack_04_cobination0404.png",
+            "sprites_attack/attack_04_cobination0405.png",
+            "sprites_attack/attack_04_cobination0406.png",
+            "sprites_attack/attack_04_cobination0407.png",
+            "sprites_attack/attack_04_cobination0408.png",
+            "sprites_attack/attack_04_cobination0409.png",
+            "sprites_attack/attack_04_cobination0410.png",
+            "sprites_attack/attack_04_cobination0411.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "dash_attack": {
+          "files": [
+            "sprites_attack/attack_06_run_kick_begin01.png",
+            "sprites_attack/attack_06_run_kick_begin02.png",
+            "sprites_attack/attack_06_run_kick_01.png",
+            "sprites_attack/attack_06_run_kick_02.png",
+            "sprites_attack/attack_06_run_kick_end01.png",
+            "sprites_attack/attack_06_run_kick_end02.png",
+            "sprites_attack/attack_06_run_kick_end03.png",
+            "sprites_attack/attack_06_run_kick_end04.png",
+            "sprites_attack/attack_06_run_kick_end05.png"
+          ],
+          "fps": 15,
+          "loop": false
+        },
+        "element_enchant": {
+          "files": [
+            "special/special_06_enchant_01.png",
+            "special/special_06_enchant_02.png",
+            "special/special_06_enchant_03.png",
+            "special/special_06_enchant_04.png",
+            "special/special_06_enchant_05.png",
+            "special/special_06_enchant_06.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "element_ray": {
+          "files": [
+            "special/special_07_magic_begin_01.png",
+            "special/special_07_magic_loop_01.png",
+            "special/special_07_magic_loop_02.png",
+            "special/special_07_magic_loop_03.png",
+            "special/special_07_magic_end_01.png"
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "sword_throw": {
+          "files": [
+            "special/special_05_through01.png",
+            "special/special_05_through02.png",
+            "special/special_05_through03.png",
+            "special/special_05_through04.png",
+            "special/special_05_through05.png",
+            "special/special_05_through06.png",
+            "special/special_05_through07.png",
+            "special/special_05_through08.png",
+            "special/special_05_through09.png",
+            "special/special_05_through10.png",
+            "special/special_05_through11.png",
+            "special/special_05_through12.png"
+          ],
+          "fps": 14,
+          "loop": false,
+          "note": "占位：贯穿冲刺帧，投剑需重绘手部"
+        },
+        "ultimate_enhanced": {
+          "files": [
+            "special/special_11_Ultimate_01.png",
+            "special/special_11_Ultimate_02.png"
+          ],
+          "fps": 8,
+          "loop": false,
+          "note": "演出层单独做"
+        }
+      },
+      "missing": [
+        "block / block_counter / perfect_block_counter（泠不拥有）",
+        "down_slam",
+        "element_attack",
+        "enchant_cancel",
+        "summon_book",
+        "fusion_summon"
+      ]
+    }
+  }
+}

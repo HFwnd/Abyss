@@ -1,0 +1,367 @@
+{
+  "source": "C:\\AAA\\001\\ruin_runners_shaia\\sprites\\shaia",
+  "output": "C:\\AAA\\GodotLianXi\\Abyss\\art_source\\derived\\shaia_192x192",
+  "crop_box": [
+    36,
+    64,
+    228,
+    256
+  ],
+  "canvas": [
+    192,
+    192
+  ],
+  "cropped_256": 283,
+  "copied_other_sizes": 21,
+  "skipped_non_png": 2,
+  "source_size_counts": {
+    "(256, 256)": 283,
+    "(64, 64)": 9,
+    "(256, 320)": 10,
+    "(1280, 1376)": 1,
+    "(1280, 1088)": 1
+  },
+  "clipped_frames": [
+    {
+      "file": "misc/misc_02_search_02.png",
+      "bbox": [
+        74,
+        35,
+        210,
+        250
+      ],
+      "overflow_px": 29
+    },
+    {
+      "file": "misc/misc_02_search_03.png",
+      "bbox": [
+        75,
+        35,
+        210,
+        250
+      ],
+      "overflow_px": 29
+    },
+    {
+      "file": "misc/misc_02_search_04.png",
+      "bbox": [
+        75,
+        35,
+        210,
+        250
+      ],
+      "overflow_px": 29
+    },
+    {
+      "file": "misc/misc_08_camp_01.png",
+      "bbox": [
+        26,
+        185,
+        167,
+        253
+      ],
+      "overflow_px": 10
+    },
+    {
+      "file": "misc/misc_08_camp_02.png",
+      "bbox": [
+        26,
+        185,
+        167,
+        253
+      ],
+      "overflow_px": 10
+    },
+    {
+      "file": "misc/misc_08_camp_03.png",
+      "bbox": [
+        26,
+        185,
+        167,
+        253
+      ],
+      "overflow_px": 10
+    },
+    {
+      "file": "misc/misc_08_camp_04.png",
+      "bbox": [
+        26,
+        185,
+        167,
+        253
+      ],
+      "overflow_px": 10
+    },
+    {
+      "file": "special/special_02_rising_begin_03.png",
+      "bbox": [
+        107,
+        138,
+        243,
+        247
+      ],
+      "overflow_px": 15
+    },
+    {
+      "file": "special/special_03_circle_slash_04.png",
+      "bbox": [
+        87,
+        142,
+        252,
+        249
+      ],
+      "overflow_px": 24
+    },
+    {
+      "file": "special/special_03_circle_slash_05.png",
+      "bbox": [
+        32,
+        152,
+        239,
+        250
+      ],
+      "overflow_px": 15
+    },
+    {
+      "file": "special/special_03_circle_slash_06.png",
+      "bbox": [
+        9,
+        151,
+        239,
+        250
+      ],
+      "overflow_px": 38
+    },
+    {
+      "file": "special/special_03_circle_slash_07.png",
+      "bbox": [
+        9,
+        151,
+        197,
+        250
+      ],
+      "overflow_px": 27
+    },
+    {
+      "file": "special/special_03_circle_slash_08.png",
+      "bbox": [
+        17,
+        151,
+        182,
+        250
+      ],
+      "overflow_px": 19
+    },
+    {
+      "file": "special/special_03_circle_slash_09.png",
+      "bbox": [
+        18,
+        151,
+        204,
+        250
+      ],
+      "overflow_px": 18
+    },
+    {
+      "file": "special/special_03_circle_slash_10.png",
+      "bbox": [
+        29,
+        151,
+        243,
+        250
+      ],
+      "overflow_px": 22
+    },
+    {
+      "file": "special/special_03_circle_slash_11.png",
+      "bbox": [
+        50,
+        151,
+        247,
+        250
+      ],
+      "overflow_px": 19
+    },
+    {
+      "file": "special/special_03_circle_slash_12.png",
+      "bbox": [
+        50,
+        151,
+        247,
+        250
+      ],
+      "overflow_px": 19
+    },
+    {
+      "file": "special/special_03_circle_slash_13.png",
+      "bbox": [
+        42,
+        151,
+        247,
+        250
+      ],
+      "overflow_px": 19
+    },
+    {
+      "file": "special/special_03_circle_slash_14.png",
+      "bbox": [
+        16,
+        151,
+        247,
+        250
+      ],
+      "overflow_px": 39
+    },
+    {
+      "file": "special/special_03_circle_slash_15.png",
+      "bbox": [
+        17,
+        140,
+        181,
+        250
+      ],
+      "overflow_px": 19
+    },
+    {
+      "file": "special/special_03_circle_slash_16.png",
+      "bbox": [
+        18,
+        140,
+        189,
+        250
+      ],
+      "overflow_px": 18
+    },
+    {
+      "file": "sprites_attack/attack_01_cobination0102.png",
+      "bbox": [
+        79,
+        125,
+        236,
+        244
+      ],
+      "overflow_px": 8
+    },
+    {
+      "file": "sprites_attack/attack_01_cobination0103.png",
+      "bbox": [
+        89,
+        141,
+        234,
+        244
+      ],
+      "overflow_px": 6
+    },
+    {
+      "file": "sprites_attack/attack_02_cobination0202.png",
+      "bbox": [
+        84,
+        148,
+        232,
+        246
+      ],
+      "overflow_px": 4
+    },
+    {
+      "file": "sprites_attack/attack_03_cobination0303.png",
+      "bbox": [
+        85,
+        133,
+        256,
+        243
+      ],
+      "overflow_px": 28
+    },
+    {
+      "file": "sprites_attack/attack_03_cobination0304.png",
+      "bbox": [
+        85,
+        139,
+        256,
+        243
+      ],
+      "overflow_px": 28
+    },
+    {
+      "file": "sprites_attack/attack_03_cobination0305.png",
+      "bbox": [
+        85,
+        144,
+        256,
+        243
+      ],
+      "overflow_px": 28
+    },
+    {
+      "file": "sprites_attack/attack_04_cobination0404.png",
+      "bbox": [
+        81,
+        142,
+        244,
+        249
+      ],
+      "overflow_px": 16
+    },
+    {
+      "file": "sprites_attack/attack_11_crounch_attack0106.png",
+      "bbox": [
+        13,
+        185,
+        96,
+        254
+      ],
+      "overflow_px": 23
+    },
+    {
+      "file": "sprites_damage/damage_11_blow_landing_A03.png",
+      "bbox": [
+        30,
+        213,
+        195,
+        253
+      ],
+      "overflow_px": 6
+    },
+    {
+      "file": "sprites_damage/damage_11_blow_landing_A04.png",
+      "bbox": [
+        30,
+        219,
+        198,
+        254
+      ],
+      "overflow_px": 6
+    },
+    {
+      "file": "sprites_damage/damage_11_blow_lying_A01.png",
+      "bbox": [
+        30,
+        218,
+        198,
+        253
+      ],
+      "overflow_px": 6
+    },
+    {
+      "file": "sprites_damage/damage_12_blow_landing_B04.png",
+      "bbox": [
+        30,
+        226,
+        202,
+        255
+      ],
+      "overflow_px": 6
+    },
+    {
+      "file": "sprites_damage/damage_12_blow_lying_B01.png",
+      "bbox": [
+        30,
+        224,
+        200,
+        255
+      ],
+      "overflow_px": 6
+    }
+  ],
+  "clipped_count": 34
+}
