@@ -18,7 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 SRC_ROOT = REPO / "art_source" / "derived" / "shaia_192x192"
 KEYFRAME_CSV = REPO / "art_source" / "derived" / "ai_keyframes.csv"
 
