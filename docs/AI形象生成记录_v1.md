@@ -110,7 +110,9 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 
 ---
 
-## 6. 384 × 384 画布修订（2026-11-04 追加）
+## 6. 384 × 384 画布修订（2026-11-04 追加，已废弃）
+
+> 本节 384 版本已于 2026-11-07 清理删除，只保留规格与决策记录，不再作为交付物。
 
 用户修正规格：**画布 384 × 384，人物本体高 192 px，泠比绋矮一点**。已按此重排选定三视图，不重新生成。
 
@@ -174,30 +176,30 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 
 | 角色 | 视图 | 文件 |
 |---|---|---|
-| 绋 | 侧面 | `art_source/concept/concept_fei_v02_qwen_03_256.png` |
-| 绋 | 正面 | `art_source/concept/concept_fei_front_b_256.png` |
-| 绋 | 背面 | `art_source/concept/concept_fei_back_256.png` |
-| 泠 | 侧面 | `art_source/concept/concept_ling_v01_qwen_03_256.png` |
-| 泠 | 正面 | `art_source/concept/concept_ling_front_b_256.png` |
-| 泠 | 背面 | `art_source/concept/concept_ling_back_256.png` |
+| 绋 | 侧面 | `art_source/concept/final/ch01_fei_concept_side_256.png` |
+| 绋 | 正面 | `art_source/concept/final/ch01_fei_concept_front_256.png` |
+| 绋 | 背面 | `art_source/concept/final/ch01_fei_concept_back_256.png` |
+| 泠 | 侧面 | `art_source/concept/final/ch02_ling_concept_side_256.png` |
+| 泠 | 正面 | `art_source/concept/final/ch02_ling_concept_front_256.png` |
+| 泠 | 背面 | `art_source/concept/final/ch02_ling_concept_back_256.png` |
 
 对照表：
 
-- 绋：`art_source/concept/turnaround_fei_v02_256.png`
-- 泠：`art_source/concept/turnaround_ling_v01_256.png`
+- 绋：`art_source/concept/final/review/turnaround_fei_256_clean.png`
+- 泠：`art_source/concept/final/review/turnaround_ling_256_clean.png`
 - 同基线身高对比：`art_source/concept/height_compare_256.png`
 - 两人六视图总览：`art_source/concept/concept_sheet_256.png`
 - 落点参数：`art_source/concept/port_256_manifest.csv`
 
 ### 7.3 说明
 
-- §6 的 384 × 384 版本保留作中间产物，不再作为最终规格；以本节 256 为准。
+- §6 的 384 × 384 版本已随清理删除，只保留规格记录；最终以 §7 / §8 的 256 定稿为准。
 - 384 与 256 的差别只在画布和落点，人物本体缩放一致，都是 LANCZOS 从概念图降采样。
 - 正式像素帧仍需按 2 px 块重画；这一版是尺寸、基线和锚点对齐稿。
 
 ### 7.4 2px 块化试稿
 
-- 文件：`pixel_test_fei_256.png`、`pixel_test_ling_256.png`，对照 `pixel_test_preview.png`。
+- 试稿文件已在 2026-11-07 清理中删除，方法留档（256→128→24 色→2× NEAREST）。
 - 方法：256 → 128（LANCZOS）→ 24 色量化 → 2× NEAREST，得到 2 px 块。
 - 结论：甲片、红腰带、巨剑和围巾的色块成立；但脸部和眼睛被压糊，泠的脸甚至糊成一块。只能作方向验证，不能当正式帧。正式 256 像素帧需要保留头部细节，或按 2 px 块手绘。
 
@@ -217,18 +219,18 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 
 | 角色 | 视图 | 清理稿 |
 |---|---|---|
-| 绋 | 侧面 | `art_source/concept/concept_fei_v02_qwen_03_256_clean.png` |
-| 绋 | 正面 | `art_source/concept/concept_fei_front_b_256_clean.png` |
-| 绋 | 背面 | `art_source/concept/concept_fei_back_256_clean.png` |
-| 泠 | 侧面 | `art_source/concept/concept_ling_v01_qwen_03_256_clean.png` |
-| 泠 | 正面 | `art_source/concept/concept_ling_front_b_256_clean.png` |
-| 泠 | 背面 | `art_source/concept/concept_ling_back_256_clean.png` |
+| 绋 | 侧面 | `art_source/concept/final/ch01_fei_concept_side_256.png` |
+| 绋 | 正面 | `art_source/concept/final/ch01_fei_concept_front_256.png` |
+| 绋 | 背面 | `art_source/concept/final/ch01_fei_concept_back_256.png` |
+| 泠 | 侧面 | `art_source/concept/final/ch02_ling_concept_side_256.png` |
+| 泠 | 正面 | `art_source/concept/final/ch02_ling_concept_front_256.png` |
+| 泠 | 背面 | `art_source/concept/final/ch02_ling_concept_back_256.png` |
 
 对照表：
 
-- 绋：`art_source/concept/turnaround_fei_v02_256_clean.png`
-- 泠：`art_source/concept/turnaround_ling_v01_256_clean.png`
-- 两人六视图：`art_source/concept/concept_sheet_256_clean.png`
+- 绋：`art_source/concept/final/review/turnaround_fei_256_clean.png`
+- 泠：`art_source/concept/final/review/turnaround_ling_256_clean.png`
+- 两人六视图：`art_source/concept/final/review/concept_sheet_256_clean.png`
 
 ### 8.3 结果与限制
 
