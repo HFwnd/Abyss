@@ -1,0 +1,7 @@
+﻿file,source,character,view,canvas,target_height,source_body_height,scale,anchor_x,baseline_y,paste_x,paste_y,clean_colors
+final/ch01_fei_concept_side_256.png,concept_fei_v02_qwen_03.png,绋,side,256x256,192,1189,0.1615,132,245,68,44,32
+final/ch01_fei_concept_front_256.png,concept_fei_front_b.png,绋,front,256x256,192,1073,0.1789,132,245,61,42,32
+final/ch01_fei_concept_back_256.png,concept_fei_back.png,绋,back,256x256,192,1067,0.1799,132,245,60,41,31
+final/ch02_ling_concept_side_256.png,concept_ling_v01_qwen_03.png,泠,side,256x256,184,1267,0.1452,132,245,69,55,32
+final/ch02_ling_concept_front_256.png,concept_ling_front_b.png,泠,front,256x256,184,1156,0.1592,132,245,68,55,32
+final/ch02_ling_concept_back_256.png,concept_ling_back.png,泠,back,256x256,184,1147,0.1604,132,245,67,54,32

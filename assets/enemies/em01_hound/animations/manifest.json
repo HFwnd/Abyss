@@ -1,0 +1,57 @@
+{
+  "character": "em01_hound",
+  "display_name": "深渊猎犬（M0 占位：skeleton）",
+  "canvas": [
+    192,
+    192
+  ],
+  "feet_y": 181,
+  "source": "Ruin Runners skeleton (picopico256), art_source/derived/skeleton_192x192",
+  "placeholder": false,
+  "animations": {
+    "idle": {
+      "fps": 6,
+      "loop": true,
+      "files": [
+        "em01_hound_idle_01.png"
+      ]
+    },
+    "move": {
+      "fps": 12,
+      "loop": true,
+      "files": [
+        "em01_hound_move_01.png"
+      ]
+    },
+    "telegraph": {
+      "fps": 10,
+      "loop": false,
+      "files": [
+        "em01_hound_telegraph_01.png"
+      ]
+    },
+    "attack": {
+      "fps": 15,
+      "loop": false,
+      "files": [
+        "em01_hound_attack_01.png"
+      ]
+    },
+    "hurt": {
+      "fps": 12,
+      "loop": false,
+      "files": [
+        "em01_hound_hurt_01.png"
+      ]
+    },
+    "death": {
+      "fps": 10,
+      "loop": false,
+      "files": [
+        "em01_hound_death_01.png"
+      ]
+    }
+  },
+  "note": "M0: idle/move/attack/telegraph/hurt/death 为 ComfyUI AI v01；其余占位待补。",
+  "ai_generated": true
+}

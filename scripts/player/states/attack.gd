@@ -1,0 +1,119 @@
+extends State
+
+var data: AttackData
+var frame_accum := 0.0
+var hitbox_on := false
+var buffered: StringName = &""
+
+
+func enter(msg := {}) -> void:
+	var id: StringName = msg.get("id", &"light_1")
+	data = player.attack_set.get_attack(id)
+	if data == null:
+		state_machine.change_state(&"Idle")
+		return
+
+	player.current_attack = data
+	player.hitbox.deactivate()
+	player.velocity.x = 0.0
+	if data.slam_speed > 0.0:
+		player.velocity.y = data.slam_speed
+	if not player.is_on_floor() and (data.id == &"air_attack" or data.id == &"down_slam"):
+		player.air_attack_available = false
+	frame_accum = 0.0
+	hitbox_on = false
+	buffered = &""
+	player.play_anim(data.animation, true)
+	player.sprite.frame = 0
+
+
+func exit() -> void:
+	player.hitbox.deactivate()
+	player.current_attack = null
+
+
+func physics_update(delta: float) -> void:
+	frame_accum += delta * 60.0
+	var frame := int(frame_accum)
+	var startup := data.startup_frames
+	var active_end := startup + data.active_frames
+	var total := data.total_frames()
+
+	# 横向位移：启动帧内匀速前冲；否则按攻击移速比例跟随输入。
+	if frame < startup and data.lunge_distance > 0.0:
+		var lunge_time := maxf(float(startup) / 60.0, 0.001)
+		player.velocity.x = player.facing * data.lunge_distance / lunge_time
+	elif data.attack_move_ratio > 0.0:
+		var axis: float = player.input_axis()
+		player.velocity.x = move_toward(
+			player.velocity.x,
+			axis * player.movement.run_speed * data.attack_move_ratio,
+			player.movement.acceleration * delta
+		)
+	else:
+		player.velocity.x = move_toward(player.velocity.x, 0.0, player.movement.deceleration * delta)
+
+	if player.is_on_floor():
+		player.apply_gravity(delta)
+	elif data.slam_speed > 0.0:
+		player.velocity.y = data.slam_speed
+	elif data.hover_in_air:
+		player.velocity.y = 0.0
+	else:
+		player.apply_gravity(delta, data.air_gravity_scale)
+
+	# 判定盒
+	if frame >= startup and frame < active_end:
+		if not hitbox_on:
+			player.hitbox.activate(data, player.facing, player.attack_power)
+			var arc_y := -18.0 if data.id == &"crouch_attack" else -52.0
+			CombatFeedback.attack_arc(
+				player.get_parent(),
+				player.global_position + Vector2(player.facing * 70.0, arc_y),
+				player.facing,
+				data.attack_kind
+			)
+			hitbox_on = true
+	elif hitbox_on:
+		player.hitbox.deactivate()
+		hitbox_on = false
+
+	# 输入缓存
+	if player.attack_buffer > 0.0:
+		buffered = &"light"
+	elif player.heavy_buffer > 0.0:
+		buffered = &"heavy"
+
+	# 冲刺取消
+	if frame >= startup and player.wants_dash():
+		state_machine.change_state(&"Dash")
+		return
+
+	# 连段 / 重击取消
+	if data.cancel_frame > 0 and frame >= data.cancel_frame and buffered != &"":
+		if buffered == &"light" and data.next_attack != &"":
+			if player.consume_light():
+				# 连段衔接时允许转向：按住另一方向再按 A，下一段朝新方向出。
+				var turn_axis: float = player.input_axis()
+				if absf(turn_axis) > 0.01:
+					player.facing = 1 if turn_axis > 0.0 else -1
+				state_machine.change_state(&"Attack", {"id": data.next_attack})
+				return
+		elif buffered == &"heavy":
+			if player.consume_heavy():
+				state_machine.change_state(&"Attack", {"id": &"heavy"})
+				return
+
+	# 空中攻击与下劈可被二段跳取消
+	if not player.is_on_floor() and player.jump_buffer > 0.0 and player.can_double_jump():
+		player.consume_jump_buffer()
+		player.do_double_jump()
+		state_machine.change_state(&"JumpRise")
+		return
+
+	if frame >= total:
+		player.hitbox.deactivate()
+		if player.is_on_floor():
+			state_machine.change_state(&"Idle")
+		else:
+			state_machine.change_state(&"JumpFall")

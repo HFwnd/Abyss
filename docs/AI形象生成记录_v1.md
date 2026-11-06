@@ -1,0 +1,237 @@
+# AI 形象生成记录 v1
+
+| 项 | 内容 |
+|---|---|
+| 日期 | 2026-11-04 |
+| 工具 | 本地 ComfyUI 0.43.1 + Qwen-Image 2.1（int8） |
+| 输入依据 | `docs/AI形象提示词_v1.md`；`docs/主角形象设定_v1.md` |
+| 产出 | 绋 / 泠 各 3 张侧面候选 + 2 张正面候选 + 1 张背面；选定 6 张组成三视图 |
+| 机器记录 | `art_source/concept/generation_manifest.csv`（含种子、提示词、参考图） |
+| 状态 | 生成完成，未替换旧基线；风格方向待拍板 |
+
+---
+
+## 0. 为什么用 Qwen-Image 2.1
+
+本地可用模型里：
+
+- `waiIllustriousSDXL_v170.safetensors`：SDXL 动漫底模，出图快，但像素风和暗色重甲的控制力弱于 Qwen-Image。
+- `anima-base-v1.0` / `moss_image_sft`：偏动漫插画，适合二次元角色，但对「巨剑、重甲、像素颗粒」的约束不如 Qwen-Image 稳。
+- `qwen_image_2.1_int8_convrot`：对英文长提示词、颜色、构图和「保持同一角色」的编辑指令服从度最好；本轮先跑通，效果达到可用。
+
+最终参数：
+
+```
+UNET      qwen_image_2.1_int8_convrot.safetensors
+CLIP      qwen3vl_8b_int8_convrot.safetensors（type=qwen_image）
+VAE       qwen_image_2.1_vae_bf16.safetensors
+Cache     QwenImage21Cache（device=auto, dtype=default）
+采样      euler / simple, 25 steps, cfg 1.0, denoise 1.0
+尺寸      896 × 1344（2:3）
+```
+
+文生图用 `EmptyLatentImage`；转正面 / 背面用 Qwen-Image-Edit 的参考图输入，参考图固定为选定的侧面图，保证发型、甲型、配色和武器不变。
+
+---
+
+## 1. 选定结果
+
+### 绋 · v02
+
+| 视图 | 文件 | 种子 | 说明 |
+|---|---|---|---|
+| 侧面（基准） | `art_source/concept/concept_fei_v02_qwen_03.png` | 41003 | 纯侧视，高盘发髻、宽肩、深灰钢甲、红腰带、巨剑低垂；剪影最干净 |
+| 正面 | `art_source/concept/concept_fei_front_b.png` | 51003 | 右手握剑垂在身体右侧，避免剑挡在身体正前方 |
+| 背面 | `art_source/concept/concept_fei_back.png` | 51002 | 背面发髻、红腰带垂片、巨剑位置保持一致 |
+
+三视图合成：`art_source/concept/turnaround_fei_v02.png`
+
+### 泠 · v01
+
+| 视图 | 文件 | 种子 | 说明 |
+|---|---|---|---|
+| 侧面（基准） | `art_source/concept/concept_ling_v01_qwen_03.png` | 42003 | 齐耳蓝黑短发、冷蓝短围巾两条短尾、双短剑在腰后交叉 |
+| 正面 | `art_source/concept/concept_ling_front_b.png` | 52003 | 双剑在左右腰侧各露一个剑柄，避免全挂在一侧 |
+| 背面 | `art_source/concept/concept_ling_back.png` | 52002 | 双剑交叉在腰后清晰可见，围巾绕颈 |
+
+三视图合成：`art_source/concept/turnaround_ling_v01.png`
+
+候选总览：`art_source/concept/concept_candidates_v1.png`
+
+---
+
+## 2. 与旧基线的关系
+
+旧文件未覆盖：
+
+- `art_source/concept/front_fei_v01.png`：黑白红极简块面风的正面图，来自之前的生成 / 编辑流程。
+- `art_source/concept/front_ling_v01.png`、`weapon_fei_v01.png`、`weapon_ling_v01.png`：同一流程拆出的正 / 背面与武器层。
+- 原先的 `concept_fei_v01.png` 在写作时已不在目录里（并行流程可能移走或替换），同源正视图保留在 `front_fei_v01.png`，所以旧风格仍有据可查。
+
+本轮 v02 / v01 是**另一套风格**：完整暗色奇幻像素立绘，保留 2 px 块和 1 px 描边，但比旧基线多了金属明暗与甲片层次。两套都留着，等拍板后再决定哪套进 `主角形象设定_v1.md` 的基线。
+
+差异点：
+
+| 项 | 旧基线 v01 | 本轮 Qwen v02 / v01 |
+|---|---|---|
+| 画面 | 黑白 + 红，纯色块 | 深灰钢甲 + 暗红，带金属明暗 |
+| 绋的红色 | 前摆 + 袖 + 剑刃大面积 | 腰带 + 剑身血槽，红色面积更小 |
+| 泠的围巾 | 单块蓝色三角 | 绕颈一圈 + 两条短尾 |
+| 泠的双剑 | 大腿外侧挂载 | 腰后交叉 |
+| 用途 | 像素拆件、快速改色 | 形象定稿、三视图、参考板 |
+
+---
+
+## 3. 观察到的问题
+
+1. **Qwen-Image 2.1 的侧视图偏 3/4**：绋的候选 01 / 02 带一点正面角度，候选 03 最接近纯侧视。如果后续要严格侧视，需要在提示词里加强 `pure side profile`，或直接用参考图编辑。
+2. **正面 / 背面的一致性靠参考图**：转面会轻微改变甲片分块和剑的长度，三视图不是像素级严格对齐，只能作为造型参考，不能直接当逐帧素材。
+3. **泠的双剑位置最不稳定**：正面候选 A 把双剑都放在左侧，候选 B 才做到左右各露一个剑柄；背面最稳。后续做像素帧时以背面和侧面为准。
+4. **泠的围巾偏亮**：正面 / 背面的蓝色比设定的 `#3F7FA3` 更饱和，进像素阶段要压回色板。
+5. **绋的剑刃红色偏宽**：目前像一条红色刃带，设定要的是「一条红色血槽线」；进像素阶段要收窄。
+6. **两人都带了一点 3/4 视角的鼻子阴影**：像素阶段只保留眼睛和嘴，鼻子阴影要去掉。
+
+---
+
+## 4. 下一步
+
+1. 拍板风格：旧基线（黑白红极简）还是本轮 Qwen 像素立绘；或者以本轮为准，旧基线只留作拆件参考。
+2. 若本轮通过，把选定图写进 `主角形象设定_v1.md` 的基线，并更新色板核对。
+3. 已完成一次 192 × 192 侧视快速检查：`check_fei_side_192.png`、`check_ling_side_192.png`，4× 预览见 `readability_192_check.png`。绋的发髻、红腰带、巨剑可读；泠的围巾可读，但双剑在 192 下偏细，正式像素帧要把剑身加粗 1–2 px。
+4. 通过后再进 `tools/gen_ai_keyframes.py` 的逐帧改造；当前这 6 张只解决「长什么样」，不解决「怎么动」。
+
+---
+
+## 5. 复现方式
+
+- 文生图：ComfyUI 节点组合见 `generation_manifest.csv` 的 `method=text-to-image` 行；模型、种子、提示词、负向都在表里。
+- 转面：`method=edit` 行，`reference` 列是参考图；使用 `TextEncodeQwenImage21` 的 `images.image_1` 输入，KSampler 的 latent 直接接编码器的第 3 个输出。
+- 所有输出保存在 `art_source/concept/`；PNG 被 `.gitignore` 排除，只留本机，`generation_manifest.csv` 可提交。
+
+---
+
+## 6. 384 × 384 画布修订（2026-11-04 追加）
+
+用户修正规格：**画布 384 × 384，人物本体高 192 px，泠比绋矮一点**。已按此重排选定三视图，不重新生成。
+
+### 6.1 尺寸规则
+
+| 项 | 绋 | 泠 |
+|---|---|---|
+| 画布 | 384 × 384 | 384 × 384 |
+| 人物本体高 | 192 px（含发髻） | 184 px（含头发） |
+| 脚底基线 | y = 362（底部留 22 px） | y = 362 |
+| 水平中心 | 身体中心 x = 192 | 身体中心 x = 192 |
+| 背景 | 透明 RGBA | 透明 RGBA |
+| 武器 | 允许伸出 192 px 人物框，但须留在 384 画布内 | 同左 |
+
+说明：
+
+- 「人物高」按头顶到脚底测量，含发髻 / 头发；不含伸出体外的武器。
+- 武器不强制塞进 192 × 192，因为绋的巨剑横跨范围本来就大于人物本体；只要完整落在 384 画布内即可。
+- 重采样从 896 × 1344 / 832 × 1248 的概念图用 LANCZOS 缩到目标高度；这不是最终像素网格重绘，正式 384 帧仍需按 2 px 块重新对齐。
+
+### 6.2 输出文件
+
+| 角色 | 视图 | 文件 |
+|---|---|---|
+| 绋 | 侧面 | `art_source/concept/concept_fei_v02_qwen_03_384.png` |
+| 绋 | 正面 | `art_source/concept/concept_fei_front_b_384.png` |
+| 绋 | 背面 | `art_source/concept/concept_fei_back_384.png` |
+| 泠 | 侧面 | `art_source/concept/concept_ling_v01_qwen_03_384.png` |
+| 泠 | 正面 | `art_source/concept/concept_ling_front_b_384.png` |
+| 泠 | 背面 | `art_source/concept/concept_ling_back_384.png` |
+
+对照表：
+
+- 绋：`art_source/concept/turnaround_fei_v02_384.png`
+- 泠：`art_source/concept/turnaround_ling_v01_384.png`
+- 同基线身高对比：`art_source/concept/height_compare_384.png`
+
+### 6.3 待同步
+
+全局文档当前已由并行 M0 实测改成「主角 256 × 256、敌人 192 × 192」，与本次生成用的 384 × 384 画布不是同一套口径。本次只改生成图与本文，没有改全局规格；是否把主角正式帧统一成 384 × 384，需要再确认，避免和并行编辑冲突。
+
+---
+
+## 7. 256 × 256 画布最终修订（2026-11-05）
+
+用户决定：**画布用全局文档的 256 × 256**，不再用 384。人物大小沿用上一轮：绋 192 px、泠 184 px。
+
+### 7.1 最终规则
+
+| 项 | 绋 | 泠 |
+|---|---|---|
+| 画布 | 256 × 256 | 256 × 256 |
+| 人物本体高 | 192 px（含发髻） | 184 px（含头发） |
+| 脚底基线 | y = 245（底部留 11 px） | y = 245 |
+| 水平锚点 | x = 132（与 Shaia 276 帧一致） | x = 132 |
+| 背景 | 透明 RGBA | 透明 RGBA |
+
+武器允许伸出人物本体框，但必须完整落在 256 画布内。实测内容框：绋最大 117 × 198，泠 67 × 185，底边最高到 y=251，未出画布。
+
+### 7.2 最终文件
+
+| 角色 | 视图 | 文件 |
+|---|---|---|
+| 绋 | 侧面 | `art_source/concept/concept_fei_v02_qwen_03_256.png` |
+| 绋 | 正面 | `art_source/concept/concept_fei_front_b_256.png` |
+| 绋 | 背面 | `art_source/concept/concept_fei_back_256.png` |
+| 泠 | 侧面 | `art_source/concept/concept_ling_v01_qwen_03_256.png` |
+| 泠 | 正面 | `art_source/concept/concept_ling_front_b_256.png` |
+| 泠 | 背面 | `art_source/concept/concept_ling_back_256.png` |
+
+对照表：
+
+- 绋：`art_source/concept/turnaround_fei_v02_256.png`
+- 泠：`art_source/concept/turnaround_ling_v01_256.png`
+- 同基线身高对比：`art_source/concept/height_compare_256.png`
+- 两人六视图总览：`art_source/concept/concept_sheet_256.png`
+- 落点参数：`art_source/concept/port_256_manifest.csv`
+
+### 7.3 说明
+
+- §6 的 384 × 384 版本保留作中间产物，不再作为最终规格；以本节 256 为准。
+- 384 与 256 的差别只在画布和落点，人物本体缩放一致，都是 LANCZOS 从概念图降采样。
+- 正式像素帧仍需按 2 px 块重画；这一版是尺寸、基线和锚点对齐稿。
+
+### 7.4 2px 块化试稿
+
+- 文件：`pixel_test_fei_256.png`、`pixel_test_ling_256.png`，对照 `pixel_test_preview.png`。
+- 方法：256 → 128（LANCZOS）→ 24 色量化 → 2× NEAREST，得到 2 px 块。
+- 结论：甲片、红腰带、巨剑和围巾的色块成立；但脸部和眼睛被压糊，泠的脸甚至糊成一块。只能作方向验证，不能当正式帧。正式 256 像素帧需要保留头部细节，或按 2 px 块手绘。
+
+---
+
+## 8. 256 × 256 · 32 色清理稿（2026-11-06）
+
+在 §7 的 256 落点稿基础上做颜色清理，不改尺寸、不改基线、不降分辨率。
+
+### 8.1 方法
+
+- 对不透明区域做 32 色 MEDIANCUT 量化，`dither=NONE`。
+- 保留原 alpha 通道，不做 2 px 块化（块化会压糊脸，见 §7.4）。
+- 这一步只减少色阶、压掉重采样噪点；不是最终 2 px 手绘。
+
+### 8.2 文件
+
+| 角色 | 视图 | 清理稿 |
+|---|---|---|
+| 绋 | 侧面 | `art_source/concept/concept_fei_v02_qwen_03_256_clean.png` |
+| 绋 | 正面 | `art_source/concept/concept_fei_front_b_256_clean.png` |
+| 绋 | 背面 | `art_source/concept/concept_fei_back_256_clean.png` |
+| 泠 | 侧面 | `art_source/concept/concept_ling_v01_qwen_03_256_clean.png` |
+| 泠 | 正面 | `art_source/concept/concept_ling_front_b_256_clean.png` |
+| 泠 | 背面 | `art_source/concept/concept_ling_back_256_clean.png` |
+
+对照表：
+
+- 绋：`art_source/concept/turnaround_fei_v02_256_clean.png`
+- 泠：`art_source/concept/turnaround_ling_v01_256_clean.png`
+- 两人六视图：`art_source/concept/concept_sheet_256_clean.png`
+
+### 8.3 结果与限制
+
+- 脸部、眼睛、嘴保留下来，没有像 2 px 块化那样糊掉。
+- 绋的头发和红布比原图更接近设定色板；泠的围巾略偏亮，正式帧要压回 `#3F7FA3`，青色只留围巾端点和眼睛。
+- 仍然是 256 分辨率下的连续像素，不是严格 2 px 块；正式帧还需按 2 px 块手绘、清理零星像素，并补 1 px 外描边。

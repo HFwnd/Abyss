@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" uid="uid://0ntj1rtbye6s" path="res://scripts/enemies/hound.gd" id="1_hound"]
+[ext_resource type="Script" uid="uid://cy6ef2f137o3q" path="res://scripts/components/hitbox.gd" id="2_hitbox"]
+[ext_resource type="Script" uid="uid://cy1e2bgls3dgl" path="res://scripts/components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" uid="uid://bf8iuqpveubfx" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Texture2D" path="res://assets/vfx/kenney_telegraph_cross.png" id="6_cross"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(56, 88)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(56, 88)
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(64, 56)
+
+[node name="Hound" type="CharacterBody2D" unique_id=1282400039]
+collision_layer = 4
+script = ExtResource("1_hound")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=636699728]
+z_index = 1
+texture_filter = 1
+offset = Vector2(0, -85)
+
+[node name="Telegraph" type="Sprite2D" parent="." unique_id=463319006]
+position = Vector2(0, -70)
+visible = false
+texture_filter = 2
+texture = ExtResource("6_cross")
+scale = Vector2(0.55, 0.55)
+z_index = 20
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=177665138]
+position = Vector2(0, -44)
+shape = SubResource("body_shape")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=372623103]
+position = Vector2(0, -44)
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=984826844]
+shape = SubResource("hurt_shape")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1206896715]
+collision_layer = 64
+collision_mask = 8
+monitoring = false
+monitorable = false
+script = ExtResource("2_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1546411577]
+shape = SubResource("hit_shape")
+
+[node name="Health" type="Node" parent="." unique_id=1571212140]
+script = ExtResource("4_health")
+max_health = 45

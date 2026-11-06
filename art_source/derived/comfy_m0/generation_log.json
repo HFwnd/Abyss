@@ -1,0 +1,144 @@
+[
+  {
+    "id": "em01_hound_idle",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "one single pixel art side-scroller enemy sprite, abyssal hound, lean quadruped predator, dark charcoal-blue fur, deep crimson exposed ribs, bone spikes along the spine, glowing red eyes, long clawed legs, tattered shadow wisps at the paws, full body, side view, facing right, standing on all fours, head low and alert, feet on the ground, centered, plain flat warm grey background, dark fantasy pixel art, clean 1px dark outline, 2px shading blocks, limited palette",
+    "negative": "two creatures, multiple creatures, duplicate, second creature, inset, small figure, character sheet, reference sheet, turnaround, text, letters, title, caption, label, logo, signature, watermark, border, frame, decorative border, background scenery, gradient, blurry, 3d render, realistic, perspective, top-down, isometric, extra limbs, extra heads, chibi, cute, rider, armor, human",
+    "seed": 20261104,
+    "steps": 28,
+    "cfg": 6.0,
+    "size": [
+      768,
+      768
+    ],
+    "mode": "t2i",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_idle_00001_.png",
+    "date": "2026-11-04",
+    "out": "assets/enemies/em01_hound/animations/em01_hound_idle_01.png"
+  },
+  {
+    "id": "em01_hound_move",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "one single pixel art side-scroller enemy sprite, abyssal hound, lean quadruped predator, dark charcoal-blue fur, deep crimson exposed ribs, bone spikes along the spine, glowing red eyes, long clawed legs, tattered shadow wisps at the paws, full body, side view, facing right, running fast, legs extended in mid-stride, body low, feet on the ground, centered, plain flat warm grey background, dark fantasy pixel art, clean 1px dark outline, 2px shading blocks, limited palette",
+    "negative": "two creatures, multiple creatures, duplicate, second creature, inset, small figure, character sheet, reference sheet, turnaround, text, letters, title, caption, label, logo, signature, watermark, border, frame, decorative border, background scenery, gradient, blurry, 3d render, realistic, perspective, top-down, isometric, extra limbs, extra heads, chibi, cute, rider, armor, human",
+    "seed": 20261104,
+    "steps": 26,
+    "cfg": 5.5,
+    "size": [
+      768,
+      768
+    ],
+    "mode": "i2i",
+    "denoise": 0.62,
+    "init": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_idle_00001_.png",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_move_00001_.png",
+    "date": "2026-11-04",
+    "out": "assets/enemies/em01_hound/animations/em01_hound_move_01.png"
+  },
+  {
+    "id": "em01_hound_attack",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "one single pixel art side-scroller enemy sprite, abyssal hound, lean quadruped predator, dark charcoal-blue fur, deep crimson exposed ribs, bone spikes along the spine, glowing red eyes, long clawed legs, tattered shadow wisps at the paws, full body, side view, facing right, lunging forward, jaws wide open, front claws raised, feet on the ground, centered, plain flat warm grey background, dark fantasy pixel art, clean 1px dark outline, 2px shading blocks, limited palette",
+    "negative": "two creatures, multiple creatures, duplicate, second creature, inset, small figure, character sheet, reference sheet, turnaround, text, letters, title, caption, label, logo, signature, watermark, border, frame, decorative border, background scenery, gradient, blurry, 3d render, realistic, perspective, top-down, isometric, extra limbs, extra heads, chibi, cute, rider, armor, human",
+    "seed": 20261104,
+    "steps": 26,
+    "cfg": 5.5,
+    "size": [
+      768,
+      768
+    ],
+    "mode": "i2i",
+    "denoise": 0.68,
+    "init": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_idle_00001_.png",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_attack_00001_.png",
+    "date": "2026-11-04",
+    "out": "assets/enemies/em01_hound/animations/em01_hound_attack_01.png"
+  },
+  {
+    "id": "em01_hound_telegraph",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "one single pixel art side-scroller enemy sprite, abyssal hound, lean quadruped predator, dark charcoal-blue fur, deep crimson exposed ribs, bone spikes along the spine, glowing red eyes, long clawed legs, tattered shadow wisps at the paws, full body, side view, facing right, crouched low, ready to pounce, tense, glowing eyes bright, feet on the ground, centered, plain flat warm grey background, dark fantasy pixel art, clean 1px dark outline, 2px shading blocks, limited palette",
+    "negative": "two creatures, multiple creatures, duplicate, second creature, inset, small figure, character sheet, reference sheet, turnaround, text, letters, title, caption, label, logo, signature, watermark, border, frame, decorative border, background scenery, gradient, blurry, 3d render, realistic, perspective, top-down, isometric, extra limbs, extra heads, chibi, cute, rider, armor, human",
+    "seed": 20261104,
+    "steps": 26,
+    "cfg": 5.5,
+    "size": [
+      768,
+      768
+    ],
+    "mode": "i2i",
+    "denoise": 0.6,
+    "init": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_idle_00001_.png",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_telegraph_00001_.png",
+    "date": "2026-11-04",
+    "out": "assets/enemies/em01_hound/animations/em01_hound_telegraph_01.png"
+  },
+  {
+    "id": "em01_hound_hurt",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "one single pixel art side-scroller enemy sprite, abyssal hound, lean quadruped predator, dark charcoal-blue fur, deep crimson exposed ribs, bone spikes along the spine, glowing red eyes, long clawed legs, tattered shadow wisps at the paws, full body, side view, facing right, recoiling backward, head thrown back, body twisted, feet on the ground, centered, plain flat warm grey background, dark fantasy pixel art, clean 1px dark outline, 2px shading blocks, limited palette",
+    "negative": "two creatures, multiple creatures, duplicate, second creature, inset, small figure, character sheet, reference sheet, turnaround, text, letters, title, caption, label, logo, signature, watermark, border, frame, decorative border, background scenery, gradient, blurry, 3d render, realistic, perspective, top-down, isometric, extra limbs, extra heads, chibi, cute, rider, armor, human",
+    "seed": 20261104,
+    "steps": 26,
+    "cfg": 5.5,
+    "size": [
+      768,
+      768
+    ],
+    "mode": "i2i",
+    "denoise": 0.64,
+    "init": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_idle_00001_.png",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_hurt_00001_.png",
+    "date": "2026-11-04",
+    "out": "assets/enemies/em01_hound/animations/em01_hound_hurt_01.png"
+  },
+  {
+    "id": "vfx_hit_spark",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "pixel art impact spark effect, bright white core, pale yellow and crimson edges, sharp four-point star burst, game VFX sprite, centered, plain flat dark grey background, no text",
+    "seed": 20261105,
+    "steps": 22,
+    "cfg": 5.5,
+    "size": [
+      512,
+      512
+    ],
+    "mode": "t2i",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\vfx_hit_spark_00002_.png",
+    "date": "2026-11-04"
+  },
+  {
+    "id": "bg_moss_ruins",
+    "model": "waiIllustriousSDXL_v170",
+    "prompt": "pixel art side-scrolling game background, dark fantasy moss-covered stone ruins, ancient arches, broken pillars, hanging vines, deep teal and desaturated green palette, warm dusk light from upper left, atmospheric fog, distant depth, empty scene, 16:9",
+    "negative": "character, creature, monster, human, animal, text, watermark, logo, UI, border, 3d render, photorealistic",
+    "seed": 20261106,
+    "steps": 28,
+    "cfg": 6.0,
+    "size": [
+      1024,
+      576
+    ],
+    "mode": "t2i",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\bg_moss_ruins_00001_.png",
+    "out": "assets/environment/act1_moss_ruins/backgrounds/m0_bg_v01.png",
+    "date": "2026-11-04"
+  },
+  {
+    "id": "em01_hound_death",
+    "model": "waiIllustriousSDXL_v170.safetensors",
+    "prompt": "one single pixel art side-scroller enemy sprite, abyssal hound, lean quadruped predator, dark charcoal-blue fur, deep crimson exposed ribs, bone spikes along the spine, dim red eyes, collapsed on its side on the ground, lying dead, legs limp and folded, head resting on the ground, body flat, full body, side view, facing right, plain flat warm grey background, dark fantasy pixel art, clean 1px dark outline, 2px shading blocks, limited palette",
+    "negative": "two creatures, multiple creatures, duplicate, second creature, inset, small figure, character sheet, reference sheet, turnaround, text, letters, title, caption, label, logo, signature, watermark, border, frame, decorative border, background scenery, gradient, blurry, 3d render, realistic, perspective, top-down, isometric, extra limbs, extra heads, chibi, cute, rider, armor, human",
+    "seed": 20261107,
+    "steps": 28,
+    "cfg": 6.0,
+    "size": [
+      768,
+      768
+    ],
+    "mode": "t2i",
+    "raw": "C:\\Users\\陆谢枝栓\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\abyss_m0\\hound_death_v03_00001_.png",
+    "date": "2026-11-04",
+    "out": "assets/enemies/em01_hound/animations/em01_hound_death_01.png"
+  }
+]

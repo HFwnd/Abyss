@@ -1,0 +1,126 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://data/fei_movement.tres" id="2_move"]
+[ext_resource type="Resource" path="res://data/fei_attacks.tres" id="3_attacks"]
+[ext_resource type="Script" path="res://scripts/player/state_machine.gd" id="4_sm"]
+[ext_resource type="Script" path="res://scripts/player/states/idle.gd" id="5_idle"]
+[ext_resource type="Script" path="res://scripts/player/states/run.gd" id="6_run"]
+[ext_resource type="Script" path="res://scripts/player/states/jump_rise.gd" id="7_rise"]
+[ext_resource type="Script" path="res://scripts/player/states/jump_fall.gd" id="8_fall"]
+[ext_resource type="Script" path="res://scripts/player/states/dash.gd" id="9_dash"]
+[ext_resource type="Script" path="res://scripts/player/states/attack.gd" id="10_attack"]
+[ext_resource type="Script" path="res://scripts/player/states/hurt.gd" id="11_hurt"]
+[ext_resource type="Script" path="res://scripts/player/states/dead.gd" id="12_dead"]
+[ext_resource type="Script" path="res://scripts/player/states/grabbed.gd" id="17_grabbed"]
+[ext_resource type="Script" path="res://scripts/player/states/crouch.gd" id="18_crouch"]
+[ext_resource type="Script" path="res://scripts/player/states/knocked_down.gd" id="19_knockdown"]
+[ext_resource type="Script" path="res://scripts/player/states/getup.gd" id="20_getup"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="13_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="14_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="15_health"]
+[ext_resource type="Script" path="res://scripts/rooms/camera_shake.gd" id="16_camera"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(56, 88)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(56, 88)
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(104, 72)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+movement = ExtResource("2_move")
+attack_set = ExtResource("3_attacks")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+offset = Vector2(-4, -117)
+z_index = 1
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44)
+shape = SubResource("body_shape")
+
+[node name="AttackPivot" type="Node2D" parent="."]
+position = Vector2(0, -44)
+
+[node name="Hitbox" type="Area2D" parent="AttackPivot"]
+collision_layer = 32
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("13_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/Hitbox"]
+shape = SubResource("hit_shape")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -44)
+collision_layer = 8
+collision_mask = 64
+script = ExtResource("14_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("15_health")
+max_health = 100
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -160)
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+limit_smoothed = true
+drag_horizontal_enabled = true
+drag_left_margin = 0.12
+drag_right_margin = 0.12
+drag_vertical_enabled = true
+drag_top_margin = 0.12
+drag_bottom_margin = 0.12
+script = ExtResource("16_camera")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4_sm")
+initial_state = &"Idle"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("5_idle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("6_run")
+
+[node name="JumpRise" type="Node" parent="StateMachine"]
+script = ExtResource("7_rise")
+
+[node name="JumpFall" type="Node" parent="StateMachine"]
+script = ExtResource("8_fall")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("9_dash")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("10_attack")
+
+[node name="Crouch" type="Node" parent="StateMachine"]
+script = ExtResource("18_crouch")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("11_hurt")
+
+[node name="Grabbed" type="Node" parent="StateMachine"]
+script = ExtResource("17_grabbed")
+
+[node name="KnockedDown" type="Node" parent="StateMachine"]
+script = ExtResource("19_knockdown")
+
+[node name="GetUp" type="Node" parent="StateMachine"]
+script = ExtResource("20_getup")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("12_dead")
