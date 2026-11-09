@@ -1,12 +1,12 @@
 {
   "character": "em01_hound",
-  "display_name": "深渊猎犬（M0 占位：skeleton）",
+  "display_name": "深渊猎犬（M0：ComfyUI AI v01）",
   "canvas": [
     192,
     192
   ],
   "feet_y": 181,
-  "source": "Ruin Runners skeleton (picopico256), art_source/derived/skeleton_192x192",
+  "source": "ComfyUI waiIllustriousSDXL_v170, art_source/derived/comfy_m0",
   "placeholder": false,
   "animations": {
     "idle": {
@@ -52,6 +52,6 @@
       ]
     }
   },
-  "note": "M0: idle/move/attack/telegraph/hurt/death 为 ComfyUI AI v01；其余占位待补。",
+  "note": "M0: 每个动作仅 1 帧 ComfyUI AI v01；skeleton 占位帧已清理，待补 move/attack 循环帧。",
   "ai_generated": true
 }

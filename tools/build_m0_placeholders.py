@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""把 192 占位帧复制进 res://assets，并生成动画清单。
+"""把 Shaia 占位帧复制进 res://assets，并生成主角动画清单。
 
-M0 阶段主角先用 Shaia 裁切帧占位（外观后续替换为绋），敌人先用
-skeleton 占位（外观后续替换为深渊猎犬）。所有文件名带 `_placeholder`，
-按《美术资源查找规范》§6.2 的 `<前缀>_<ID>_<动作>_<帧号>` 命名。
+M0 阶段主角先用 Shaia 原始 256×256 帧占位（外观后续替换为绋），文件名统一带
+`_placeholder`，按《美术资源查找规范》§6.2 的
+`<前缀>_<ID>_<动作>_<帧号>` 命名。
+
+敌人不再由本脚本生成：深渊猎犬已改用 ComfyUI AI v01 帧，旧 skeleton
+占位帧已清理，避免把废弃素材重新写回 assets。
 
 用法（从项目根运行）：
   python tools/build_m0_placeholders.py
@@ -19,7 +22,6 @@ DERIVED = ROOT / "art_source" / "derived"
 ASSETS = ROOT / "assets"
 
 FEI_SRC = DERIVED / "shaia"
-HOUND_SRC = DERIVED / "skeleton_192x192"
 
 # 主角直接使用 Shaia 原始 256×256 帧（不再裁 192，避免攻击帧剑身被切）。
 # 脚底基线：原始 192 裁切框 top=64 + 原 181 = 245；锚点 x：36 + 96 = 132。
@@ -33,17 +35,6 @@ FEI_CORE = [
     "heavy", "dash_attack", "block", "crouch", "crouch_attack",
     "knockdown", "getup",
 ]
-
-# 深渊猎犬占位：从 skeleton 里挑最接近的组
-HOUND_MAP = {
-    "idle": (["common_01_idle01.png"], 6, True),
-    "move": ([f"common_11_walk{i:02d}.png" for i in range(2, 9)], 12, True),
-    "telegraph": (["attack_01_sword01.png"], 10, False),
-    "attack": ([f"attack_01_sword{i:02d}.png" for i in range(2, 7)], 15, False),
-    "hurt": (["damage_01_damage_head.png", "damage_02_damage_body.png"], 12, False),
-    "death": (["damage_11_blow_begin01.png", "damage_11_blow_air01.png", "damage_11_blow_landing01.png"], 10, False),
-}
-
 
 def two(n: int) -> str:
     return f"{n:02d}"
@@ -107,43 +98,8 @@ def copy_fei() -> None:
     print(f"fei: {len(manifest['animations'])} animations -> {out_dir}")
 
 
-def copy_hound() -> None:
-    out_dir = ASSETS / "enemies" / "em01_hound" / "animations"
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    manifest = {
-        "character": "em01_hound",
-        "display_name": "深渊猎犬（M0 占位：skeleton）",
-        "canvas": [192, 192],
-        "feet_y": 181,
-        "source": "Ruin Runners skeleton (picopico256), art_source/derived/skeleton_192x192",
-        "placeholder": True,
-        "animations": {},
-    }
-
-    for action, (src_names, fps, loop) in HOUND_MAP.items():
-        out_files = []
-        for i, src_name in enumerate(src_names, 1):
-            src = HOUND_SRC / src_name
-            if not src.exists():
-                raise FileNotFoundError(src)
-            name = f"em01_hound_{action}_{two(i)}_placeholder.png"
-            shutil.copy2(src, out_dir / name)
-            out_files.append(name)
-        manifest["animations"][action] = {"fps": fps, "loop": loop, "files": out_files}
-
-    (out_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"hound: {len(manifest['animations'])} animations -> {out_dir}")
-
-
 def main() -> None:
     copy_fei()
-    if HOUND_SRC.is_dir():
-        copy_hound()
-    else:
-        print(f"hound: 跳过占位复制（{HOUND_SRC} 不存在；猎犬使用 AI 帧）")
 
 
 if __name__ == "__main__":

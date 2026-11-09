@@ -187,8 +187,8 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 
 - 绋：`art_source/concept/final/review/turnaround_fei_256_clean.png`
 - 泠：`art_source/concept/final/review/turnaround_ling_256_clean.png`
-- 同基线身高对比：`art_source/concept/height_compare_256.png`
-- 两人六视图总览：`art_source/concept/concept_sheet_256.png`
+- 同基线身高对比：`art_source/concept/final/review/height_compare_256_clean.png`
+- 两人六视图总览：`art_source/concept/final/review/concept_sheet_256_clean.png`
 - 落点参数：`art_source/concept/port_256_manifest.csv`
 
 ### 7.3 说明

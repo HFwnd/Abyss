@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""生成 M0 房间的结构化占位图：32×32 地块 + 960×540 背景。
+"""生成 M0 房间的 32×32 结构化占位地块。
 
-这些是几何/结构素材（TileSet、背景底板），先程序化占位；
-正式的苔绿残垣背景与地块后续用 ComfyUI 出概念图后精修替换。
+背景已换成 ComfyUI 生成的 `m0_bg_v01.png`，旧的程序化背景占位
+（`m0_bg_placeholder.png`）已清理；本脚本只负责 TileSet 占位图，
+等正式 TileSet 到位后再替换。
 """
 from __future__ import annotations
 
@@ -13,7 +14,6 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 ENV = ROOT / "assets" / "environment" / "act1_moss_ruins"
 TILES = ENV / "tiles"
-BG = ENV / "backgrounds"
 
 TILE = 32
 
@@ -77,48 +77,10 @@ def make_tiles() -> Image.Image:
     return sheet
 
 
-def make_background() -> Image.Image:
-    w, h = 1600, 540
-    img = Image.new("RGB", (w, h), (18, 16, 24))
-    d = ImageDraw.Draw(img)
-
-    # 纵向渐变：上方更暗
-    for y in range(h):
-        t = y / h
-        c = (
-            int(14 + 10 * t),
-            int(13 + 9 * t),
-            int(20 + 10 * t),
-        )
-        d.line([0, y, w, y], fill=c)
-
-    # 远景残柱
-    for i, x in enumerate(range(40, w, 120)):
-        top = 90 + (i * 37) % 120
-        d.rectangle([x, top, x + 26, h - 40], fill=(26, 27, 33))
-        d.rectangle([x - 6, top, x + 32, top + 8], fill=(34, 36, 43))
-    # 中景拱门
-    for x1 in (180, 540, 900, 1260):
-        d.arc([x1, 120, x1 + 240, 420], 180, 360, fill=(38, 41, 46), width=18)
-    # 地面雾
-    for y in range(h - 90, h):
-        d.line([0, y, w, y], fill=(36, 44, 38))
-    # 苔点
-    for i in range(420):
-        x = (i * 97) % w
-        y = (i * 61) % (h - 120) + 60
-        d.point((x, y), fill=(41, 56, 37))
-
-    return img.resize((3200, 1080), Image.Resampling.NEAREST)
-
-
 def main() -> None:
     TILES.mkdir(parents=True, exist_ok=True)
-    BG.mkdir(parents=True, exist_ok=True)
     make_tiles().save(TILES / "m0_tiles_placeholder.png")
-    make_background().save(BG / "m0_bg_placeholder.png")
     print("tiles ->", TILES / "m0_tiles_placeholder.png")
-    print("bg    ->", BG / "m0_bg_placeholder.png")
 
 
 if __name__ == "__main__":
