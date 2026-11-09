@@ -4,7 +4,7 @@
 用途：从 `art_source/concept/final/` 的三视图生成逐帧重绘前的关键帧候选。
 方法：
   0. 可选 --target-height：按 (anchor_x, feet_y) 缩放人物到目标高度；
-  1. 全图量化到 N 色（默认 32，MEDIANCUT，无抖动）；
+  1. 全图量化到 N 色（默认 32，MEDIANCUT，无抖动），alpha 二值化；
   2. 身体/武器按 2×2 取众数降采样，再 2× 最近邻放大；
   3. 头部矩形从量化图按 1px 保留，贴回画布；
   4. 输出 256×256，脚底最低像素对齐回原图。
@@ -32,6 +32,7 @@ from pathlib import Path
 from PIL import Image
 
 ALPHA_MIN = 8
+ALPHA_BINARY = 128
 DEFAULT_ANCHOR_X = 132
 DEFAULT_FEET_Y = 245
 
@@ -43,8 +44,8 @@ def parse_box(text: str) -> tuple[int, int, int, int]:
     return values
 
 
-def quantized_rgba(src: Image.Image, colors: int) -> Image.Image:
-    """RGB 量化后保留原 alpha；透明像素清成 (0,0,0,0)。"""
+def quantized_rgba(src: Image.Image, colors: int, alpha_threshold: int = ALPHA_BINARY) -> Image.Image:
+    """RGB 量化后把 alpha 二值化，避免缩放产生半透明糊边。"""
     rgb = src.convert("RGB").quantize(
         colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
     )
@@ -54,10 +55,10 @@ def quantized_rgba(src: Image.Image, colors: int) -> Image.Image:
     for y in range(src.height):
         for x in range(src.width):
             alpha = src_px[x, y][3]
-            if alpha <= ALPHA_MIN:
+            if alpha <= alpha_threshold:
                 qpx[x, y] = (0, 0, 0, 0)
             else:
-                qpx[x, y] = (*qpx[x, y][:3], alpha)
+                qpx[x, y] = (*qpx[x, y][:3], 255)
     return quantized
 
 
@@ -117,6 +118,7 @@ def build(
     target_height: int | None = None,
     anchor_x: int = DEFAULT_ANCHOR_X,
     feet_y: int = DEFAULT_FEET_Y,
+    alpha_threshold: int = ALPHA_BINARY,
 ) -> Image.Image:
     base = src
     scale = 1.0
@@ -125,7 +127,7 @@ def build(
         base, scale, offset = scale_to_height(src, target_height, anchor_x, feet_y)
         head_box = transform_box(head_box, scale, offset)
 
-    quantized = quantized_rgba(base, colors)
+    quantized = quantized_rgba(base, colors, alpha_threshold)
     body = mode_downsample(quantized, 2).resize(base.size, Image.Resampling.NEAREST)
     x1, y1, x2, y2 = head_box
     body.paste((0, 0, 0, 0), (x1, y1, x2, y2))
@@ -157,10 +159,20 @@ def main() -> None:
                         help="缩放到该人物总高后再 2px 化；省略则保持概念图尺寸")
     parser.add_argument("--anchor-x", type=int, default=DEFAULT_ANCHOR_X)
     parser.add_argument("--feet-y", type=int, default=DEFAULT_FEET_Y)
+    parser.add_argument("--alpha-threshold", type=int, default=ALPHA_BINARY,
+                        help="alpha 二值化阈值；越低保留越多半透明边缘")
     args = parser.parse_args()
 
     image = Image.open(args.src).convert("RGBA")
-    frame = build(image, args.colors, args.head_box, args.target_height, args.anchor_x, args.feet_y)
+    frame = build(
+        image,
+        args.colors,
+        args.head_box,
+        args.target_height,
+        args.anchor_x,
+        args.feet_y,
+        args.alpha_threshold,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     frame.save(args.out)
 

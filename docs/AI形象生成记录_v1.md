@@ -242,7 +242,9 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 
 ## 9. 2px 关键帧试作（2026-11-09）
 
-工具：`tools/build_2px_keyframe.py`。输入 `final/ch01_fei_concept_side_256.png` / `ch02_ling_concept_side_256.png`，先按 32 色量化，身体与武器 2×2 众数降采样，头部矩形保留 1px 细节，最后把脚底最低像素对齐回原图。
+工具：`tools/build_2px_keyframe.py`。输入 `final/ch01_fei_concept_side_256.png` / `ch02_ling_concept_side_256.png`，先按 32 色量化并把 alpha 二值化，身体与武器 2×2 众数降采样，头部矩形保留 1px 细节，最后把脚底最低像素对齐回原图。
+
+> 2026-11-09 修正：初版关键帧保留了 LANCZOS 缩放产生的 237 级半透明 alpha，游戏内边缘发糊；现改为 alpha 阈值 128 二值化，边缘不再半透明。
 
 | 文件 | 尺度 | 用途 |
 |---|---|---|
