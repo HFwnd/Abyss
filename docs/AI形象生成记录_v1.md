@@ -260,3 +260,22 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 - **概念图人体 192 / 184 px 是细节稿尺度，不是游戏内 1:1**。M0 主角占位内容高约 122 px，碰撞盒 56 × 88、视觉尺寸 96 × 128；游戏内关键帧按总高 128 / 120 px 生成后约 130 / 121 px，与占位尺度接近。
 - 全尺寸 196 / 185 px 版本只保留作细节参考；直接进游戏会比 Shaia 高约 60%。
 - 自动 2px 仍只作关键帧候选，边界、零星像素和动作帧需要手绘清理；本轮未替换游戏内占位。
+
+---
+
+## 10. ComfyUI 环境探测（2026-11-09）
+
+- 地址：`127.0.0.1:8188`，ComfyUI 0.43.1，队列空闲。
+- 可用模型：
+  - checkpoint：`waiIllustriousSDXL_v170.safetensors`；
+  - diffusion：`anima-base-v1.0.safetensors`、`krea2_turbo_nvfp4.safetensors`、`moss_image_sft_int8_convrot.safetensors`；
+  - LoRA：`moss_image/MOSS-Image-SFT-8steps-DMD_latest.safetensors`；
+  - 文本编码器：`qwen3.5_9b_int8_convrot`、`qwen3vl_4b_fp8_scaled`、`qwen_3_06b_base`；
+  - VAE：`flux2-vae.safetensors`、`qwen_image_vae.safetensors`。
+- 缺失：
+  - `qwen_image_2.1_int8_convrot.safetensors`：旧 Qwen-Image 2.1 生成流程无法复现；
+  - `moss_image_edit_lora_rank_64_bf16.safetensors`：MOSS-Image-Edit 模板所需的编辑 LoRA 未安装。
+- 试跑结果：
+  - MOSS-Image-SFT + 8-step DMD，256 × 256 文生图，约 14 s 成功；
+  - MOSS-Image-Edit（无 edit LoRA）256 × 256，约 4–10 s 成功，但脸型 / 发型会漂移，只能当姿势与构图草稿，不能直接当绋 / 泠正式帧。
+- 结论：要生成「同角色不同姿势」的可用关键帧，需要补 `moss_image_edit_lora_rank_64_bf16.safetensors` 或恢复 Qwen-Image 2.1 UNET。
