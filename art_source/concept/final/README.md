@@ -4,9 +4,9 @@
 |---|---|
 | 日期 | 2026-11-06 |
 | 来源 | Qwen-Image 2.1 文生图 + Qwen-Image-Edit 转面；32 色清理 |
-| 规格 | 画布 256 × 256；人物本体高 绋 192 px / 泠 184 px；脚底 y=245；锚点 x=132；透明 RGBA |
+| 规格 | 画布 256 × 256；人物本体高 绋 192 px / 泠 184 px（概念细节稿尺度，非游戏内 1:1）；脚底 y=245；锚点 x=132；透明 RGBA |
 | 色数 | 30–32 色 |
-| 状态 | 概念/基线稿，不是最终 2px 块逐帧素材 |
+| 状态 | 概念/基线稿；已出 idle 2px 关键帧候选（`keyframes/`），尚不是最终逐帧素材 |
 
 ## 文件
 
@@ -25,6 +25,17 @@
 - `review/turnaround_ling_256_clean.png`
 - `review/concept_sheet_256_clean.png`
 - `review/height_compare_256_clean.png`
+- `review/idle_keyframe_compare_256.png`（概念 / 2px 全尺寸 / 2px 游戏内 / Shaia 占位）
+
+## 关键帧候选
+
+| 文件 | 说明 |
+|---|---|
+| `keyframes/ch01_fei_idle_side_256.png` | 2px 全尺寸细节参考，不直接进游戏 |
+| `keyframes/ch01_fei_idle_ingame_256.png` | 游戏内尺度候选：目标总高 128 px，脚底与锚点对齐 |
+
+- 生成工具：`tools/build_2px_keyframe.py`；方法与限制见 `keyframes/README.md`。
+- **尺度结论**：概念图人物 192 px 只用于细节参考；游戏内关键帧按总高 128 px 生成，与碰撞盒 56×88、视觉尺寸 96×128 对齐，否则会比 Shaia 占位高约 60%。
 
 ## 说明
 

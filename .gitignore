@@ -41,6 +41,7 @@ art_source/**/*.gif
 # 其余 art_source 图片（Shaia / skeleton 等第三方素材）仍不入库
 !art_source/concept/final/*.png
 !art_source/concept/final/review/*.png
+!art_source/concept/final/keyframes/*.png
 
 # ---------------------------------------------------------------
 # Claude Code 本地配置与技能缓存

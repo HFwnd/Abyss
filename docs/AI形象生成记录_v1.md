@@ -237,3 +237,21 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 - 脸部、眼睛、嘴保留下来，没有像 2 px 块化那样糊掉。
 - 绋的头发和红布比原图更接近设定色板；泠的围巾略偏亮，正式帧要压回 `#3F7FA3`，青色只留围巾端点和眼睛。
 - 仍然是 256 分辨率下的连续像素，不是严格 2 px 块；正式帧还需按 2 px 块手绘、清理零星像素，并补 1 px 外描边。
+
+---
+
+## 9. 2px 关键帧试作（2026-11-09）
+
+工具：`tools/build_2px_keyframe.py`。输入 `final/ch01_fei_concept_side_256.png`，先按 32 色量化，身体与武器 2×2 众数降采样，头部矩形保留 1px 细节，最后把脚底最低像素对齐回原图。
+
+| 文件 | 尺度 | 用途 |
+|---|---|---|
+| `art_source/concept/final/keyframes/ch01_fei_idle_side_256.png` | 人物总高约 196 px | 2px 全尺寸细节参考 |
+| `art_source/concept/final/keyframes/ch01_fei_idle_ingame_256.png` | 人物总高约 130 px | 游戏内尺度候选 |
+| `art_source/concept/final/review/idle_keyframe_compare_256.png` | — | 概念 / 全尺寸 / 游戏内 / Shaia 对照 |
+
+关键结论：
+
+- **概念图人体 192 px 是细节稿尺度，不是游戏内 1:1**。M0 主角占位内容高约 122 px，碰撞盒 56 × 88、视觉尺寸 96 × 128；游戏内关键帧按总高 128 px 生成后约 130 px，与占位尺度接近。
+- 全尺寸 196 px 版本只保留作细节参考；直接进游戏会比 Shaia 高约 60%。
+- 自动 2px 仍只作关键帧候选，边界、零星像素和动作帧需要手绘清理；本轮未替换游戏内占位。
