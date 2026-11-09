@@ -37,6 +37,11 @@ dist/
 art_source/**/*.png
 art_source/**/*.gif
 
+# 主角概念定稿是项目自有 AI 生成资产，定向入库；
+# 其余 art_source 图片（Shaia / skeleton 等第三方素材）仍不入库
+!art_source/concept/final/*.png
+!art_source/concept/final/review/*.png
+
 # ---------------------------------------------------------------
 # Claude Code 本地配置与技能缓存
 # ---------------------------------------------------------------
