@@ -242,16 +242,19 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 
 ## 9. 2px 关键帧试作（2026-11-09）
 
-工具：`tools/build_2px_keyframe.py`。输入 `final/ch01_fei_concept_side_256.png`，先按 32 色量化，身体与武器 2×2 众数降采样，头部矩形保留 1px 细节，最后把脚底最低像素对齐回原图。
+工具：`tools/build_2px_keyframe.py`。输入 `final/ch01_fei_concept_side_256.png` / `ch02_ling_concept_side_256.png`，先按 32 色量化，身体与武器 2×2 众数降采样，头部矩形保留 1px 细节，最后把脚底最低像素对齐回原图。
 
 | 文件 | 尺度 | 用途 |
 |---|---|---|
-| `art_source/concept/final/keyframes/ch01_fei_idle_side_256.png` | 人物总高约 196 px | 2px 全尺寸细节参考 |
-| `art_source/concept/final/keyframes/ch01_fei_idle_ingame_256.png` | 人物总高约 130 px | 游戏内尺度候选 |
-| `art_source/concept/final/review/idle_keyframe_compare_256.png` | — | 概念 / 全尺寸 / 游戏内 / Shaia 对照 |
+| `art_source/concept/final/keyframes/ch01_fei_idle_side_256.png` | 人物总高约 196 px | 绋 2px 全尺寸细节参考 |
+| `art_source/concept/final/keyframes/ch01_fei_idle_ingame_256.png` | 人物总高约 130 px | 绋游戏内尺度候选 |
+| `art_source/concept/final/keyframes/ch02_ling_idle_side_256.png` | 人物总高约 185 px | 泠 2px 全尺寸细节参考 |
+| `art_source/concept/final/keyframes/ch02_ling_idle_ingame_256.png` | 人物总高约 121 px | 泠游戏内尺度候选 |
+| `art_source/concept/final/review/idle_keyframe_compare_256.png` | — | 绋：概念 / 全尺寸 / 游戏内 / Shaia 对照 |
+| `art_source/concept/final/review/idle_keyframes_fei_ling_256.png` | — | 绋 / 泠双人关键帧对照 |
 
 关键结论：
 
-- **概念图人体 192 px 是细节稿尺度，不是游戏内 1:1**。M0 主角占位内容高约 122 px，碰撞盒 56 × 88、视觉尺寸 96 × 128；游戏内关键帧按总高 128 px 生成后约 130 px，与占位尺度接近。
-- 全尺寸 196 px 版本只保留作细节参考；直接进游戏会比 Shaia 高约 60%。
+- **概念图人体 192 / 184 px 是细节稿尺度，不是游戏内 1:1**。M0 主角占位内容高约 122 px，碰撞盒 56 × 88、视觉尺寸 96 × 128；游戏内关键帧按总高 128 / 120 px 生成后约 130 / 121 px，与占位尺度接近。
+- 全尺寸 196 / 185 px 版本只保留作细节参考；直接进游戏会比 Shaia 高约 60%。
 - 自动 2px 仍只作关键帧候选，边界、零星像素和动作帧需要手绘清理；本轮未替换游戏内占位。

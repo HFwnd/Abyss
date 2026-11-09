@@ -25,17 +25,20 @@
 - `review/turnaround_ling_256_clean.png`
 - `review/concept_sheet_256_clean.png`
 - `review/height_compare_256_clean.png`
-- `review/idle_keyframe_compare_256.png`（概念 / 2px 全尺寸 / 2px 游戏内 / Shaia 占位）
+- `review/idle_keyframe_compare_256.png`（绋：概念 / 2px 全尺寸 / 2px 游戏内 / Shaia 占位）
+- `review/idle_keyframes_fei_ling_256.png`（绋 / 泠双人关键帧对照）
 
 ## 关键帧候选
 
 | 文件 | 说明 |
 |---|---|
-| `keyframes/ch01_fei_idle_side_256.png` | 2px 全尺寸细节参考，不直接进游戏 |
-| `keyframes/ch01_fei_idle_ingame_256.png` | 游戏内尺度候选：目标总高 128 px，脚底与锚点对齐 |
+| `keyframes/ch01_fei_idle_side_256.png` | 绋 2px 全尺寸细节参考，不直接进游戏 |
+| `keyframes/ch01_fei_idle_ingame_256.png` | 绋游戏内尺度候选：目标总高 128 px，脚底与锚点对齐 |
+| `keyframes/ch02_ling_idle_side_256.png` | 泠 2px 全尺寸细节参考，不直接进游戏 |
+| `keyframes/ch02_ling_idle_ingame_256.png` | 泠游戏内尺度候选：目标总高 120 px，脚底与锚点对齐 |
 
 - 生成工具：`tools/build_2px_keyframe.py`；方法与限制见 `keyframes/README.md`。
-- **尺度结论**：概念图人物 192 px 只用于细节参考；游戏内关键帧按总高 128 px 生成，与碰撞盒 56×88、视觉尺寸 96×128 对齐，否则会比 Shaia 占位高约 60%。
+- **尺度结论**：概念图人物 192 / 184 px 只用于细节参考；游戏内关键帧按总高 128 / 120 px 生成，与碰撞盒 56×88、视觉尺寸 96×128 对齐，否则会比 Shaia 占位高约 60%。
 
 ## 说明
 
