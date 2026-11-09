@@ -5,10 +5,10 @@ extends SceneTree
 const KEY_ACTIONS := {
 	"move_left": [KEY_A, KEY_LEFT],
 	"move_right": [KEY_D, KEY_RIGHT],
-	"jump": [KEY_SPACE, KEY_W, KEY_UP],
+	"jump": [KEY_SPACE, KEY_UP, KEY_K],
 	"dash": [KEY_SHIFT, KEY_L],
 	"light": [KEY_J],
-	"heavy": [KEY_K],
+	"heavy": [], # 重击走长按普攻；此动作仅保留手柄 Y 作调试。
 	"down": [KEY_S, KEY_DOWN],
 	"skill": [KEY_U],
 	"special": [KEY_I],

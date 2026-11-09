@@ -31,3 +31,7 @@ extends Resource
 @export var hurt_stagger := 0.30
 @export var hurt_invuln := 0.80
 @export var hurt_knockback := 280.0
+
+@export_group("攻击输入")
+## 地面长按普攻达到该时长后触发重击；短按释放则触发轻击。
+@export var heavy_hold_time := 0.15

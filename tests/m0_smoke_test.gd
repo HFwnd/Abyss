@@ -28,6 +28,7 @@ func run() -> void:
 	add_child(room)
 	await get_tree().process_frame
 	await get_tree().physics_frame
+	_test_input_map()
 
 	player = room.get_node("Player") as Player
 	assert_true(player != null, "player_exists")
@@ -58,6 +59,11 @@ func run() -> void:
 	await _test_attack_hits_hound()
 	await _test_combo_chain()
 	await _test_combo_turn()
+	await _test_tap_light_input()
+	await _test_hold_heavy_input()
+	await _test_heavy_key_alias()
+	await _test_attack_dash_cancel()
+	await _test_air_attack_double_jump_cancel()
 	await _test_guard_categories()
 	await _test_player_attack_reactions()
 	await _test_crouch_and_attack()
@@ -68,6 +74,25 @@ func run() -> void:
 	await _test_enemy_death_launch()
 	await _test_elite_death_animation()
 	await _test_death()
+
+
+func _test_input_map() -> void:
+	var jump_codes := _key_codes(&"jump")
+	assert_true(KEY_SPACE in jump_codes, "input_jump_space")
+	assert_true(KEY_K in jump_codes, "input_jump_k")
+	assert_true(KEY_UP in jump_codes, "input_jump_up")
+	assert_true(not (KEY_W in jump_codes), "input_jump_no_w")
+	assert_true(KEY_U in _key_codes(&"skill"), "input_skill_u")
+	assert_true(KEY_I in _key_codes(&"special"), "input_special_i")
+	assert_true(not (KEY_K in _key_codes(&"heavy")), "input_heavy_no_k")
+
+
+func _key_codes(action: StringName) -> Array:
+	var codes: Array = []
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			codes.append(event.physical_keycode)
+	return codes
 
 
 func _test_damage_resolver() -> void:
@@ -328,6 +353,104 @@ func _test_combo_turn() -> void:
 	assert_eq(player.facing, -1, "combo_turn_facing")
 	Input.action_release(&"move_left")
 	await _wait_physics(40)
+
+
+func _reset_player_ground() -> void:
+	Input.action_release(&"light")
+	Input.action_release(&"heavy")
+	player.global_position = Vector2(600, 960)
+	player.velocity = Vector2.ZERO
+	player.health.current_health = 100
+	player.health.invulnerable = false
+	player.invuln_timer = 0.0
+	player.hurtbox.enabled = true
+	player.dashes = player.movement.dash_count
+	player.exhausted_timer = 0.0
+	player.air_jumps_left = player.movement.max_air_jumps
+	player.state_machine.change_state(&"Idle")
+	await _wait_physics(2)
+
+
+# 地面短按普攻：松开时才出轻击。
+func _test_tap_light_input() -> void:
+	await _reset_player_ground()
+	Input.action_press(&"light")
+	await _wait_physics(3)
+	Input.action_release(&"light")
+	await _wait_physics(2)
+	assert_eq(player.state_machine.current_name, &"Attack", "tap_light_state")
+	assert_true(player.current_attack != null, "tap_light_attack")
+	if player.current_attack != null:
+		assert_eq(player.current_attack.id, &"light_1", "tap_light_id")
+	await _wait_physics(30)
+	assert_eq(player.state_machine.current_name, &"Idle", "tap_light_returns_idle")
+
+
+# 地面长按普攻到阈值：直接出重击；松开不追加轻击。
+func _test_hold_heavy_input() -> void:
+	await _reset_player_ground()
+	Input.action_press(&"light")
+	for i in 24:
+		await _wait_physics(1)
+		if player.current_attack != null and player.current_attack.id == &"heavy":
+			break
+	assert_eq(player.state_machine.current_name, &"Attack", "hold_heavy_state")
+	assert_true(player.current_attack != null, "hold_heavy_attack")
+	if player.current_attack != null:
+		assert_eq(player.current_attack.id, &"heavy", "hold_heavy_id")
+	Input.action_release(&"light")
+	await _wait_physics(2)
+	assert_true(
+		player.current_attack != null and player.current_attack.id == &"heavy",
+		"hold_heavy_release_no_light"
+	)
+	await _wait_physics(55)
+	assert_eq(player.state_machine.current_name, &"Idle", "hold_heavy_returns_idle")
+
+
+# K / Y 独立重击键保留为调试入口。
+func _test_heavy_key_alias() -> void:
+	await _reset_player_ground()
+	Input.action_press(&"heavy")
+	await _wait_physics(2)
+	Input.action_release(&"heavy")
+	assert_true(player.current_attack != null, "heavy_key_attack")
+	if player.current_attack != null:
+		assert_eq(player.current_attack.id, &"heavy", "heavy_key_id")
+	await _wait_physics(55)
+	assert_eq(player.state_machine.current_name, &"Idle", "heavy_key_returns_idle")
+
+
+# 轻击启动后可被冲刺取消。
+func _test_attack_dash_cancel() -> void:
+	await _reset_player_ground()
+	player.facing = 1
+	player.state_machine.change_state(&"Attack", {"id": &"light_1"})
+	await _wait_physics(10)
+	Input.action_press(&"dash")
+	await _wait_physics(2)
+	Input.action_release(&"dash")
+	assert_eq(player.state_machine.current_name, &"Dash", "attack_dash_cancel")
+	await _wait_physics(30)
+	assert_eq(player.state_machine.current_name, &"Idle", "attack_dash_cancel_returns_idle")
+
+
+# 空中攻击可被二段跳取消，并消耗一次空中跳跃。
+func _test_air_attack_double_jump_cancel() -> void:
+	await _reset_player_ground()
+	player.global_position = Vector2(600, 500)
+	player.velocity = Vector2.ZERO
+	player.air_jumps_left = player.movement.max_air_jumps
+	await _wait_physics(1)
+	player.state_machine.change_state(&"Attack", {"id": &"air_attack"})
+	await _wait_physics(3)
+	Input.action_press(&"jump")
+	await _wait_physics(2)
+	Input.action_release(&"jump")
+	assert_eq(player.state_machine.current_name, &"JumpRise", "air_attack_double_jump_cancel")
+	assert_eq(player.air_jumps_left, 0, "air_attack_cancel_uses_air_jump")
+	await _wait_physics(40)
+	await _reset_player_ground()
 
 
 func _hit_hound(target: Hound, kind: int, amount := 8) -> bool:

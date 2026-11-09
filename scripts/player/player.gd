@@ -28,6 +28,9 @@ var jump_buffer := 0.0
 var attack_buffer := 0.0
 var heavy_buffer := 0.0
 var dash_buffer := 0.0
+var _light_hold_time := 0.0
+var _light_hold_fired := false
+var _light_press_grounded := false
 var air_jumps_left := 0
 var air_attack_available := true
 var is_dead := false
@@ -116,12 +119,32 @@ func _update_buffers(delta: float) -> void:
 
 	if Input.is_action_just_pressed(&"jump"):
 		jump_buffer = movement.input_buffer
-	if Input.is_action_just_pressed(&"light"):
-		attack_buffer = movement.input_buffer
-	if Input.is_action_just_pressed(&"heavy"):
-		heavy_buffer = movement.input_buffer
 	if Input.is_action_just_pressed(&"dash"):
 		dash_buffer = movement.input_buffer
+
+	# 轻击键：地面短按释放 = 轻击；地面长按到阈值 = 重击。
+	# 空中按下立即出空中攻击（长按不影响），保持空连手感。
+	if Input.is_action_just_pressed(&"light"):
+		_light_hold_time = 0.0
+		_light_hold_fired = false
+		_light_press_grounded = is_on_floor()
+		if not _light_press_grounded:
+			attack_buffer = movement.input_buffer
+	elif Input.is_action_pressed(&"light") and _light_press_grounded:
+		_light_hold_time += delta
+		if not _light_hold_fired and _light_hold_time >= movement.heavy_hold_time:
+			_light_hold_fired = true
+			heavy_buffer = movement.input_buffer
+	if Input.is_action_just_released(&"light"):
+		# 长按已出重击时，松开不追加轻击。
+		if _light_press_grounded and not _light_hold_fired:
+			attack_buffer = movement.input_buffer
+		_light_press_grounded = false
+		_light_hold_fired = false
+
+	# 调试别名：独立重击键。设计口径为重击走长按普攻，K / Y 保留给手感调试。
+	if Input.is_action_just_pressed(&"heavy"):
+		heavy_buffer = movement.input_buffer
 
 
 func _update_facing_visual() -> void:

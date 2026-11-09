@@ -25,3 +25,4 @@ dash_invuln_time = 0.1
 hurt_stagger = 0.3
 hurt_invuln = 0.8
 hurt_knockback = 280.0
+heavy_hold_time = 0.15
