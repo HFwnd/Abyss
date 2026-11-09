@@ -279,3 +279,40 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
   - MOSS-Image-SFT + 8-step DMD，256 × 256 文生图，约 14 s 成功；
   - MOSS-Image-Edit（无 edit LoRA）256 × 256，约 4–10 s 成功，但脸型 / 发型会漂移，只能当姿势与构图草稿，不能直接当绋 / 泠正式帧。
 - 结论：要生成「同角色不同姿势」的可用关键帧，需要补 `moss_image_edit_lora_rank_64_bf16.safetensors` 或恢复 Qwen-Image 2.1 UNET。
+
+---
+
+## 11. MOSS 原生像素关键帧候选（2026-11-09）
+
+概念图降采样的自动 2px 在游戏内偏糊；改用 MOSS-Image 直接生成原生像素风单帧，再按游戏尺度处理。
+
+### 11.1 生成参数
+
+| 项 | 值 |
+|---|---|
+| 模型 | `moss_image_sft_int8_convrot.safetensors` + `MOSS-Image-SFT-8steps-DMD_latest`（强度 0.7） |
+| CLIP / VAE | `qwen3.5_9b_int8_convrot`（type=`moss_image`）/ `flux2-vae.safetensors` |
+| 采样 | 8 steps、CFG 1、euler、sgm_uniform、shift 5 |
+| 尺寸 / 种子 | 256 × 256，seed 20261109，batch 8 |
+| 选中 raw | 绋 `abyss_fei_v2_00004_.png`；泠 `abyss_ling_v1_00004_.png` |
+
+绋提示词要点：单角色、全身、女性骑士、深赤褐高盘发髻、深钢甲白边、红腰带、巨剑低垂、纯侧视朝右、平坦深灰底、2px 块、1px 描边。负向排除多角色/角色表/Q 版/3D/盾/披风/剑横在身前等。
+
+泠提示词要点：单角色、全身、短发女盗、齐耳蓝黑发、深蓝皮甲、白手套、冷蓝短围巾两条短尾、腰后双短剑、纯侧视朝右、2px 块、1px 描边。负向排除巨剑/盾/披风/长发等。
+
+### 11.2 处理与产出
+
+工具：`tools/build_moss_sprite.py`。边界抠底 → 最大连通域 → 按目标总高缩放并压 2px 块 → 32 色量化 + alpha 二值化 → 脚底最低像素对齐 y=245、腿部质心对齐 x=132。绋额外沿剑刃最大亮色连通域画 1px 红血槽。
+
+| 角色 | 文件 | 目标总高 | 说明 |
+|---|---|---|---|
+| 绋 | `art_source/concept/final/keyframes/ch01_fei_idle_moss_256.png` | 128 px | 原生像素候选，32 色，带红血槽 |
+| 泠 | `art_source/concept/final/keyframes/ch02_ling_idle_moss_256.png` | 120 px | 原生像素候选，30 色 |
+
+对照表：`art_source/concept/final/review/idle_keyframes_auto_vs_moss.png`（自动 2px / MOSS / Shaia）。
+
+### 11.3 限制
+
+- MOSS 生成的是「相近造型」，脸型和剑的细节不等于概念定稿；可作游戏内清晰占位/关键帧候选，不能直接当最终手绘帧。
+- 绋的剑由模型生成银刃，已补红血槽；与设定「黑刃红芯」仍有差异，正式帧需按概念图重画。
+- 本轮未替换游戏内 Shaia 占位，等评审后再接 manifest。

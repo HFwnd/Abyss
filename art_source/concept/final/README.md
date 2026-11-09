@@ -27,18 +27,22 @@
 - `review/height_compare_256_clean.png`
 - `review/idle_keyframe_compare_256.png`（绋：概念 / 2px 全尺寸 / 2px 游戏内 / Shaia 占位）
 - `review/idle_keyframes_fei_ling_256.png`（绋 / 泠双人关键帧对照）
+- `review/idle_keyframes_auto_vs_moss.png`（自动 2px / MOSS 原生像素 / Shaia 对照）
 
 ## 关键帧候选
 
 | 文件 | 说明 |
 |---|---|
 | `keyframes/ch01_fei_idle_side_256.png` | 绋 2px 全尺寸细节参考，不直接进游戏 |
-| `keyframes/ch01_fei_idle_ingame_256.png` | 绋游戏内尺度候选：目标总高 128 px，脚底与锚点对齐 |
+| `keyframes/ch01_fei_idle_ingame_256.png` | 绋自动 2px 游戏内候选：目标总高 128 px |
+| `keyframes/ch01_fei_idle_moss_256.png` | **绋 MOSS 原生像素候选（更清晰）**，带 1px 红血槽 |
 | `keyframes/ch02_ling_idle_side_256.png` | 泠 2px 全尺寸细节参考，不直接进游戏 |
-| `keyframes/ch02_ling_idle_ingame_256.png` | 泠游戏内尺度候选：目标总高 120 px，脚底与锚点对齐 |
+| `keyframes/ch02_ling_idle_ingame_256.png` | 泠自动 2px 游戏内候选：目标总高 120 px |
+| `keyframes/ch02_ling_idle_moss_256.png` | **泠 MOSS 原生像素候选（更清晰）** |
 
-- 生成工具：`tools/build_2px_keyframe.py`；方法与限制见 `keyframes/README.md`。
+- 生成工具：`tools/build_2px_keyframe.py`（概念降采样）与 `tools/build_moss_sprite.py`（MOSS 原生像素）；方法与限制见 `keyframes/README.md`。
 - 关键帧 alpha 已按阈值 128 二值化，避免游戏内半透明边缘发糊。
+- 自动 2px 明显比原生像素糊；优先评审 MOSS 候选。
 - **尺度结论**：概念图人物 192 / 184 px 只用于细节参考；游戏内关键帧按总高 128 / 120 px 生成，与碰撞盒 56×88、视觉尺寸 96×128 对齐，否则会比 Shaia 占位高约 60%。
 
 ## 说明
