@@ -317,3 +317,38 @@ Cache     QwenImage21Cache（device=auto, dtype=default）
 - 绋的剑由模型生成银刃，已补红血槽；与设定「黑刃红芯」仍有差异，正式帧需按概念图重画。
 - 同 seed 换姿势（run 试跑 4 张）会出现发色 / 发型 / 甲色漂移，无法做同一套连贯动画；要做全套动作关键帧，仍需 MOSS edit LoRA 或手绘。
 - 本轮未替换游戏内 Shaia 占位，等评审后再接 manifest。
+
+---
+
+## 12. 五官精修 + 直接缩小（2026-11-10）
+
+MOSS 的 2px 块单格偏大；改为先精修 256 概念图的五官，再直接缩到游戏尺度（不做 2px 块化）。
+
+### 12.1 精修内容
+
+只改 `ch01_fei_concept_side_256.png` 的头部像素，生成 `ch01_fei_concept_side_refined_256.png`：
+
+| 部位 | 坐标（256 画布） | 颜色 | 说明 |
+|---|---|---|---|
+| 眉 | y=70，x=140–144 | `#58201A` | 与眼睛留 2px 皮肤间隔 |
+| 眼 | y=73–74，x=141–144 | `#1E1414` | 窄杏仁形；`x=143,y=73` 加 `#EBE1D7` 高光 |
+| 鼻影 | x=146，y=79–81 | `#AC7A60` | 右侧 1px 竖影 |
+| 嘴 | y=84，x=140–143 | `#78463C` | 1px 线；`y=85` 加下唇浅色 |
+| 颊影 | x=137，y=78–84 | `#C49272` | 脸颊/下颌 1px 暗部 |
+
+### 12.2 直接缩小
+
+工具：`tools/build_direct_keyframe.py`。整张 256 概念图按脚底/锚点缩到人物总高 128 px，不压 2px 块；alpha 阈值 128 二值化，32 色量化。
+
+| 输出 | 文件 | 说明 |
+|---|---|---|
+| 精修概念 | `art_source/concept/final/ch01_fei_concept_side_refined_256.png` | 五官精修后的 256 立绘 |
+| 游戏内候选 | `art_source/concept/final/keyframes/ch01_fei_idle_direct_256.png` | nearest 直接缩小，1px 像素 |
+
+重采样对比：`nearest` 最保五官（眼/眉/嘴仍可读）；`lanczos` 更软，脸会糊；`box` 居中。对照表：`art_source/concept/final/review/refined_face_compare.png`、`review/direct_vs_moss.png`。
+
+### 12.3 结论与限制
+
+- 直接缩小保留 1px 像素，单格比 MOSS 2px 小；五官比原版直接缩小清楚。
+- 256 画布上脸只有约 9–14 px 宽，五官仍只能做到 1–2 px；要更精细需在更高分辨率立绘上精修后再缩小，或手绘正式帧。
+- 本轮只精修绋侧面；正面 / 背面与泠侧面待同法处理，未替换游戏内占位。

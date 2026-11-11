@@ -4,10 +4,11 @@
 |---|---|---|
 | `ch01_fei_idle_side_256.png` | 人物总高约 196 px | 概念尺度细节参考，不直接进游戏 |
 | `ch01_fei_idle_ingame_256.png` | 人物总高约 130 px | 自动 2px：概念图降采样，目标总高 128 px |
-| `ch01_fei_idle_moss_256.png` | 人物总高约 128 px | **MOSS 原生像素候选（更清晰）**，带 1px 红血槽；脚底 y=245 |
+| `ch01_fei_idle_direct_256.png` | 人物总高约 128 px | **精修五官后直接缩小（nearest，1px 像素）**，当前首选游戏内候选 |
+| `ch01_fei_idle_moss_256.png` | 人物总高约 128 px | MOSS 原生像素候选；2px 块，单格偏大，作对照 |
 | `ch02_ling_idle_side_256.png` | 人物总高约 185 px | 概念尺度细节参考，不直接进游戏 |
 | `ch02_ling_idle_ingame_256.png` | 人物总高约 121 px | 自动 2px：概念图降采样，目标总高 120 px |
-| `ch02_ling_idle_moss_256.png` | 人物总高约 120 px | **MOSS 原生像素候选（更清晰）**；脚底 y=245 |
+| `ch02_ling_idle_moss_256.png` | 人物总高约 120 px | MOSS 原生像素候选；2px 块，单格偏大，作对照 |
 
 ## 方法
 
@@ -31,7 +32,21 @@ python tools/build_2px_keyframe.py \
 - 自动 2px 只作关键帧候选；边界、零星像素与动作帧仍需手绘清理。
 - 两人对照表：`../review/idle_keyframes_fei_ling_256.png`。
 
-### MOSS 原生像素候选（更清晰）
+### 直接缩小（1px 像素，当前首选）
+
+```bash
+python tools/build_direct_keyframe.py \
+    art_source/concept/final/ch01_fei_concept_side_refined_256.png \
+    art_source/concept/final/keyframes/ch01_fei_idle_direct_256.png \
+    --target-height 128 --resample nearest
+```
+
+- 不做 2px 块化，输出是更细的 1px 像素；`nearest` 最保五官，`box` 居中，`lanczos` 更软。
+- 概念图先按 `docs/AI形象生成记录_v1.md` §12 精修五官，再直接缩小。
+- 五官对照：`../review/refined_face_compare.png`；整体对照：`../review/direct_vs_moss.png`。
+- 已对绋侧面生效；泠与正面 / 背面待同法处理。
+
+### MOSS 原生像素候选（对照）
 
 ```bash
 python tools/build_moss_sprite.py <raw.png> \
@@ -41,12 +56,13 @@ python tools/build_moss_sprite.py <raw.png> \
 
 - 来源：MOSS-Image-SFT + 8-step DMD LoRA 256×256 文生图，选中的 raw 为 `abyss_fei_v2_00004_.png` / `abyss_ling_v1_00004_.png`。
 - 处理：边界抠底 → 最大连通域 → 按目标总高缩放并压 2px 块 → 32 色量化 + alpha 二值化 → 脚底/锚点对齐。
-- 比概念图降采样的自动 2px 清楚得多，接近 Shaia 的原生像素密度；但仍不是手绘正式帧。
+- 原生像素密度接近 Shaia，但 2px 单格偏大；保留作对照，不再是首选。
 - 对照表：`../review/idle_keyframes_auto_vs_moss.png`。
 - 生成参数与完整提示词见 `docs/AI形象生成记录_v1.md` §11。
 
 ## 下一步
 
-1. 确认 idle 关键帧：优先评审 `ch01_fei_idle_moss_256.png` / `ch02_ling_idle_moss_256.png`。
-2. 按 `art_source/derived/anim_map.json` 的 Shaia 姿势，逐组补 run / light_1 / light_3 / hurt / block 等 12 张关键帧。
-3. 关键帧通过后再批量重绘全套帧；替换前游戏内继续用 Shaia 占位。
+1. 确认 idle 关键帧：优先评审 `ch01_fei_idle_direct_256.png`。
+2. 把绋正 / 背面与泠侧面按同法精修五官 + 直接缩小。
+3. 按 `art_source/derived/anim_map.json` 的 Shaia 姿势，逐组补 run / light_1 / light_3 / hurt / block 等 12 张关键帧。
+4. 关键帧通过后再批量重绘全套帧；替换前游戏内继续用 Shaia 占位。

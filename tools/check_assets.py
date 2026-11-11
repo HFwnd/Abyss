@@ -34,6 +34,11 @@ ALLOW_UNREFERENCED = {
     "kenney_magic_star.png",
 }
 
+# 整包导入、按图集使用的外部素材包：不要求每张 PNG 都被文件名引用
+ALLOW_UNREFERENCED_DIRS = {
+    "assets/ui/pixel_ui_pack_3",
+}
+
 PNG_REF = re.compile(r"[A-Za-z0-9_./-]+\.png")
 
 
@@ -88,6 +93,9 @@ def main() -> int:
         problems.extend(check_manifest(manifest))
 
     for png in sorted(ASSETS.rglob("*.png")):
+        rel = str(png.relative_to(ROOT)).replace("\\", "/")
+        if any(rel.startswith(d + "/") for d in ALLOW_UNREFERENCED_DIRS):
+            continue
         if png.name in referenced or png.name in ALLOW_UNREFERENCED:
             continue
         problems.append(f"未被引用（疑似废弃资源）: {png.relative_to(ROOT)}")
