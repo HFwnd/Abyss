@@ -336,19 +336,32 @@ MOSS 的 2px 块单格偏大；改为先精修 256 概念图的五官，再直�
 | 嘴 | y=84，x=140–143 | `#78463C` | 1px 线；`y=85` 加下唇浅色 |
 | 颊影 | x=137，y=78–84 | `#C49272` | 脸颊/下颌 1px 暗部 |
 
+泠侧面对应修改 `ch02_ling_concept_side_256.png` → `ch02_ling_concept_side_refined_256.png`：
+
+| 部位 | 坐标（256 画布） | 颜色 | 说明 |
+|---|---|---|---|
+| 刘海暗边 | y=75，x=136–142 | `#0A0E18` | 压暗刘海与皮肤交界 |
+| 眉 | y=76，x=139–142 | `#1E2432` | 藏在高光下 |
+| 眼 | y=77–79，x=139–142 | `#161C2A` | 深蓝轮廓；`x=140,y=78` 蓝虹膜、`x=141,y=77` 白高光 |
+| 鼻影 / 鼻翼 | x=143，y=81–84；`x=142,y=84` | `#BE9174` / `#785046` | 侧脸鼻梁与鼻翼 |
+| 嘴 | y=86，x=139–142 | `#805248` | 1px；`y=87` 下唇浅色 |
+| 颊影 | x=136，y=80–87 | `#C4987A` | 侧脸暗部 |
+
 ### 12.2 直接缩小
 
 工具：`tools/build_direct_keyframe.py`。整张 256 概念图按脚底/锚点缩到人物总高 128 px，不压 2px 块；alpha 阈值 128 二值化，32 色量化。
 
 | 输出 | 文件 | 说明 |
 |---|---|---|
-| 精修概念 | `art_source/concept/final/ch01_fei_concept_side_refined_256.png` | 五官精修后的 256 立绘 |
-| 游戏内候选 | `art_source/concept/final/keyframes/ch01_fei_idle_direct_256.png` | nearest 直接缩小，1px 像素 |
+| 绋精修概念 | `art_source/concept/final/ch01_fei_concept_side_refined_256.png` | 五官精修后的 256 立绘 |
+| 绋游戏内候选 | `art_source/concept/final/keyframes/ch01_fei_idle_direct_256.png` | nearest 直接缩小，1px 像素 |
+| 泠精修概念 | `art_source/concept/final/ch02_ling_concept_side_refined_256.png` | 五官精修后的 256 立绘 |
+| 泠游戏内候选 | `art_source/concept/final/keyframes/ch02_ling_idle_direct_256.png` | nearest 直接缩小，1px 像素 |
 
-重采样对比：`nearest` 最保五官（眼/眉/嘴仍可读）；`lanczos` 更软，脸会糊；`box` 居中。对照表：`art_source/concept/final/review/refined_face_compare.png`、`review/direct_vs_moss.png`。
+重采样对比：`nearest` 最保五官（眼/眉/嘴仍可读）；`lanczos` 更软，脸会糊；`box` 居中。对照表：`refined_face_compare.png` / `refined_face_compare_ling.png`、`direct_vs_moss.png` / `direct_vs_moss_ling.png`。
 
 ### 12.3 结论与限制
 
 - 直接缩小保留 1px 像素，单格比 MOSS 2px 小；五官比原版直接缩小清楚。
 - 256 画布上脸只有约 9–14 px 宽，五官仍只能做到 1–2 px；要更精细需在更高分辨率立绘上精修后再缩小，或手绘正式帧。
-- 本轮只精修绋侧面；正面 / 背面与泠侧面待同法处理，未替换游戏内占位。
+- 绋 / 泠侧面已精修；正面 / 背面待同法处理，未替换游戏内占位。
