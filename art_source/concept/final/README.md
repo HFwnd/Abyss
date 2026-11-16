@@ -37,6 +37,7 @@
 - `review/direct_vs_moss.png`（绋：精修立绘 / 直接缩小 / MOSS 2px / Shaia）
 - `review/direct_vs_moss_ling.png`（泠：精修立绘 / 直接缩小 / MOSS 2px / Shaia）
 - `review/refined_face_compare_front.png`（绋 / 泠：原版正面 / 精修正面）
+- `review/in_game_scale_compare.png`（房间内 1:1 尺度：Shaia / 绋 direct / 泠 direct / 绋 MOSS）
 
 ## 关键帧候选
 
