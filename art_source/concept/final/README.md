@@ -15,10 +15,12 @@
 | 绋 | 侧面 | `ch01_fei_concept_side_256.png` |
 | 绋 | 侧面（五官精修） | `ch01_fei_concept_side_refined_256.png` |
 | 绋 | 正面 | `ch01_fei_concept_front_256.png` |
+| 绋 | 正面（五官精修） | `ch01_fei_concept_front_refined_256.png` |
 | 绋 | 背面 | `ch01_fei_concept_back_256.png` |
 | 泠 | 侧面 | `ch02_ling_concept_side_256.png` |
 | 泠 | 侧面（五官精修） | `ch02_ling_concept_side_refined_256.png` |
 | 泠 | 正面 | `ch02_ling_concept_front_256.png` |
+| 泠 | 正面（五官精修） | `ch02_ling_concept_front_refined_256.png` |
 | 泠 | 背面 | `ch02_ling_concept_back_256.png` |
 
 ## 审阅表
@@ -34,6 +36,7 @@
 - `review/refined_face_compare_ling.png`（泠：原版 / 精修五官 / 直接缩小 nearest / lanczos）
 - `review/direct_vs_moss.png`（绋：精修立绘 / 直接缩小 / MOSS 2px / Shaia）
 - `review/direct_vs_moss_ling.png`（泠：精修立绘 / 直接缩小 / MOSS 2px / Shaia）
+- `review/refined_face_compare_front.png`（绋 / 泠：原版正面 / 精修正面）
 
 ## 关键帧候选
 

@@ -347,6 +347,12 @@ MOSS 的 2px 块单格偏大；改为先精修 256 概念图的五官，再直�
 | 嘴 | y=86，x=139–142 | `#805248` | 1px；`y=87` 下唇浅色 |
 | 颊影 | x=136，y=80–87 | `#C4987A` | 侧脸暗部 |
 
+正面：
+
+- 绋 `ch01_fei_concept_front_256.png` → `ch01_fei_concept_front_refined_256.png`：加左右眉（y=73）、两眼（y=75–76，红虹膜 + 白高光）、鼻影（x=139,y=80–82）、嘴（y=85–86）与颊影。
+- 泠 `ch02_ling_concept_front_256.png` → `ch02_ling_concept_front_refined_256.png`：刘海下加暗边（y=75）、眉（y=76）、一只可见眼（y=78–79，蓝虹膜 + 白高光）、鼻影（x=137,y=82–84）、嘴（y=86–87）与颊影。
+- 正面对照表：`art_source/concept/final/review/refined_face_compare_front.png`。
+
 ### 12.2 直接缩小
 
 工具：`tools/build_direct_keyframe.py`。整张 256 概念图按脚底/锚点缩到人物总高 128 px，不压 2px 块；alpha 阈值 128 二值化，32 色量化。

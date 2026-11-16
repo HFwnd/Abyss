@@ -64,6 +64,6 @@ python tools/build_moss_sprite.py <raw.png> \
 ## 下一步
 
 1. 确认 idle 关键帧：优先评审 `ch01_fei_idle_direct_256.png` / `ch02_ling_idle_direct_256.png`。
-2. 把绋正 / 背面按同法精修五官 + 直接缩小。
+2. 绋 / 泠侧面与正面五官已精修；背面无五官，不需要同一套处理。
 3. 按 `art_source/derived/anim_map.json` 的 Shaia 姿势，逐组补 run / light_1 / light_3 / hurt / block 等 12 张关键帧。
 4. 关键帧通过后再批量重绘全套帧；替换前游戏内继续用 Shaia 占位。
