@@ -46,15 +46,18 @@
 | `keyframes/ch01_fei_idle_side_256.png` | 绋 2px 全尺寸细节参考，不直接进游戏 |
 | `keyframes/ch01_fei_idle_ingame_256.png` | 绋自动 2px 游戏内候选：目标总高 128 px |
 | `keyframes/ch01_fei_idle_direct_256.png` | **绋精修五官后直接缩小（nearest，1px 像素）**，当前首选 |
+| `keyframes/ch01_fei_idle_direct_rim_256.png` | 绋直接缩小 + 方向性 rim，暗背景可读性版 |
 | `keyframes/ch01_fei_idle_moss_256.png` | 绋 MOSS 原生像素候选；2px 块，单格偏大，作对照 |
 | `keyframes/ch02_ling_idle_side_256.png` | 泠 2px 全尺寸细节参考，不直接进游戏 |
 | `keyframes/ch02_ling_idle_ingame_256.png` | 泠自动 2px 游戏内候选：目标总高 120 px |
 | `keyframes/ch02_ling_idle_direct_256.png` | **泠精修五官后直接缩小（nearest，1px 像素）**，当前首选 |
+| `keyframes/ch02_ling_idle_direct_rim_256.png` | 泠直接缩小 + 方向性 rim，暗背景可读性版 |
 | `keyframes/ch02_ling_idle_moss_256.png` | 泠 MOSS 原生像素候选；2px 块，单格偏大，作对照 |
 
 - 生成工具：`tools/build_2px_keyframe.py`（概念降采样）、`tools/build_direct_keyframe.py`（直接缩小）与 `tools/build_moss_sprite.py`（MOSS 原生像素）；方法与限制见 `keyframes/README.md`。
 - 关键帧 alpha 已按阈值 128 二值化，避免游戏内半透明边缘发糊。
 - 直接缩小保留 1px 像素，比 MOSS 的 2px 块更细；首选 `ch01_fei_idle_direct_256.png` / `ch02_ling_idle_direct_256.png`。
+- 暗背景可读性用 `_direct_rim_256.png`（上/左浅、下/右深 1px 轮廓），1:1 对照见 `review/in_game_scale_compare.png`。
 - **尺度结论**：概念图人物 192 / 184 px 只用于细节参考；游戏内关键帧按总高 128 / 120 px 生成，与碰撞盒 56×88、视觉尺寸 96×128 对齐，否则会比 Shaia 占位高约 60%。
 
 ## 说明

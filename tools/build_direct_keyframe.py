@@ -4,7 +4,7 @@
 与 build_2px_keyframe 的区别：
   - 不做 2×2 众数降采样，输出是更细的 1px 像素；
   - 可选 nearest / box / lanczos 重采样，默认 nearest（五官最清楚）；
-  - 可选轻度锐化与 1px 深色外描边。
+  - 可选轻度锐化、1px 深色外描边与方向性 rim（上/左浅、下/右深）。
 
 用法（从项目根运行）：
   python tools/build_direct_keyframe.py \
@@ -40,6 +40,7 @@ def build(
     colors: int,
     sharpen: bool,
     outline: bool,
+    rim: bool,
 ) -> Image.Image:
     bbox = src.getchannel("A").getbbox()
     if not bbox:
@@ -78,6 +79,29 @@ def build(
                     rp[x, y] = (20, 16, 20, 255)
         rim.alpha_composite(frame)
         frame = rim
+
+    if rim:
+        mask = frame.getchannel("A").point(lambda v: 255 if v else 0)
+        dilated = mask.filter(ImageFilter.MaxFilter(3))
+        mp = mask.load()
+        dp = dilated.load()
+        rim_img = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        rp = rim_img.load()
+        light, dark = (154, 168, 186, 255), (20, 16, 20, 255)
+        for y in range(frame.height):
+            for x in range(frame.width):
+                if not dp[x, y] or mp[x, y]:
+                    continue
+                below = mp[x, y + 1] if y + 1 < frame.height else 0
+                right = mp[x + 1, y] if x + 1 < frame.width else 0
+                above = mp[x, y - 1] if y - 1 >= 0 else 0
+                left = mp[x - 1, y] if x - 1 >= 0 else 0
+                if below or right:
+                    rp[x, y] = light
+                elif above or left:
+                    rp[x, y] = dark
+        rim_img.alpha_composite(frame)
+        frame = rim_img
     return frame
 
 
@@ -92,6 +116,8 @@ def main() -> None:
     parser.add_argument("--colors", type=int, default=32)
     parser.add_argument("--sharpen", action="store_true")
     parser.add_argument("--outline", action="store_true")
+    parser.add_argument("--rim", action="store_true",
+                        help="上/左加 1px 浅色轮廓、下/右加深色轮廓，提升暗背景可读性")
     args = parser.parse_args()
 
     image = Image.open(args.src).convert("RGBA")
@@ -104,6 +130,7 @@ def main() -> None:
         args.colors,
         args.sharpen,
         args.outline,
+        args.rim,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     frame.save(args.out)

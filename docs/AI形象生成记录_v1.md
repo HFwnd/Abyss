@@ -361,13 +361,16 @@ MOSS 的 2px 块单格偏大；改为先精修 256 概念图的五官，再直�
 |---|---|---|
 | 绋精修概念 | `art_source/concept/final/ch01_fei_concept_side_refined_256.png` | 五官精修后的 256 立绘 |
 | 绋游戏内候选 | `art_source/concept/final/keyframes/ch01_fei_idle_direct_256.png` | nearest 直接缩小，1px 像素 |
+| 绋 rim 版 | `art_source/concept/final/keyframes/ch01_fei_idle_direct_rim_256.png` | 方向性 rim（上/左浅、下/右深），暗背景可读性 |
 | 泠精修概念 | `art_source/concept/final/ch02_ling_concept_side_refined_256.png` | 五官精修后的 256 立绘 |
 | 泠游戏内候选 | `art_source/concept/final/keyframes/ch02_ling_idle_direct_256.png` | nearest 直接缩小，1px 像素 |
+| 泠 rim 版 | `art_source/concept/final/keyframes/ch02_ling_idle_direct_rim_256.png` | 方向性 rim，暗背景可读性 |
 
-重采样对比：`nearest` 最保五官（眼/眉/嘴仍可读）；`lanczos` 更软，脸会糊；`box` 居中。对照表：`refined_face_compare.png` / `refined_face_compare_ling.png`、`direct_vs_moss.png` / `direct_vs_moss_ling.png`。
+重采样对比：`nearest` 最保五官（眼/眉/嘴仍可读）；`lanczos` 更软，脸会糊；`box` 居中。对照表：`refined_face_compare.png` / `refined_face_compare_ling.png`、`direct_vs_moss.png` / `direct_vs_moss_ling.png`。1:1 房间对照：`in_game_scale_compare.png`（direct 与 rim 版并排）。
 
 ### 12.3 结论与限制
 
 - 直接缩小保留 1px 像素，单格比 MOSS 2px 小；五官比原版直接缩小清楚。
+- 暗背景下深色盔甲容易和背景糊在一起；`--rim` 的方向性 1px 轮廓在 1:1 下可读性明显更好，但会多一圈浅色边。
 - 256 画布上脸只有约 9–14 px 宽，五官仍只能做到 1–2 px；要更精细需在更高分辨率立绘上精修后再缩小，或手绘正式帧。
-- 绋 / 泠侧面已精修；正面 / 背面待同法处理，未替换游戏内占位。
+- 绋 / 泠侧、正面已精修；背面无五官；未替换游戏内占位。
