@@ -25,6 +25,7 @@ func _process(_delta: float) -> void:
 	if player != null:
 		lines.append("State %s" % String(player.state_machine.current_name))
 		lines.append("HP %d/%d" % [player.health.current_health, player.health.max_health])
+		lines.append("MP %d/%d" % [int(round(player.mp)), int(round(player.stats.max_mp))])
 		lines.append("Vel (%.0f, %.0f)" % [player.velocity.x, player.velocity.y])
 		lines.append("Dash %d / %d" % [player.dashes, player.movement.dash_count])
 		lines.append("Pos (%.0f, %.0f)" % [player.global_position.x, player.global_position.y])
@@ -36,6 +37,7 @@ func _process(_delta: float) -> void:
 		"ON" if _show_collisions else "OFF",
 		"ON" if player != null and player.debug_invulnerable else "OFF",
 	])
-	lines.append("A/D 移动  Space 跳  Shift 冲刺  J 轻击  K 重击  S+J 下劈")
+	lines.append("A/D 移动  Space/↑/K 跳  Shift 冲刺  J 轻击 / 长按重击")
+	lines.append("U 裂地斩  I 蓄力横斩  Q 格挡  S+J 下劈  B 背包  M 地图")
 	lines.append("F1 调试  F2 碰撞盒  F3 无敌  F4 秒杀  R 重开")
 	text = "\n".join(lines)

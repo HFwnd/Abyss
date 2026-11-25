@@ -1,0 +1,303 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/combat_hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="2_stat"]
+[ext_resource type="Script" path="res://scripts/ui/buff_bar.gd" id="3_buff"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel_ui_pack_3/processed/bar_frame_h_gray.png" id="4_hframe"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel_ui_pack_3/processed/bar_frame_v_gray.png" id="5_vframe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_portrait"]
+bg_color = Color(0.03, 0.04, 0.04, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.45, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_feed"]
+bg_color = Color(0.03, 0.04, 0.04, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.45, 0.45, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_normal"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.06, 0.07, 0.07, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.45, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_hover"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.12, 0.14, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7, 0.7, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_pressed"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.03, 0.04, 0.04, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.55, 0.55, 1)
+
+[node name="CombatHUD" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Portrait" type="Panel" parent="Root"]
+offset_right = 154.0
+offset_bottom = 159.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_portrait")
+
+[node name="Image" type="TextureRect" parent="Root/Portrait"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 152.0
+offset_bottom = 157.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HPBar" type="Control" parent="Root"]
+offset_left = 153.0
+offset_top = 0.0
+offset_right = 424.5
+offset_bottom = 53.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("2_stat")
+frame_texture = ExtResource("4_hframe")
+fill_color = Color(0.78, 0.22, 0.18, 1)
+label_text = "HP"
+
+[node name="Label" type="Label" parent="Root/HPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "HP  100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MPBar" type="Control" parent="Root"]
+offset_left = 153.0
+offset_top = 53.0
+offset_right = 424.5
+offset_bottom = 106.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("2_stat")
+frame_texture = ExtResource("4_hframe")
+fill_color = Color(0.18, 0.48, 0.85, 1)
+label_text = "MP"
+
+[node name="Label" type="Label" parent="Root/MPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "MP  100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SPBar" type="Control" parent="Root"]
+offset_left = 153.0
+offset_top = 106.0
+offset_right = 424.5
+offset_bottom = 159.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("2_stat")
+frame_texture = ExtResource("4_hframe")
+fill_color = Color(0.86, 0.2, 0.55, 1)
+label_text = "SP"
+
+[node name="Label" type="Label" parent="Root/SPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "SP  0 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VerticalBar" type="Control" parent="Root"]
+visible = false
+offset_left = 424.5
+offset_top = 0.0
+offset_right = 475.9
+offset_bottom = 159.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("2_stat")
+frame_texture = ExtResource("5_vframe")
+orientation = 1
+fill_color = Color(0.95, 0.55, 0.18, 1)
+label_text = "格挡"
+show_numbers = false
+
+[node name="Label" type="Label" parent="Root/VerticalBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "格挡"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuffBar" type="VBoxContainer" parent="Root"]
+offset_left = 0.0
+offset_top = 159.0
+offset_right = 43.0
+offset_bottom = 589.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+script = ExtResource("3_buff")
+
+[node name="BackpackButton" type="Button" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -60.0
+offset_right = 58.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.9, 0.86, 0.74, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBox_btn_normal")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
+text = "B
+背包"
+
+[node name="ItemFeed" type="Panel" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -194.0
+offset_top = -300.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_feed")
+
+[node name="Header" type="Label" parent="Root/ItemFeed"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "获得的物品"
+
+[node name="Line" type="ColorRect" parent="Root/ItemFeed"]
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 184.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.45, 0.45, 0.45, 0.6)
+
+[node name="Entries" type="VBoxContainer" parent="Root/ItemFeed"]
+offset_left = 10.0
+offset_top = 38.0
+offset_right = 184.0
+offset_bottom = 288.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="SettingsButton" type="Button" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 60.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.9, 0.86, 0.74, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_btn_normal")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
+text = "设置"
