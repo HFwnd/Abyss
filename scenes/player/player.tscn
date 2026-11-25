@@ -1,8 +1,8 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
-[ext_resource type="Resource" path="res://data/fei_movement.tres" id="2_move"]
-[ext_resource type="Resource" path="res://data/fei_attacks.tres" id="3_attacks"]
+[ext_resource type="Resource" path="res://data/fu_movement.tres" id="2_move"]
+[ext_resource type="Resource" path="res://data/fu_attacks.tres" id="3_attacks"]
 [ext_resource type="Script" path="res://scripts/player/state_machine.gd" id="4_sm"]
 [ext_resource type="Script" path="res://scripts/player/states/idle.gd" id="5_idle"]
 [ext_resource type="Script" path="res://scripts/player/states/run.gd" id="6_run"]
@@ -16,6 +16,10 @@
 [ext_resource type="Script" path="res://scripts/player/states/crouch.gd" id="18_crouch"]
 [ext_resource type="Script" path="res://scripts/player/states/knocked_down.gd" id="19_knockdown"]
 [ext_resource type="Script" path="res://scripts/player/states/getup.gd" id="20_getup"]
+[ext_resource type="Resource" path="res://data/fu_skills.tres" id="21_skills"]
+[ext_resource type="Resource" path="res://data/fu_stats.tres" id="22_stats"]
+[ext_resource type="Script" path="res://scripts/player/states/skill.gd" id="23_skill_state"]
+[ext_resource type="Script" path="res://scripts/player/states/block.gd" id="24_block_state"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="13_hitbox"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="14_hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="15_health"]
@@ -36,6 +40,8 @@ collision_mask = 1
 script = ExtResource("1_player")
 movement = ExtResource("2_move")
 attack_set = ExtResource("3_attacks")
+skill_set = ExtResource("21_skills")
+stats = ExtResource("22_stats")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -121,6 +127,12 @@ script = ExtResource("19_knockdown")
 
 [node name="GetUp" type="Node" parent="StateMachine"]
 script = ExtResource("20_getup")
+
+[node name="Skill" type="Node" parent="StateMachine"]
+script = ExtResource("23_skill_state")
+
+[node name="Block" type="Node" parent="StateMachine"]
+script = ExtResource("24_block_state")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("12_dead")

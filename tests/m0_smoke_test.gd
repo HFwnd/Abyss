@@ -55,7 +55,11 @@ func run() -> void:
 	await _test_dodge_slowmo()
 	await _test_ling_bullet_time()
 	await _test_air_attack_limit()
+	await _test_air_dash_limit()
 	await _test_camera_follow()
+	await _test_combat_hud()
+	await _test_block_state()
+	await _test_block_grab()
 	await _test_attack_hits_hound()
 	await _test_combo_chain()
 	await _test_combo_turn()
@@ -64,10 +68,18 @@ func run() -> void:
 	await _test_heavy_key_alias()
 	await _test_attack_dash_cancel()
 	await _test_air_attack_double_jump_cancel()
+	await _test_skill_1()
+	await _test_skill_2_tap()
+	await _test_skill_2_charged()
+	await _test_skill_dash_cancel()
+	await _test_skill_no_mp()
+	await _test_mp_regen()
 	await _test_guard_categories()
 	await _test_player_attack_reactions()
 	await _test_crouch_and_attack()
 	await _test_down_slam_speed()
+	await _test_air_attack_to_slam()
+	await _test_down_slam_landing_damage()
 	await _test_knockdown_getup()
 	await _test_invuln_opacity()
 	_test_telegraph_front()
@@ -84,6 +96,9 @@ func _test_input_map() -> void:
 	assert_true(not (KEY_W in jump_codes), "input_jump_no_w")
 	assert_true(KEY_U in _key_codes(&"skill"), "input_skill_u")
 	assert_true(KEY_I in _key_codes(&"special"), "input_special_i")
+	assert_true(KEY_B in _key_codes(&"inventory"), "input_inventory_b")
+	assert_true(KEY_M in _key_codes(&"map"), "input_map_m")
+	assert_true(KEY_Q in _key_codes(&"block"), "input_block_q")
 	assert_true(not (KEY_K in _key_codes(&"heavy")), "input_heavy_no_k")
 
 
@@ -239,7 +254,7 @@ func _test_ling_bullet_time() -> void:
 	await get_tree().create_timer(1.2, true, false, true).timeout
 	assert_true(is_equal_approx(Engine.time_scale, 1.0), "bullet_time_restores")
 	Engine.time_scale = 1.0
-	GameState.current_character = &"ch01_fei"
+	GameState.current_character = &"ch01_fu"
 
 
 func _test_air_attack_limit() -> void:
@@ -258,6 +273,7 @@ func _test_air_attack_limit() -> void:
 	player.air_attack_available = false
 	player.dashes = 2
 	player.exhausted_timer = 0.0
+	player.air_dashes_left = player.movement.max_air_dashes
 	player.state_machine.change_state(&"Dash")
 	await _wait_physics(1)
 	assert_true(player.air_attack_available, "air_dash_resets_air_attack")
@@ -266,6 +282,47 @@ func _test_air_attack_limit() -> void:
 	player.state_machine.change_state(&"Idle")
 	await _wait_physics(1)
 	assert_true(player.air_attack_available, "landing_resets_air_attack")
+
+
+func _test_air_dash_limit() -> void:
+	await _reset_player_ground()
+	player.global_position = Vector2(900, 100)
+	player.velocity = Vector2.ZERO
+	player.dashes = player.movement.dash_count
+	player.exhausted_timer = 0.0
+	player.air_dashes_left = player.movement.max_air_dashes
+	await _wait_physics(2)
+
+	player.state_machine.change_state(&"Dash")
+	await _wait_physics(2)
+	assert_eq(player.air_dashes_left, 1, "air_dash_budget_first")
+	assert_eq(player.state_machine.current_name, &"Dash", "air_dash_first")
+	await _wait_physics(14)
+
+	player.dashes = player.movement.dash_count
+	player.exhausted_timer = 0.0
+	player.state_machine.change_state(&"Dash")
+	await _wait_physics(2)
+	assert_eq(player.air_dashes_left, 0, "air_dash_budget_second")
+	assert_eq(player.state_machine.current_name, &"Dash", "air_dash_second")
+	await _wait_physics(14)
+
+	# 冷却好了也不能继续空中冲刺，必须落地重新起跳。
+	player.dashes = player.movement.dash_count
+	player.exhausted_timer = 0.0
+	player.state_machine.change_state(&"Dash")
+	await _wait_physics(2)
+	assert_eq(player.air_dashes_left, 0, "air_dash_budget_empty")
+	assert_true(player.state_machine.current_name != &"Dash", "air_dash_blocked_until_landing")
+
+	player.global_position = Vector2(900, 960)
+	player.velocity = Vector2.ZERO
+	await _wait_physics(4)
+	assert_eq(
+		player.air_dashes_left,
+		player.movement.max_air_dashes,
+		"air_dash_resets_on_landing"
+	)
 
 
 func _test_camera_follow() -> void:
@@ -278,6 +335,197 @@ func _test_camera_follow() -> void:
 	await _wait_physics(60)
 	var after := camera.get_screen_center_position().x
 	assert_true(after > before + 200.0, "camera_follows_player")
+
+
+func _test_combat_hud() -> void:
+	var hud := room.get_node_or_null("CombatHUD") as CombatHUD
+	assert_true(hud != null, "combat_hud_exists")
+	if hud == null:
+		return
+
+	assert_eq(hud.hp_bar.current_value, 100, "hud_hp_initial")
+	assert_eq(hud.mp_bar.current_value, 100, "hud_mp_initial")
+	assert_eq(hud.sp_bar.current_value, 0, "hud_sp_initial")
+	assert_eq(hud.vertical_bar.current_value, 100, "hud_vertical_initial")
+	assert_true(not hud.vertical_bar.visible, "hud_block_bar_hidden_outside_block")
+	assert_true(hud.portrait_image.texture != null, "hud_portrait_texture")
+	assert_true(hud.hp_bar.frame_texture != null, "hud_hp_frame_texture")
+	assert_true(
+		hud.portrait_image.texture.resource_path.ends_with("fu_face_normal_placeholder.png"),
+		"hud_portrait_normal"
+	)
+
+	# 画像差分：低血量 → 受伤 → 死亡，再回到普通。
+	player.health.current_health = 20
+	await _wait_physics(3)
+	assert_true(
+		hud.portrait_image.texture.resource_path.ends_with("fu_face_low_placeholder.png"),
+		"hud_portrait_low"
+	)
+	player.health.current_health = 100
+	await _wait_physics(3)
+
+	EventBus.player_hurt.emit(5)
+	await _wait_physics(2)
+	assert_true(
+		hud.portrait_image.texture.resource_path.ends_with("fu_face_hurt_placeholder.png"),
+		"hud_portrait_hurt"
+	)
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	assert_true(
+		hud.portrait_image.texture.resource_path.ends_with("fu_face_normal_placeholder.png"),
+		"hud_portrait_hurt_ends"
+	)
+
+	player.is_dead = true
+	await _wait_physics(3)
+	assert_true(
+		hud.portrait_image.texture.resource_path.ends_with("fu_face_dead_placeholder.png"),
+		"hud_portrait_dead"
+	)
+	player.is_dead = false
+	await _wait_physics(3)
+
+	# 填充平滑过渡：血量 100 → 50，显示比例应接近 0.5。
+	player.health.current_health = 50
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	assert_true(
+		hud.hp_bar.display_ratio > 0.35 and hud.hp_bar.display_ratio < 0.65,
+		"hud_hp_transition"
+	)
+	player.health.current_health = 100
+	await get_tree().create_timer(0.4, true, false, true).timeout
+
+	GameState.current_character = &"ch02_ling"
+	await _wait_physics(3)
+	assert_eq(hud.vertical_bar.label_text, "能量", "hud_ling_energy_label")
+	assert_true(
+		hud.vertical_bar.fill_color.is_equal_approx(CombatHUD.ENERGY_COLOR),
+		"hud_ling_energy_color"
+	)
+	assert_true(hud.vertical_bar.visible, "hud_ling_energy_visible")
+	player.energy = 35.0
+	await _wait_physics(3)
+	assert_true(is_equal_approx(hud.vertical_bar.current_value, 35.0), "hud_energy_updates")
+
+	GameState.current_character = &"ch01_fu"
+	await _wait_physics(3)
+	assert_eq(hud.vertical_bar.label_text, "格挡", "hud_fu_block_label")
+	assert_true(
+		hud.vertical_bar.fill_color.is_equal_approx(CombatHUD.BLOCK_COLOR),
+		"hud_fu_block_color"
+	)
+	assert_true(not hud.vertical_bar.visible, "hud_fu_block_hidden")
+
+	player.sp = 40.0
+	await _wait_physics(3)
+	assert_true(is_equal_approx(hud.sp_bar.current_value, 40.0), "hud_sp_updates")
+
+	# Buff：有 buff 时才显示，剩余时间环由 BuffIcon 自己维护。
+	var face_texture: Texture2D = load("res://assets/ui/portraits/fu_face_normal_placeholder.png")
+	hud.buff_bar.add_buff(face_texture, 0.3)
+	await _wait_physics(2)
+	assert_eq(hud.buff_bar.get_child_count(), 1, "hud_buff_shows")
+	await get_tree().create_timer(0.7, true, false, true).timeout
+	assert_eq(hud.buff_bar.get_child_count(), 0, "hud_buff_expires")
+
+	hud.show_message("测试物品", 0.05)
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	assert_true(not hud.item_feed.visible, "hud_feed_hides")
+	player.sp = 0.0
+	player.energy = 0.0
+	player.health.current_health = 100
+
+
+func _test_block_state() -> void:
+	var hud := room.get_node_or_null("CombatHUD") as CombatHUD
+	await _reset_player_ground()
+	player.block_meter = player.stats.max_block
+	await _wait_physics(2)
+
+	Input.action_press(&"block")
+	await _wait_physics(3)
+	assert_eq(player.state_machine.current_name, &"Block", "block_enters")
+	assert_true(player.is_blocking, "block_flag")
+	assert_true(
+		is_equal_approx(player.stats.max_block / player.stats.block_drain_rate, 2.0),
+		"block_duration_2s"
+	)
+	if hud != null:
+		assert_true(hud.vertical_bar.visible, "block_bar_visible")
+
+	var meter_before := player.block_meter
+	await _wait_physics(20)
+	assert_true(player.block_meter < meter_before, "block_meter_drains")
+
+	# 格挡中受伤：75% 减免、不进入硬直，也不获得受击无敌。
+	player.health.current_health = 100
+	player.invuln_timer = 0.0
+	player.health.invulnerable = false
+	player.hurtbox.receive_hit({
+		"amount": 20,
+		"crit": false,
+		"from_position": player.global_position + Vector2(30, 0),
+		"attack_kind": CombatTypes.AttackKind.LIGHT,
+	})
+	HitFeedback.reset_time_scale()
+	assert_eq(player.health.current_health, 95, "block_reduces_damage")
+	assert_eq(player.state_machine.current_name, &"Block", "block_ignores_stagger")
+	assert_true(player.is_blocking, "block_stays_active")
+	assert_true(player.invuln_timer <= 0.0, "block_no_invuln")
+
+	# 没有无敌帧，下一次命中会继续结算。
+	player.hurtbox.receive_hit({
+		"amount": 20,
+		"crit": false,
+		"from_position": player.global_position + Vector2(30, 0),
+		"attack_kind": CombatTypes.AttackKind.LIGHT,
+	})
+	HitFeedback.reset_time_scale()
+	assert_eq(player.health.current_health, 90, "block_no_iframes_second_hit")
+
+	# 格挡条归零：格挡结束，HUD 条隐藏。
+	player.block_meter = 0.1
+	await _wait_physics(6)
+	assert_eq(player.state_machine.current_name, &"Idle", "block_ends_at_zero")
+	assert_true(not player.is_blocking, "block_flag_cleared")
+	if hud != null:
+		assert_true(not hud.vertical_bar.visible, "block_bar_hides_after_end")
+
+	Input.action_release(&"block")
+	await _reset_player_ground()
+
+
+func _test_block_grab() -> void:
+	var hud := room.get_node_or_null("CombatHUD") as CombatHUD
+	await _reset_player_ground()
+	player.block_meter = player.stats.max_block
+	await _wait_physics(2)
+
+	Input.action_press(&"block")
+	await _wait_physics(3)
+	assert_eq(player.state_machine.current_name, &"Block", "block_before_grab")
+
+	player.health.current_health = 100
+	player.invuln_timer = 0.0
+	player.health.invulnerable = false
+	player.hurtbox.receive_hit({
+		"amount": 10,
+		"crit": false,
+		"from_position": player.global_position + Vector2(30, 0),
+		"attack_kind": CombatTypes.AttackKind.GRAB,
+	})
+	HitFeedback.reset_time_scale()
+	await _wait_physics(2)
+	assert_eq(player.state_machine.current_name, &"Grabbed", "block_grabbed")
+	assert_true(not player.is_blocking, "block_ends_on_grab")
+	if hud != null:
+		assert_true(not hud.vertical_bar.visible, "block_bar_hides_on_grab")
+
+	await get_tree().create_timer(0.8, true, false, true).timeout
+	assert_true(player.state_machine.current_name != &"Grabbed", "grab_releases")
+	Input.action_release(&"block")
+	await _reset_player_ground()
 
 
 func _test_attack_hits_hound() -> void:
@@ -304,8 +552,9 @@ func _test_attack_hits_hound() -> void:
 
 	await _wait_physics(11)
 	assert_true(hound.health.current_health < before, "attack_damages_hound")
-	# 20 攻击力 × 0.8 轻击倍率 × 0.5 防御区 = 8
-	assert_eq(before - hound.health.current_health, 8, "attack_damage_amount")
+	# 20 攻击力 × 0.8 轻击倍率 × 0.5 防御区 = 8；基础暴击率 5%，暴击时 ×1.5 = 12。
+	var dealt := before - hound.health.current_health
+	assert_true(dealt == 8 or dealt == 12, "attack_damage_amount")
 	assert_true(
 		get_tree().get_nodes_in_group(&"damage_number").size() > 0,
 		"damage_number_spawned"
@@ -358,15 +607,26 @@ func _test_combo_turn() -> void:
 func _reset_player_ground() -> void:
 	Input.action_release(&"light")
 	Input.action_release(&"heavy")
+	Input.action_release(&"skill")
+	Input.action_release(&"special")
+	Input.action_release(&"block")
+	HitFeedback.reset_time_scale()
 	player.global_position = Vector2(600, 960)
 	player.velocity = Vector2.ZERO
 	player.health.current_health = 100
 	player.health.invulnerable = false
 	player.invuln_timer = 0.0
 	player.hurtbox.enabled = true
+	player.hurtbox.damage_reduction = 0.0
+	player.is_blocking = false
+	player.block_meter = player.stats.max_block
+	player.block_regen_cooldown = 0.0
 	player.dashes = player.movement.dash_count
 	player.exhausted_timer = 0.0
 	player.air_jumps_left = player.movement.max_air_jumps
+	player.air_dashes_left = player.movement.max_air_dashes
+	player.mp = player.stats.max_mp
+	player.mp_regen_cooldown = 0.0
 	player.state_machine.change_state(&"Idle")
 	await _wait_physics(2)
 
@@ -451,6 +711,128 @@ func _test_air_attack_double_jump_cancel() -> void:
 	assert_eq(player.air_jumps_left, 0, "air_attack_cancel_uses_air_jump")
 	await _wait_physics(40)
 	await _reset_player_ground()
+
+
+func _set_skill_target(x: float) -> void:
+	if hound == null:
+		return
+	hound.global_position = Vector2(x, 960)
+	hound.health.current_health = hound.health.max_health
+	hound.health.invulnerable = false
+	hound.state = Hound.AI.PATROL
+	hound.state_timer = 0.0
+	hound.hurtbox.enabled = true
+	hound.set_physics_process(false)
+	hound.sprite.modulate = Color.WHITE
+
+
+# U：裂地斩，20 MP，3.0× 伤害，140 px 地面冲击波。
+func _test_skill_1() -> void:
+	await _reset_player_ground()
+	if hound == null:
+		return
+	_set_skill_target(660.0)
+	player.facing = 1
+	var before := hound.health.current_health
+	Input.action_press(&"skill")
+	await _wait_physics(2)
+	Input.action_release(&"skill")
+	assert_eq(player.state_machine.current_name, &"Skill", "skill_1_state")
+	assert_true(is_equal_approx(player.mp, 80.0), "skill_1_mp_cost")
+	await _wait_physics(16)
+	var dealt := before - hound.health.current_health
+	assert_true(dealt == 30 or dealt == 45, "skill_1_damage")
+	await _wait_physics(40)
+	assert_eq(player.state_machine.current_name, &"Idle", "skill_1_returns_idle")
+
+
+# I：蓄力横斩点按，2.0× 伤害。
+func _test_skill_2_tap() -> void:
+	await _reset_player_ground()
+	if hound == null:
+		return
+	_set_skill_target(650.0)
+	player.facing = 1
+	var before := hound.health.current_health
+	Input.action_press(&"special")
+	await _wait_physics(2)
+	Input.action_release(&"special")
+	assert_eq(player.state_machine.current_name, &"Skill", "skill_2_tap_state")
+	assert_true(is_equal_approx(player.mp, 80.0), "skill_2_tap_mp_cost")
+	await _wait_physics(20)
+	var dealt := before - hound.health.current_health
+	assert_true(dealt == 20 or dealt == 30, "skill_2_tap_damage")
+	await _wait_physics(40)
+	assert_eq(player.state_machine.current_name, &"Idle", "skill_2_tap_returns_idle")
+
+
+# I：蓄力 0.5 s 后释放，4.0× 伤害。
+func _test_skill_2_charged() -> void:
+	await _reset_player_ground()
+	if hound == null:
+		return
+	_set_skill_target(650.0)
+	player.facing = 1
+	var before := hound.health.current_health
+	Input.action_press(&"special")
+	await _wait_physics(2)
+	assert_true(is_equal_approx(player.mp, 80.0), "skill_2_charged_mp_cost")
+	await _wait_physics(36)
+	Input.action_release(&"special")
+	await _wait_physics(20)
+	var dealt := before - hound.health.current_health
+	# 暴击 60 会被猎犬 45 HP 截断，因此也可能是 45。
+	assert_true(dealt == 40 or dealt == 45, "skill_2_charged_damage")
+	await _wait_physics(40)
+	assert_eq(player.state_machine.current_name, &"Idle", "skill_2_charged_returns_idle")
+
+
+# 裂地斩可被冲刺取消。
+func _test_skill_dash_cancel() -> void:
+	await _reset_player_ground()
+	if hound != null:
+		hound.global_position = Vector2(3000, 960)
+	player.facing = 1
+	player.state_machine.change_state(&"Skill", {"id": &"skill_1"})
+	await _wait_physics(14)
+	Input.action_press(&"dash")
+	await _wait_physics(2)
+	Input.action_release(&"dash")
+	assert_eq(player.state_machine.current_name, &"Dash", "skill_1_dash_cancel")
+	await _wait_physics(30)
+
+
+# MP 不足时不进施法、不扣 MP。
+func _test_skill_no_mp() -> void:
+	await _reset_player_ground()
+	if hound != null:
+		hound.global_position = Vector2(3000, 960)
+	player.mp = 10.0
+	player.mp_regen_cooldown = 0.0
+	Input.action_press(&"skill")
+	await _wait_physics(2)
+	Input.action_release(&"skill")
+	assert_eq(player.state_machine.current_name, &"Idle", "skill_no_mp_stays_idle")
+	assert_true(player.mp < 20.0, "skill_no_mp_not_spent")
+
+
+# 停止消耗 0.6 s 后，MP 按 35/s 回复。
+func _test_mp_regen() -> void:
+	await _reset_player_ground()
+	if hound != null:
+		hound.global_position = Vector2(3000, 960)
+	assert_true(is_equal_approx(player.stats.mp_regen_delay, 2.5), "mp_regen_delay_2_5s")
+
+	# 冷却未结束时不应回复。
+	player.mp = 0.0
+	player.mp_regen_cooldown = 0.5
+	await _wait_physics(20)
+	assert_true(player.mp < 1.0, "mp_regen_waits_for_delay")
+
+	player.mp = 0.0
+	player.mp_regen_cooldown = 0.0
+	await _wait_physics(60)
+	assert_true(player.mp > 30.0 and player.mp <= 36.0, "mp_regen_35_per_sec")
 
 
 func _hit_hound(target: Hound, kind: int, amount := 8) -> bool:
@@ -578,6 +960,67 @@ func _test_down_slam_speed() -> void:
 	await _wait_physics(1)
 	assert_true(player.velocity.y >= 1300.0, "down_slam_fast_fall")
 	await _wait_physics(40)
+
+
+func _test_air_attack_to_slam() -> void:
+	await _reset_player_ground()
+	if hound != null:
+		hound.global_position = Vector2(3000, 960)
+	player.global_position = Vector2(600, 400)
+	player.velocity = Vector2.ZERO
+	player.air_dashes_left = player.movement.max_air_dashes
+	await _wait_physics(2)
+
+	player.state_machine.change_state(&"Attack", {"id": &"air_attack"})
+	await _wait_physics(10)
+	Input.action_press(&"down")
+	player.attack_buffer = 0.1
+	await _wait_physics(2)
+	assert_true(player.current_attack != null, "air_attack_chain_slam_exists")
+	if player.current_attack != null:
+		assert_eq(player.current_attack.id, &"down_slam", "air_attack_chains_to_slam")
+	Input.action_release(&"down")
+
+	for i in 60:
+		await _wait_physics(1)
+		if player.is_on_floor():
+			break
+	await _wait_physics(20)
+	assert_eq(player.state_machine.current_name, &"Idle", "chain_slam_returns_idle")
+
+
+func _test_down_slam_landing_damage() -> void:
+	await _reset_player_ground()
+	if hound == null:
+		return
+	hound.global_position = Vector2(600, 960)
+	hound.health.current_health = hound.health.max_health
+	hound.health.invulnerable = false
+	hound.state = Hound.AI.PATROL
+	hound.state_timer = 0.0
+	hound.hurtbox.enabled = true
+	hound.set_physics_process(false)
+
+	player.global_position = Vector2(600, 400)
+	player.velocity = Vector2.ZERO
+	await _wait_physics(2)
+	var before := hound.health.current_health
+
+	player.state_machine.change_state(&"Attack", {"id": &"down_slam"})
+	await _wait_physics(10)
+	assert_true(hound.health.current_health == before, "down_slam_air_no_damage")
+	assert_true(not player.hitbox.active, "down_slam_air_hitbox_off")
+
+	var landed := false
+	for i in 60:
+		await _wait_physics(1)
+		if player.is_on_floor():
+			landed = true
+			break
+	assert_true(landed, "down_slam_lands")
+	await _wait_physics(10)
+	assert_true(hound.health.current_health < before, "down_slam_landing_damage")
+	await _wait_physics(20)
 
 
 func _test_knockdown_getup() -> void:

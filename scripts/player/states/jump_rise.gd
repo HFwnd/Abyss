@@ -19,8 +19,12 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state(&"Dash")
 		return
 
+	if player.attack_buffer > 0.0 and player.is_down_held() and player.consume_light():
+		state_machine.change_state(&"Attack", {"id": &"down_slam"})
+		return
+
 	if player.attack_buffer > 0.0 and player.air_attack_available and player.consume_light():
-		state_machine.change_state(&"Attack", {"id": player.air_attack_id()})
+		state_machine.change_state(&"Attack", {"id": &"air_attack"})
 		return
 
 	if player.velocity.y >= 0.0:

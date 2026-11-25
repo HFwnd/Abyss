@@ -4,12 +4,20 @@ var timer := 0.0
 
 
 func enter(_msg := {}) -> void:
-	if not player.consume_dash():
-		state_machine.change_state(&"Idle")
-		return
 	if not player.is_on_floor():
+		if player.air_dashes_left <= 0:
+			state_machine.change_state(&"JumpFall")
+			return
+		if not player.consume_dash():
+			state_machine.change_state(&"JumpFall")
+			return
+		player.air_dashes_left -= 1
 		# 空中冲刺重置空中平A。
 		player.air_attack_available = true
+	else:
+		if not player.consume_dash():
+			state_machine.change_state(&"Idle")
+			return
 	timer = player.movement.dash_duration
 	player.velocity = Vector2(player.facing * player.movement.dash_speed, 0.0)
 	player.play_anim(&"dash", true)

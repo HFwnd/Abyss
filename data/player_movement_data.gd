@@ -22,6 +22,8 @@ extends Resource
 @export var dash_speed := 1520.0
 @export var dash_duration := 0.14
 @export var dash_count := 2
+## 每次离地后最多可用的空中冲刺次数；冷却只恢复冲刺次数，不恢复空中次数。
+@export var max_air_dashes := 2
 @export var dash_recharge_time := 0.35
 @export var dash_exhausted_lock := 0.80
 @export var dash_invuln_delay := 0.04
@@ -30,7 +32,26 @@ extends Resource
 @export_group("受击")
 @export var hurt_stagger := 0.30
 @export var hurt_invuln := 0.80
-@export var hurt_knockback := 280.0
+## 轻击：只出僵直的水平推力，不击飞。
+@export var hurt_light_knockback := Vector2(180.0, 0.0)
+## 重击：击飞，可在空中受身恢复。
+@export var hurt_heavy_knockback := Vector2(280.0, -720.0)
+## 被抓取的控制时长。
+@export var grab_duration := 0.5
+## 被抓取期间的无敌时间。
+@export var grab_invuln := 0.5
+## 抓取释放时的击飞。
+@export var grab_release_knockback := Vector2(360.0, -760.0)
+## 玩家死亡时的击飞。
+@export var death_knockback := Vector2(420.0, -900.0)
+
+@export_group("空中受身")
+## 受身时保留的水平速度比例。
+@export var air_recover_h_ratio := 0.3
+## 受身向上速度。
+@export var air_recover_velocity_y := -420.0
+## 受身附带的无敌时间。
+@export var air_recover_invuln := 0.25
 
 @export_group("攻击输入")
 ## 地面长按普攻达到该时长后触发重击；短按释放则触发轻击。

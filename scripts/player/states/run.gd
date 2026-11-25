@@ -25,6 +25,18 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state(&"Crouch")
 		return
 
+	if Input.is_action_pressed(&"block") and player.can_block():
+		state_machine.change_state(&"Block")
+		return
+
+	if player.skill_buffer > 0.0 and player.consume_skill():
+		state_machine.change_state(&"Skill", {"id": &"skill_1"})
+		return
+
+	if player.special_buffer > 0.0 and player.consume_special():
+		state_machine.change_state(&"Skill", {"id": &"charge_slash"})
+		return
+
 	if player.heavy_buffer > 0.0 and player.consume_heavy():
 		state_machine.change_state(&"Attack", {"id": &"heavy"})
 		return

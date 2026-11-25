@@ -9,6 +9,8 @@ signal guarded(info: Dictionary)
 @export var health: Health
 @export var resistance := 0.0
 @export var enabled := true
+## 受击减免（0–1），用于格挡等状态。
+@export_range(0.0, 1.0) var damage_reduction := 0.0
 ## 受击分类：普通 / 硬体（蓝）/ 霸体（黄）/ 无敌（紫）。
 @export_enum("Normal", "Hard", "Armor", "Invincible") var guard: int = CombatTypes.HurtGuard.NORMAL
 
@@ -25,6 +27,10 @@ func receive_hit(info: Dictionary) -> bool:
 	if guard == CombatTypes.HurtGuard.INVINCIBLE:
 		guarded.emit(info)
 		return false
+
+	if damage_reduction > 0.0:
+		var reduced := maxi(1, int(round(float(info.get("amount", 0)) * (1.0 - damage_reduction))))
+		info["amount"] = reduced
 
 	var kind: int = int(info.get("attack_kind", CombatTypes.AttackKind.LIGHT))
 	var stagger := true

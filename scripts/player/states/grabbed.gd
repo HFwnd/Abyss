@@ -17,7 +17,10 @@ func physics_update(delta: float) -> void:
 	player.velocity = Vector2.ZERO
 	timer -= delta
 	if timer <= 0.0:
-		player.velocity = Vector2(direction * 360.0, -760.0)
+		player.velocity = Vector2(
+			direction * player.movement.grab_release_knockback.x,
+			player.movement.grab_release_knockback.y
+		)
 		state_machine.change_state(&"Hurt", {
 			"knockback": player.velocity,
 			"can_recover": true,

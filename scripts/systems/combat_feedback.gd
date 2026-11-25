@@ -89,6 +89,47 @@ static func attack_arc(world: Node, at: Vector2, facing: int, kind: int) -> void
 	tween.chain().tween_callback(arc.queue_free)
 
 
+# 裂地斩的地面冲击波：横向拉伸的冲击环。
+static func shockwave(world: Node, at: Vector2, facing: int) -> void:
+	if world == null or not world.is_inside_tree():
+		return
+	var ring := Sprite2D.new()
+	ring.texture = IMPACT_RING
+	ring.texture_filter = 2
+	ring.global_position = at
+	ring.z_index = 40
+	ring.flip_h = facing < 0
+	ring.scale = Vector2(0.35, 0.18)
+	ring.modulate = Color(1.0, 0.72, 0.32, 0.95)
+	world.add_child(ring)
+
+	var tween := ring.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(ring, "scale", Vector2(1.5, 0.5), 0.22)
+	tween.tween_property(ring, "modulate:a", 0.0, 0.22)
+	tween.chain().tween_callback(ring.queue_free)
+
+
+# 蓄力完成：青色小光环提示。
+static func charge_ready(world: Node, at: Vector2) -> void:
+	if world == null or not world.is_inside_tree():
+		return
+	var ring := Sprite2D.new()
+	ring.texture = IMPACT_RING
+	ring.texture_filter = 2
+	ring.global_position = at
+	ring.z_index = 45
+	ring.scale = Vector2(0.2, 0.2)
+	ring.modulate = Color(0.55, 0.85, 1.0, 0.9)
+	world.add_child(ring)
+
+	var tween := ring.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(ring, "scale", Vector2(0.65, 0.65), 0.18)
+	tween.tween_property(ring, "modulate:a", 0.0, 0.18)
+	tween.chain().tween_callback(ring.queue_free)
+
+
 static func _flash(sprite: CanvasItem) -> void:
 	if not is_instance_valid(sprite):
 		return

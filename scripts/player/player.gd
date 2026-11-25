@@ -1,14 +1,16 @@
 class_name Player
 extends CharacterBody2D
 
-const FEI_DODGE_SLOWMO := 0.35
-const FEI_DODGE_TIME_SCALE := 0.35
+const FU_DODGE_SLOWMO := 0.35
+const FU_DODGE_TIME_SCALE := 0.35
 const LING_BULLET_TIME := 0.9
 const LING_BULLET_TIME_SCALE := 0.15
 
 @export var movement: PlayerMovementData
 @export var attack_set: AttackSet
-@export var manifest_path := "res://assets/characters/ch01_fei/animations/manifest.json"
+@export var skill_set: SkillSet
+@export var stats: PlayerStatsData
+@export var manifest_path := "res://assets/characters/ch01_fu/animations/manifest.json"
 @export var attack_power := 20.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -22,15 +24,26 @@ var facing := 1
 var dashes := 2
 var dash_recharge := 0.0
 var exhausted_timer := 0.0
+var air_dashes_left := 0
+var _was_on_floor := false
 var coyote_timer := 0.0
 var invuln_timer := 0.0
 var jump_buffer := 0.0
 var attack_buffer := 0.0
 var heavy_buffer := 0.0
 var dash_buffer := 0.0
+var skill_buffer := 0.0
+var special_buffer := 0.0
 var _light_hold_time := 0.0
 var _light_hold_fired := false
 var _light_press_grounded := false
+var mp := 100.0
+var mp_regen_cooldown := 0.0
+var sp := 0.0
+var energy := 0.0
+var block_meter := 0.0
+var block_regen_cooldown := 0.0
+var is_blocking := false
 var air_jumps_left := 0
 var air_attack_available := true
 var is_dead := false
@@ -52,10 +65,18 @@ func _ready() -> void:
 	hurtbox.hit_received.connect(_on_hit_received)
 	hurtbox.dodged.connect(_on_dodged)
 	hurtbox.lethal_hit.connect(_on_lethal_hit)
+	# 慢动作结束的时机由 HitFeedback 统一计时并广播。
+	HitFeedback.dodge_slowmo_ended.connect(_on_dodge_slowmo_ended)
 	hitbox.source = self
 
 	dashes = movement.dash_count
 	air_jumps_left = movement.max_air_jumps
+	air_dashes_left = movement.max_air_dashes
+	_was_on_floor = is_on_floor()
+	if stats == null:
+		stats = PlayerStatsData.new()
+	mp = stats.max_mp
+	block_meter = stats.max_block
 
 	GameState.register_player(self)
 	GameState.register_camera(camera)
@@ -84,6 +105,7 @@ func _physics_process(delta: float) -> void:
 	_update_buffers(delta)
 	state_machine.physics_update(delta)
 	move_and_slide()
+	_update_ground_transition()
 	_update_facing_visual()
 
 	if global_position.y > 2400.0:
@@ -110,17 +132,36 @@ func _update_timers(delta: float) -> void:
 				dash_recharge -= movement.dash_recharge_time
 				dashes += 1
 
+	# 魔力：停止消耗 2.5 s 后按 35/s 回复。
+	if mp_regen_cooldown > 0.0:
+		mp_regen_cooldown = maxf(mp_regen_cooldown - delta, 0.0)
+	else:
+		mp = minf(stats.max_mp, mp + stats.mp_regen_rate * delta)
+
+	# 格挡条：格挡中由 Block 状态消耗，非格挡时回复。
+	if not is_blocking:
+		if block_regen_cooldown > 0.0:
+			block_regen_cooldown = maxf(block_regen_cooldown - delta, 0.0)
+		else:
+			block_meter = minf(stats.max_block, block_meter + stats.block_regen_rate * delta)
+
 
 func _update_buffers(delta: float) -> void:
 	jump_buffer = maxf(jump_buffer - delta, 0.0)
 	attack_buffer = maxf(attack_buffer - delta, 0.0)
 	heavy_buffer = maxf(heavy_buffer - delta, 0.0)
 	dash_buffer = maxf(dash_buffer - delta, 0.0)
+	skill_buffer = maxf(skill_buffer - delta, 0.0)
+	special_buffer = maxf(special_buffer - delta, 0.0)
 
 	if Input.is_action_just_pressed(&"jump"):
 		jump_buffer = movement.input_buffer
 	if Input.is_action_just_pressed(&"dash"):
 		dash_buffer = movement.input_buffer
+	if Input.is_action_just_pressed(&"skill"):
+		skill_buffer = movement.input_buffer
+	if Input.is_action_just_pressed(&"special"):
+		special_buffer = movement.input_buffer
 
 	# 轻击键：地面短按释放 = 轻击；地面长按到阈值 = 重击。
 	# 空中按下立即出空中攻击（长按不影响），保持空连手感。
@@ -202,8 +243,8 @@ func do_double_jump() -> void:
 
 # 空中受身：重击击飞后按跳键恢复，不消耗二段跳次数。
 func do_air_recover() -> void:
-	velocity = Vector2(velocity.x * 0.3, -420.0)
-	invuln_timer = maxf(invuln_timer, 0.25)
+	velocity = Vector2(velocity.x * movement.air_recover_h_ratio, movement.air_recover_velocity_y)
+	invuln_timer = maxf(invuln_timer, movement.air_recover_invuln)
 	air_attack_available = true
 
 
@@ -228,8 +269,50 @@ func consume_heavy() -> bool:
 	return true
 
 
+func consume_skill() -> bool:
+	if skill_buffer <= 0.0:
+		return false
+	skill_buffer = 0.0
+	return true
+
+
+func consume_special() -> bool:
+	if special_buffer <= 0.0:
+		return false
+	special_buffer = 0.0
+	return true
+
+
+# 技能消耗：MP 不足返回 false，不扣除。
+func try_spend_mp(cost: int) -> bool:
+	if mp < float(cost):
+		return false
+	mp -= float(cost)
+	mp_regen_cooldown = stats.mp_regen_delay
+	return true
+
+
+# SP 预留接口：绋的格挡 / 泠的闪避接入后从对应事件调用。
+func gain_sp(amount: float) -> void:
+	sp = clampf(sp + amount, 0.0, stats.max_sp)
+
+
+# 格挡 / 能量预留接口。
+func gain_energy(amount: float) -> void:
+	energy = clampf(energy + amount, 0.0, stats.max_energy)
+
+
 func wants_dash() -> bool:
-	return dash_buffer > 0.0 and dashes > 0 and exhausted_timer <= 0.0
+	return dash_buffer > 0.0 and dashes > 0 and exhausted_timer <= 0.0 \
+		and (is_on_floor() or air_dashes_left > 0)
+
+
+# 每次离地 / 落地都重置空中冲刺额度；空中冷却不会补充额度。
+func _update_ground_transition() -> void:
+	var on_floor := is_on_floor()
+	if on_floor != _was_on_floor:
+		air_dashes_left = movement.max_air_dashes
+	_was_on_floor = on_floor
 
 
 func consume_dash() -> bool:
@@ -246,6 +329,10 @@ func consume_dash() -> bool:
 
 func wants_air_attack() -> bool:
 	return attack_buffer > 0.0
+
+
+func can_block() -> bool:
+	return block_meter > 0.0 and not is_dead
 
 
 func air_attack_id() -> StringName:
@@ -268,7 +355,6 @@ func _on_hit_received(info: Dictionary) -> void:
 		return
 	CombatFeedback.hit(get_parent(), global_position + Vector2(0, -72), info, sprite)
 	EventBus.player_hurt.emit(int(info.amount))
-	invuln_timer = movement.hurt_invuln
 
 	var direction := 1.0
 	if info.has("from_position"):
@@ -277,29 +363,45 @@ func _on_hit_received(info: Dictionary) -> void:
 			direction = -float(facing)
 
 	var kind: int = int(info.get("attack_kind", CombatTypes.AttackKind.LIGHT))
+
+	# 抓取无视格挡：被抓取并结束格挡。
+	if kind == CombatTypes.AttackKind.GRAB:
+		invuln_timer = maxf(invuln_timer, movement.grab_invuln)
+		state_machine.change_state(&"Grabbed", {
+			"direction": direction,
+			"duration": movement.grab_duration,
+		})
+		return
+
+	# 格挡普通 / 重击：伤害已由 Hurtbox 减免，不进入硬直，也不获得受击无敌。
+	if is_blocking:
+		return
+
+	invuln_timer = movement.hurt_invuln
+
 	match kind:
 		CombatTypes.AttackKind.HEAVY:
 			# 重击：击飞；升级二段跳后可在空中受身。
 			state_machine.change_state(&"Hurt", {
-				"knockback": Vector2(direction * 280.0, -720.0),
+				"knockback": Vector2(
+					direction * movement.hurt_heavy_knockback.x,
+					movement.hurt_heavy_knockback.y
+				),
 				"can_recover": true,
-			})
-		CombatTypes.AttackKind.GRAB:
-			# 抓取：控制住，抓取结束后击飞。
-			invuln_timer = maxf(invuln_timer, 0.5)
-			state_machine.change_state(&"Grabbed", {
-				"direction": direction,
-				"duration": 0.5,
 			})
 		_:
 			# 轻击：只出僵直，不击飞。
 			state_machine.change_state(&"Hurt", {
-				"knockback": Vector2(direction * 180.0, 0.0),
+				"knockback": Vector2(
+					direction * movement.hurt_light_knockback.x,
+					movement.hurt_light_knockback.y
+				),
 				"can_recover": false,
 			})
 
 
 # 闪避窗口内被敌人攻击判定命中：绋触发短暂慢动作，泠触发子弹时间。
+# 计时交给 HitFeedback，结束时通过 dodge_slowmo_ended 解除防重入标记。
 func _on_dodged(_info: Dictionary) -> void:
 	if is_dead or _dodge_slowmo_active:
 		return
@@ -308,12 +410,14 @@ func _on_dodged(_info: Dictionary) -> void:
 
 	_dodge_slowmo_active = true
 	var is_ling := GameState.current_character == &"ch02_ling"
-	var duration := LING_BULLET_TIME if is_ling else FEI_DODGE_SLOWMO
-	var scale := LING_BULLET_TIME_SCALE if is_ling else FEI_DODGE_TIME_SCALE
+	var duration := LING_BULLET_TIME if is_ling else FU_DODGE_SLOWMO
+	var scale := LING_BULLET_TIME_SCALE if is_ling else FU_DODGE_TIME_SCALE
 
 	EventBus.time_slow_started.emit(duration, scale, is_ling)
 	HitFeedback.dodge_slowmo(duration, scale)
-	await get_tree().create_timer(duration, true, false, true).timeout
+
+
+func _on_dodge_slowmo_ended() -> void:
 	_dodge_slowmo_active = false
 
 
@@ -339,7 +443,7 @@ func _on_died() -> void:
 		var direction := signf(global_position.x - from.x)
 		if direction == 0.0:
 			direction = -float(facing)
-		launch = Vector2(direction * 420.0, -900.0)
+		launch = Vector2(direction * movement.death_knockback.x, movement.death_knockback.y)
 		HitFeedback.death_slowmo(0.3)
 	_pending_death_info.clear()
 

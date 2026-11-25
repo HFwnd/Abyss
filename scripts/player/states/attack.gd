@@ -4,6 +4,8 @@ var data: AttackData
 var frame_accum := 0.0
 var hitbox_on := false
 var buffered: StringName = &""
+var slam_landed := false
+var slam_timer := 0.0
 
 
 func enter(msg := {}) -> void:
@@ -23,6 +25,8 @@ func enter(msg := {}) -> void:
 	frame_accum = 0.0
 	hitbox_on = false
 	buffered = &""
+	slam_landed = false
+	slam_timer = 0.0
 	player.play_anim(data.animation, true)
 	player.sprite.frame = 0
 
@@ -38,6 +42,17 @@ func physics_update(delta: float) -> void:
 	var startup := data.startup_frames
 	var active_end := startup + data.active_frames
 	var total := data.total_frames()
+
+	if data.id == &"down_slam":
+		_update_down_slam(delta)
+		return
+
+	# 空中攻击 → 下落攻击：攻击启动后按住下 + 按普攻即可派生。
+	if not player.is_on_floor() and data.id == &"air_attack" \
+			and frame >= startup and player.attack_buffer > 0.0 and player.is_down_held():
+		if player.consume_light():
+			state_machine.change_state(&"Attack", {"id": &"down_slam"})
+			return
 
 	# 横向位移：启动帧内匀速前冲；否则按攻击移速比例跟随输入。
 	if frame < startup and data.lunge_distance > 0.0:
@@ -117,3 +132,47 @@ func physics_update(delta: float) -> void:
 			state_machine.change_state(&"Idle")
 		else:
 			state_machine.change_state(&"JumpFall")
+
+
+# 下落攻击：空中不造成伤害；落地瞬间才开判定，随后快速恢复。
+func _update_down_slam(delta: float) -> void:
+	player.velocity.x = move_toward(
+		player.velocity.x, 0.0, player.movement.deceleration * delta
+	)
+
+	if not player.is_on_floor():
+		player.velocity.y = data.slam_speed
+		player.hitbox.deactivate()
+		hitbox_on = false
+
+		# 空中仍可被冲刺或二段跳取消。
+		if player.wants_dash():
+			state_machine.change_state(&"Dash")
+			return
+		if player.jump_buffer > 0.0 and player.can_double_jump():
+			player.consume_jump_buffer()
+			player.do_double_jump()
+			state_machine.change_state(&"JumpRise")
+			return
+		return
+
+	player.velocity.y = 0.0
+
+	if not slam_landed:
+		slam_landed = true
+		slam_timer = 0.0
+		player.play_anim(data.animation, true)
+		player.sprite.frame = 0
+		player.hitbox.activate(data, player.facing, player.attack_power)
+		var at: Vector2 = player.global_position + Vector2(player.facing * 40.0, -8.0)
+		CombatFeedback.attack_arc(player.get_parent(), at, player.facing, data.attack_kind)
+		CombatFeedback.shockwave(player.get_parent(), at, player.facing)
+		hitbox_on = true
+
+	slam_timer += delta * 60.0
+	if hitbox_on and slam_timer >= float(data.active_frames):
+		player.hitbox.deactivate()
+		hitbox_on = false
+	if slam_timer >= float(data.active_frames + data.recovery_frames):
+		player.hitbox.deactivate()
+		state_machine.change_state(&"Idle")
