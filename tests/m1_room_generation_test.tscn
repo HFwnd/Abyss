@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/m1_room_generation_test.gd" id="1_gen"]
+
+[node name="M1RoomGenerationTest" type="Node"]
+script = ExtResource("1_gen")

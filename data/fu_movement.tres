@@ -1,8 +1,6 @@
-[gd_resource type="Resource" script_class="PlayerMovementData" format=3 uid="uid://ct7mjuqdq8og8"]
+[gd_resource type="Resource" script_class="PlayerMovementData" format=3]
 
-[ext_resource type="Script" uid="uid://crcp5gr01q032" path="res://data/player_movement_data.gd" id="1_move"]
+[ext_resource type="Script" path="res://data/player_movement_data.gd" id="1_move"]
 
 [resource]
 script = ExtResource("1_move")
-dash_speed = 1050.0
-dash_duration = 0.23

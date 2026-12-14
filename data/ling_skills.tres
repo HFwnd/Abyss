@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillSet" format=3]
+
+[ext_resource type="Script" path="res://data/skill_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://data/skill_data.gd" id="2_skill"]
+
+[sub_resource type="Resource" id="SkillData_skill_1"]
+script = ExtResource("2_skill")
+mp_cost = 15
+dash_cancel = true
+light_followup = true
+id = &"skill_1"
+display_name = "影袭"
+animation = &"skill_1"
+startup_frames = 6
+active_frames = 3
+recovery_frames = 10
+damage_multiplier = 1.5
+toughness_damage = 15
+hitbox_size = Vector2(105, 48)
+hitbox_offset = Vector2(60, 30)
+lunge_distance = 200.0
+energy_gain = 10.0
+
+[sub_resource type="Resource" id="SkillData_charge_slash"]
+script = ExtResource("2_skill")
+charge_max_time = 0.5
+charged_damage_multiplier = 4.0
+charged_toughness_damage = 35
+id = &"charge_slash"
+display_name = "蓄力横斩"
+animation = &"heavy"
+attack_kind = 1
+startup_frames = 6
+recovery_frames = 18
+damage_multiplier = 2.0
+toughness_damage = 15
+hitbox_size = Vector2(120, 88)
+hitbox_offset = Vector2(70, 0)
+hitstop = 0.08
+shake_strength = 2.0
+
+[resource]
+script = ExtResource("1_set")
+skills = Array[ExtResource("2_skill")]([SubResource("SkillData_skill_1"), SubResource("SkillData_charge_slash")])

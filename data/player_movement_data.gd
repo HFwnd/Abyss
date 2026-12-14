@@ -15,12 +15,13 @@ extends Resource
 @export var fall_gravity_scale := 0.8
 @export var double_jump_velocity := -920.0
 @export var max_air_jumps := 1
-@export var coyote_time := 0.08
-@export var input_buffer := 0.10
+# 土狼时间与输入缓冲是全局手感参数：放在 Player 基类常量（COYOTE_TIME / INPUT_BUFFER），
+# 不作为本资源的导出项，禁止写进 fu_movement / ling_movement 专属资源。
 
 @export_group("冲刺")
-@export var dash_speed := 1520.0
-@export var dash_duration := 0.14
+## 冲刺基线（两主角同值，见《主角数值》表）；角色差异只写各自 movement 资源。
+@export var dash_speed := 1050.0
+@export var dash_duration := 0.23
 @export var dash_count := 2
 ## 每次离地后最多可用的空中冲刺次数；冷却只恢复冲刺次数，不恢复空中次数。
 @export var max_air_dashes := 2

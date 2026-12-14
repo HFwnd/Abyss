@@ -18,6 +18,9 @@ func enter(msg := {}) -> void:
 	player.current_attack = data
 	player.hitbox.deactivate()
 	player.velocity.x = 0.0
+	# 泠的连段记忆：起手轻击时推进连段序号（light_3 走完归位 light_1）；闪避不重置。
+	if data.id.begins_with(&"light"):
+		player.combo_next = data.next_attack if data.next_attack != &"" else &"light_1"
 	if data.slam_speed > 0.0:
 		player.velocity.y = data.slam_speed
 	if not player.is_on_floor() and (data.id == &"air_attack" or data.id == &"down_slam"):
@@ -55,6 +58,7 @@ func physics_update(delta: float) -> void:
 			return
 
 	# 横向位移：启动帧内匀速前冲；否则按攻击移速比例跟随输入。
+	# velocity 存真实单位（子弹时间由积分边界统一缩放，不再 ×time_comp）。
 	if frame < startup and data.lunge_distance > 0.0:
 		var lunge_time := maxf(float(startup) / 60.0, 0.001)
 		player.velocity.x = player.facing * data.lunge_distance / lunge_time

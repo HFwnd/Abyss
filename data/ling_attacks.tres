@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="AttackSet" format=3]
+
+[ext_resource type="Script" path="res://data/attack_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://data/attack_data.gd" id="2_attack"]
+
+[sub_resource type="Resource" id="AttackData_light_1"]
+script = ExtResource("2_attack")
+id = &"light_1"
+display_name = "轻击 1"
+startup_frames = 4
+active_frames = 2
+recovery_frames = 6
+cancel_frame = 8
+damage_multiplier = 0.35
+toughness_damage = 3
+hitbox_size = Vector2(78, 54)
+hitbox_offset = Vector2(48, 0)
+energy_gain = 4.0
+sp_gain = 1.0
+next_attack = &"light_2"
+
+[sub_resource type="Resource" id="AttackData_light_2"]
+script = ExtResource("2_attack")
+id = &"light_2"
+display_name = "轻击 2"
+animation = &"light_2"
+startup_frames = 3
+active_frames = 2
+recovery_frames = 7
+cancel_frame = 8
+damage_multiplier = 0.4
+toughness_damage = 3
+hitbox_size = Vector2(84, 54)
+hitbox_offset = Vector2(51, 0)
+energy_gain = 5.0
+sp_gain = 1.0
+next_attack = &"light_3"
+
+[sub_resource type="Resource" id="AttackData_light_3"]
+script = ExtResource("2_attack")
+id = &"light_3"
+display_name = "轻击 3"
+animation = &"light_3"
+startup_frames = 5
+active_frames = 3
+recovery_frames = 10
+cancel_frame = 13
+damage_multiplier = 0.65
+toughness_damage = 7
+hitbox_size = Vector2(102, 66)
+hitbox_offset = Vector2(60, 0)
+energy_gain = 8.0
+sp_gain = 2.0
+
+[sub_resource type="Resource" id="AttackData_heavy"]
+script = ExtResource("2_attack")
+id = &"heavy"
+display_name = "重击"
+animation = &"heavy"
+attack_kind = 1
+startup_frames = 9
+active_frames = 4
+recovery_frames = 14
+damage_multiplier = 1.1
+toughness_damage = 14
+hitbox_size = Vector2(114, 78)
+hitbox_offset = Vector2(66, 0)
+energy_gain = 10.0
+sp_gain = 3.0
+
+[sub_resource type="Resource" id="AttackData_air_attack"]
+script = ExtResource("2_attack")
+id = &"air_attack"
+display_name = "空中攻击"
+animation = &"air_attack"
+startup_frames = 4
+active_frames = 3
+recovery_frames = 8
+damage_multiplier = 0.45
+toughness_damage = 5
+hitbox_size = Vector2(84, 60)
+hitbox_offset = Vector2(48, 0)
+energy_gain = 4.0
+sp_gain = 1.0
+lunge_distance = 16.0
+attack_move_ratio = 0.3
+air_gravity_scale = 0.6
+hover_in_air = true
+
+[sub_resource type="Resource" id="AttackData_down_slam"]
+script = ExtResource("2_attack")
+id = &"down_slam"
+display_name = "下劈"
+animation = &"down_slam"
+attack_kind = 1
+startup_frames = 6
+active_frames = 5
+recovery_frames = 10
+damage_multiplier = 0.6
+toughness_damage = 9
+hitbox_size = Vector2(78, 72)
+hitbox_offset = Vector2(0, 54)
+energy_gain = 6.0
+sp_gain = 2.0
+attack_move_ratio = 0.3
+air_gravity_scale = 1.5
+slam_speed = 1400.0
+
+[sub_resource type="Resource" id="AttackData_dash_attack"]
+script = ExtResource("2_attack")
+id = &"dash_attack"
+display_name = "冲刺攻击"
+animation = &"dash_attack"
+startup_frames = 5
+active_frames = 3
+recovery_frames = 10
+damage_multiplier = 0.7
+toughness_damage = 5
+hitbox_size = Vector2(96, 60)
+hitbox_offset = Vector2(60, 0)
+hitstop = 0.08
+energy_gain = 5.0
+sp_gain = 1.0
+lunge_distance = 12.0
+attack_move_ratio = 0.0
+hover_in_air = true
+
+[resource]
+script = ExtResource("1_set")
+attacks = Array[ExtResource("2_attack")]([SubResource("AttackData_light_1"), SubResource("AttackData_light_2"), SubResource("AttackData_light_3"), SubResource("AttackData_heavy"), SubResource("AttackData_air_attack"), SubResource("AttackData_down_slam"), SubResource("AttackData_dash_attack")])

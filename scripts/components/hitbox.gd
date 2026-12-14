@@ -27,6 +27,9 @@ func activate(data: AttackData, facing: int, power: float) -> void:
 
 	var rect := _shape.shape as RectangleShape2D
 	if rect != null:
+		# sub_resource 在同场景多实例间共享，改尺寸前必须复制，避免互相污染。
+		rect = rect.duplicate() as RectangleShape2D
+		_shape.shape = rect
 		rect.size = data.hitbox_size
 	_shape.position = Vector2(data.hitbox_offset.x * facing, data.hitbox_offset.y)
 
@@ -64,6 +67,9 @@ func _physics_process(_delta: float) -> void:
 			"source": source,
 			"hitstop": _attack.hitstop,
 			"shake": _attack.shake_strength,
+			"stagger_frames": _attack.stagger_frames,
+			"knockback_px": _attack.knockback_px,
+			"hits_air": _attack.hits_air,
 		}
 		if hurtbox.receive_hit(info):
 			hit_confirmed.emit(hurtbox.get_parent(), info)

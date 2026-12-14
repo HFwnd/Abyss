@@ -1,0 +1,32 @@
+{
+	"projectiles": [
+		{
+			"id": "P01", "name": "骨箭", "source": "EM02",
+			"speed": 720, "width": 24, "height": 12, "lifetime": 2.5,
+			"pierce": false, "homing": false, "homing_deg_per_sec": 0,
+			"gravity": false, "despawn_on_hit": true, "offscreen_indicator": true,
+			"note": "直线飞行"
+		},
+		{
+			"id": "P02", "name": "尖啸波", "source": "EM03",
+			"speed": 520, "width": 160, "height": 120, "lifetime": 1,
+			"pierce": false, "homing": false, "homing_deg_per_sec": 0,
+			"gravity": false, "despawn_on_hit": true, "offscreen_indicator": false,
+			"note": "扇形扩散，近身可见"
+		},
+		{
+			"id": "P03", "name": "震地波", "source": "EM04",
+			"speed": 480, "width": 96, "height": 32, "lifetime": 1.2,
+			"pierce": false, "homing": false, "homing_deg_per_sec": 0,
+			"gravity": false, "despawn_on_hit": true, "offscreen_indicator": true,
+			"note": "贴地，可跳过"
+		},
+		{
+			"id": "P04", "name": "灵魂弹", "source": "EM06",
+			"speed": 260, "width": 32, "height": 32, "lifetime": 4,
+			"pierce": false, "homing": true, "homing_deg_per_sec": 90,
+			"gravity": false, "despawn_on_hit": true, "offscreen_indicator": true,
+			"note": "缓慢追踪玩家"
+		}
+	]
+}

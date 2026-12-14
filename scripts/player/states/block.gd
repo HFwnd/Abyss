@@ -4,6 +4,7 @@ extends State
 
 func enter(_msg := {}) -> void:
 	player.is_blocking = true
+	player.block_hold_time = 0.0
 	player.hurtbox.damage_reduction = 0.75
 	player.velocity.x = 0.0
 	player.play_anim(&"block", true)
@@ -17,6 +18,7 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	player.apply_gravity(delta)
+	player.block_hold_time += delta
 	player.velocity.x = move_toward(
 		player.velocity.x, 0.0, player.movement.deceleration * delta
 	)

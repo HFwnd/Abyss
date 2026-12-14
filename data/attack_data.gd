@@ -23,6 +23,18 @@ extends Resource
 @export var hitbox_offset := Vector2(64, 0)
 @export var hitstop := 0.06
 @export var shake_strength := 1.0
+## 命中回能（《主角数值》表；0 = 不回能）。
+@export var energy_gain := 0.0
+## 命中回复 SP（泠「攻击回能」解锁后，普攻每段按《能量与SP》表回 SP；0 = 不回）。
+@export var sp_gain := 0.0
+
+@export_group("受击透传（《设计文档》§8.7）")
+## 硬直帧数（敌人受击用）；随 info.stagger_frames 透传。
+@export var stagger_frames := 0
+## 击退距离（px）；随 info.knockback_px 透传。
+@export var knockback_px := 0
+## 能命中飞行单位（EM03）：false 时飞行敌人免疫该攻击。
+@export var hits_air := false
 
 @export_group("位移")
 @export var lunge_distance := 0.0

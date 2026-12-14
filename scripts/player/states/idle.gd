@@ -33,8 +33,9 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state(&"Skill", {"id": &"skill_1"})
 		return
 
-	if player.special_buffer > 0.0 and player.consume_special():
-		state_machine.change_state(&"Skill", {"id": &"charge_slash"})
+	if player.special_buffer > 0.0 and player.route_skill_available \
+			and player.consume_special():
+		state_machine.change_state(&"Skill", {"id": player.route_skill.id})
 		return
 
 	if player.heavy_buffer > 0.0 and player.consume_heavy():
@@ -42,7 +43,7 @@ func physics_update(delta: float) -> void:
 		return
 
 	if player.attack_buffer > 0.0 and player.consume_light():
-		state_machine.change_state(&"Attack", {"id": &"light_1"})
+		state_machine.change_state(&"Attack", {"id": player.next_light_id()})
 		return
 
 	if absf(player.input_axis()) > 0.01:

@@ -20,6 +20,8 @@ const ACTIONS := {
 	&"debug_collisions": [KEY_F2],
 	&"debug_invuln": [KEY_F3],
 	&"debug_kill": [KEY_F4],
+	&"debug_spawn": [KEY_F5],
+	&"debug_force_move": [KEY_F6],
 }
 
 const PAD_ACTIONS := {

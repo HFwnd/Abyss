@@ -64,10 +64,6 @@ position = Vector2(2140, 960)
 attack_kind = 2
 guard = 2
 
-[node name="Hound4" parent="Enemies" unique_id=1758048376 instance=ExtResource("3_hound")]
-position = Vector2(2640, 960)
-guard = 3
-
 [node name="CombatHUD" parent="." unique_id=1654766858 instance=ExtResource("6_hud")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=955202582]

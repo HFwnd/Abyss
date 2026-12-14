@@ -17,6 +17,7 @@ func physics_update(delta: float) -> void:
 	player.velocity = Vector2.ZERO
 	timer -= delta
 	if timer <= 0.0:
+		# 释放击飞为真实单位（子弹时间由积分边界统一缩放）。
 		player.velocity = Vector2(
 			direction * player.movement.grab_release_knockback.x,
 			player.movement.grab_release_knockback.y

@@ -19,6 +19,8 @@ func enter(_msg := {}) -> void:
 			state_machine.change_state(&"Idle")
 			return
 	timer = player.movement.dash_duration
+	# 子弹时间期间泠保持原本冲刺速度（不额外加速）；
+	# velocity 存真实单位（子弹时间由积分边界统一缩放，不再 ×time_comp）。
 	player.velocity = Vector2(player.facing * player.movement.dash_speed, 0.0)
 	player.play_anim(&"dash", true)
 

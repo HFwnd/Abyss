@@ -39,7 +39,8 @@ func run() -> void:
 	assert_eq(player.health.current_health, 100, "player_full_hp")
 
 	var hounds := get_tree().get_nodes_in_group(&"enemy")
-	assert_eq(hounds.size(), 4, "four_hounds")
+	# 房间预置 3 只猎犬；敌人组波次（A1-M1，max_enemies=4）会在首帧后补位到 4。
+	assert_true(hounds.size() >= 3 and hounds.size() <= 4, "preset_hounds_with_wave_fill")
 	if not hounds.is_empty():
 		hound = hounds[0] as Hound
 		assert_true(hound != null, "hound_exists")
@@ -251,7 +252,8 @@ func _test_ling_bullet_time() -> void:
 	await get_tree().process_frame
 	assert_true(Engine.time_scale < 0.2, "bullet_time_scale")
 
-	await get_tree().create_timer(1.2, true, false, true).timeout
+	# 泠子弹时间 2.0s 真实时长（HitFeedback 计时 ignore_time_scale）。
+	await get_tree().create_timer(2.3, true, false, true).timeout
 	assert_true(is_equal_approx(Engine.time_scale, 1.0), "bullet_time_restores")
 	Engine.time_scale = 1.0
 	GameState.current_character = &"ch01_fu"
@@ -403,10 +405,15 @@ func _test_combat_hud() -> void:
 		hud.vertical_bar.fill_color.is_equal_approx(CombatHUD.ENERGY_COLOR),
 		"hud_ling_energy_color"
 	)
-	assert_true(hud.vertical_bar.visible, "hud_ling_energy_visible")
+	# v0.64 能量解锁制：泠能量条默认隐藏，解锁 energy_bar 后显示并跟随数值。
 	player.energy = 35.0
 	await _wait_physics(3)
+	assert_true(not hud.vertical_bar.visible, "hud_ling_energy_hidden_locked")
+	player.unlock_ability(&"energy_bar")
+	await _wait_physics(3)
+	assert_true(hud.vertical_bar.visible, "hud_ling_energy_visible_unlocked")
 	assert_true(is_equal_approx(hud.vertical_bar.current_value, 35.0), "hud_energy_updates")
+	player.unlocked_abilities.clear()
 
 	GameState.current_character = &"ch01_fu"
 	await _wait_physics(3)
@@ -538,8 +545,8 @@ func _test_attack_hits_hound() -> void:
 	await _wait_physics(5)
 	hound.health.current_health = hound.health.max_health
 	hound.health.invulnerable = false
-	hound.state = Hound.AI.PATROL
-	hound.state_timer = 0.0
+	hound.state = EnemyBase.AIState.PATROL
+	hound.move_timer = 0.0
 	hound.hurtbox.enabled = true
 	hound.set_physics_process(false)
 	hound.global_position = player.global_position + Vector2(40, 0)
@@ -719,8 +726,8 @@ func _set_skill_target(x: float) -> void:
 	hound.global_position = Vector2(x, 960)
 	hound.health.current_health = hound.health.max_health
 	hound.health.invulnerable = false
-	hound.state = Hound.AI.PATROL
-	hound.state_timer = 0.0
+	hound.state = EnemyBase.AIState.PATROL
+	hound.move_timer = 0.0
 	hound.hurtbox.enabled = true
 	hound.set_physics_process(false)
 	hound.sprite.modulate = Color.WHITE
@@ -838,8 +845,8 @@ func _test_mp_regen() -> void:
 func _hit_hound(target: Hound, kind: int, amount := 8) -> bool:
 	target.health.current_health = target.health.max_health
 	target.health.invulnerable = false
-	target.state = Hound.AI.PATROL
-	target.state_timer = 0.0
+	target.state = EnemyBase.AIState.PATROL
+	target.move_timer = 0.0
 	target.hurtbox.enabled = true
 	var applied := target.hurtbox.receive_hit({
 		"amount": amount,
@@ -860,22 +867,22 @@ func _test_guard_categories() -> void:
 
 	target.hurtbox.guard = CombatTypes.HurtGuard.NORMAL
 	_hit_hound(target, CombatTypes.AttackKind.LIGHT)
-	assert_eq(target.state, Hound.AI.HURT, "guard_normal_light_staggers")
+	assert_eq(target.state, EnemyBase.AIState.HURT, "guard_normal_light_staggers")
 	assert_eq(target.health.current_health, target.health.max_health - 8, "guard_normal_light_damage")
 
 	target.hurtbox.guard = CombatTypes.HurtGuard.HARD
 	_hit_hound(target, CombatTypes.AttackKind.LIGHT)
-	assert_eq(target.state, Hound.AI.PATROL, "guard_hard_light_no_stagger")
+	assert_eq(target.state, EnemyBase.AIState.PATROL, "guard_hard_light_no_stagger")
 	assert_eq(target.health.current_health, target.health.max_health - 8, "guard_hard_light_damage")
 
 	_hit_hound(target, CombatTypes.AttackKind.HEAVY)
-	assert_eq(target.state, Hound.AI.HURT, "guard_hard_heavy_staggers")
+	assert_eq(target.state, EnemyBase.AIState.HURT, "guard_hard_heavy_staggers")
 
 	target.hurtbox.guard = CombatTypes.HurtGuard.ARMOR
 	_hit_hound(target, CombatTypes.AttackKind.LIGHT)
-	assert_eq(target.state, Hound.AI.PATROL, "guard_armor_light_no_stagger")
+	assert_eq(target.state, EnemyBase.AIState.PATROL, "guard_armor_light_no_stagger")
 	_hit_hound(target, CombatTypes.AttackKind.HEAVY)
-	assert_eq(target.state, Hound.AI.PATROL, "guard_armor_heavy_no_stagger")
+	assert_eq(target.state, EnemyBase.AIState.PATROL, "guard_armor_heavy_no_stagger")
 
 	target.hurtbox.guard = CombatTypes.HurtGuard.INVINCIBLE
 	var applied := _hit_hound(target, CombatTypes.AttackKind.HEAVY)
@@ -996,8 +1003,8 @@ func _test_down_slam_landing_damage() -> void:
 	hound.global_position = Vector2(600, 960)
 	hound.health.current_health = hound.health.max_health
 	hound.health.invulnerable = false
-	hound.state = Hound.AI.PATROL
-	hound.state_timer = 0.0
+	hound.state = EnemyBase.AIState.PATROL
+	hound.move_timer = 0.0
 	hound.hurtbox.enabled = true
 	hound.set_physics_process(false)
 
@@ -1089,7 +1096,7 @@ func _test_enemy_death_launch() -> void:
 		return
 	hound.set_physics_process(true)
 	hound.global_position = Vector2(800, 960)
-	hound.state = Hound.AI.PATROL
+	hound.state = EnemyBase.AIState.PATROL
 	hound.tier = Hound.Tier.NORMAL
 	hound.health.current_health = 5
 	hound.health.invulnerable = false
@@ -1103,7 +1110,7 @@ func _test_enemy_death_launch() -> void:
 	})
 	assert_true(hit, "enemy_lethal_hit_applied")
 	await _wait_physics(1)
-	assert_eq(hound.state, Hound.AI.DEAD, "enemy_state_dead")
+	assert_eq(hound.state, EnemyBase.AIState.DEAD, "enemy_state_dead")
 	assert_true(hound.velocity.y < 0.0, "enemy_death_launch")
 	assert_true(is_equal_approx(Engine.time_scale, 1.0), "enemy_death_no_slowmo")
 	assert_true(
@@ -1124,7 +1131,7 @@ func _test_elite_death_animation() -> void:
 	elite.set_physics_process(true)
 	elite.tier = Hound.Tier.ELITE
 	elite.global_position = Vector2(1000, 960)
-	elite.state = Hound.AI.PATROL
+	elite.state = EnemyBase.AIState.PATROL
 	elite.health.current_health = 5
 	elite.health.invulnerable = false
 	await _wait_physics(2)
@@ -1135,11 +1142,14 @@ func _test_elite_death_animation() -> void:
 		"from_position": elite.global_position + Vector2(30, 0),
 	})
 	await _wait_physics(1)
-	assert_eq(elite.state, Hound.AI.DEAD, "elite_state_dead")
+	assert_eq(elite.state, EnemyBase.AIState.DEAD, "elite_state_dead")
 	assert_true(absf(elite.velocity.x) < 1.0, "elite_no_launch")
 
 
 func _test_death() -> void:
+	# M1-2：UIDirector 触发流只对流程宿主场景放行——死亡结算弹层走真实流程，
+	# 测试根临时挂组（结束移除），防护不误伤其他测试的 player_died 信号。
+	get_tree().current_scene.add_to_group(&"run_flow_host")
 	player.global_position = Vector2(600, 960)
 	player.velocity = Vector2.ZERO
 	player.invuln_timer = 0.0
@@ -1166,10 +1176,18 @@ func _test_death() -> void:
 		"player_final_damage_number"
 	)
 
+	# M1：慢镜头结束 0.6 s 后弹出死亡结算，结算期间 time_scale = 0（§14.12）。
+	# 轮询等待结算弹出（上限 3 s），避免落在恢复与弹窗之间出现竞态。
 	await get_tree().create_timer(2.0, true, false, true).timeout
-	assert_true(is_equal_approx(Engine.time_scale, 1.0), "player_death_slowmo_ends_on_land")
+	var settle := 0.0
+	while Engine.time_scale >= 0.5 and settle < 3.0:
+		await get_tree().create_timer(0.1, true, false, true).timeout
+		settle += 0.1
 	assert_true(player.is_on_floor(), "player_body_landed")
+	assert_true(Engine.time_scale < 0.5, "player_death_summary_pauses")
+	assert_true(not GameState.death_info.is_empty(), "player_death_info_recorded")
 	Engine.time_scale = 1.0
+	get_tree().current_scene.remove_from_group(&"run_flow_host")
 
 
 func _wait_physics(count: int) -> void:

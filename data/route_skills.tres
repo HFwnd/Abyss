@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="SkillSet" format=3]
+
+[ext_resource type="Script" path="res://data/skill_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://data/skill_data.gd" id="2_skill"]
+
+[sub_resource type="Resource" id="SkillData_throwing_sword"]
+script = ExtResource("2_skill")
+id = &"throwing_sword"
+display_name = "投剑突刺"
+animation = &"skill_1"
+mp_cost = 0
+energy_cost = 30
+energy_refund_on_miss = 15.0
+followup_id = &"sword_thrust"
+startup_frames = 8
+active_frames = 3
+recovery_frames = 10
+damage_multiplier = 1.0
+toughness_damage = 10
+hitbox_size = Vector2(80, 64)
+hitbox_offset = Vector2(64, 0)
+
+[sub_resource type="Resource" id="SkillData_sword_thrust"]
+script = ExtResource("2_skill")
+id = &"sword_thrust"
+display_name = "突刺"
+animation = &"dash_attack"
+mp_cost = 0
+startup_frames = 6
+active_frames = 3
+recovery_frames = 12
+damage_multiplier = 2.0
+toughness_damage = 30
+hitbox_size = Vector2(112, 80)
+hitbox_offset = Vector2(72, 0)
+lunge_distance = 40.0
+
+[resource]
+script = ExtResource("1_set")
+skills = Array[ExtResource("2_skill")]([SubResource("SkillData_throwing_sword"), SubResource("SkillData_sword_thrust")])

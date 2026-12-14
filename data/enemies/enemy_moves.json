@@ -1,0 +1,112 @@
+{
+	"moves": [
+		{
+			"id": "EM01-A1", "enemy_id": "EM01", "enemy_name": "深渊猎犬", "move_name": "撕咬突进",
+			"type": "近战", "element": "物理",
+			"startup_frames": 21, "active_frames": 10, "recovery_frames": 26,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.0, "stagger_frames": 18, "knockback_px": 160,
+			"cooldown": 2.2, "weight": 70, "note": "接触判定；可跳跃或冲刺穿过",
+			"hitbox": {"width": 120, "height": 80, "offset_front": 60, "lunge_distance": 120, "attack_move_ratio": 90, "projectile_id": ""}
+		},
+		{
+			"id": "EM01-A2", "enemy_id": "EM01", "enemy_name": "深渊猎犬", "move_name": "扑击",
+			"type": "近战", "element": "物理",
+			"startup_frames": 30, "active_frames": 12, "recovery_frames": 34,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.3, "stagger_frames": 22, "knockback_px": 220,
+			"cooldown": 6, "weight": 30, "note": "中距离起手，前摇更长",
+			"hitbox": {"width": 110, "height": 90, "offset_front": 70, "lunge_distance": 170, "attack_move_ratio": 70, "projectile_id": ""}
+		},
+		{
+			"id": "EM02-A1", "enemy_id": "EM02", "enemy_name": "骨弓手", "move_name": "骨箭",
+			"type": "投射", "element": "物理",
+			"startup_frames": 30, "active_frames": 3, "recovery_frames": 24,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.0, "stagger_frames": 14, "knockback_px": 80,
+			"cooldown": 1.8, "weight": 70, "note": "发射 P01",
+			"hitbox": {"width": 24, "height": 12, "offset_front": 24, "lunge_distance": 0, "attack_move_ratio": 0, "projectile_id": "P01"}
+		},
+		{
+			"id": "EM02-A2", "enemy_id": "EM02", "enemy_name": "骨弓手", "move_name": "三连射",
+			"type": "投射", "element": "物理",
+			"startup_frames": 36, "active_frames": 3, "recovery_frames": 30,
+			"hit_count": 3, "hit_interval_frames": 8,
+			"damage_multiplier": 0.6, "stagger_frames": 10, "knockback_px": 50,
+			"cooldown": 6, "weight": 30, "note": "每段独立命中；发射 P01",
+			"hitbox": {"width": 24, "height": 12, "offset_front": 24, "lunge_distance": 0, "attack_move_ratio": 0, "projectile_id": "P01"}
+		},
+		{
+			"id": "EM03-A1", "enemy_id": "EM03", "enemy_name": "噬魂蝠", "move_name": "俯冲",
+			"type": "近战", "element": "物理",
+			"startup_frames": 18, "active_frames": 7, "recovery_frames": 20,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.0, "stagger_frames": 18, "knockback_px": 140,
+			"cooldown": 1.5, "weight": 60, "note": "空中单位",
+			"hitbox": {"width": 100, "height": 70, "offset_front": 50, "lunge_distance": 260, "attack_move_ratio": 100, "projectile_id": ""}
+		},
+		{
+			"id": "EM03-A2", "enemy_id": "EM03", "enemy_name": "噬魂蝠", "move_name": "尖啸",
+			"type": "投射", "element": "法术",
+			"startup_frames": 24, "active_frames": 4, "recovery_frames": 26,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 0.8, "stagger_frames": 12, "knockback_px": 60,
+			"cooldown": 5, "weight": 40, "note": "发射 P02，扇形扩散",
+			"hitbox": {"width": 160, "height": 120, "offset_front": 80, "lunge_distance": 0, "attack_move_ratio": 0, "projectile_id": "P02"}
+		},
+		{
+			"id": "EM04-A1", "enemy_id": "EM04", "enemy_name": "铁壳守卫", "move_name": "盾撞",
+			"type": "近战", "element": "物理",
+			"startup_frames": 24, "active_frames": 6, "recovery_frames": 26,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.0, "stagger_frames": 20, "knockback_px": 220,
+			"cooldown": 2, "weight": 60, "note": "正面受击减伤 50%，破韧或背击不受减免",
+			"hitbox": {"width": 120, "height": 100, "offset_front": 70, "lunge_distance": 180, "attack_move_ratio": 80, "projectile_id": ""}
+		},
+		{
+			"id": "EM04-A2", "enemy_id": "EM04", "enemy_name": "铁壳守卫", "move_name": "重砸",
+			"type": "近战", "element": "物理",
+			"startup_frames": 30, "active_frames": 5, "recovery_frames": 32,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.4, "stagger_frames": 28, "knockback_px": 280,
+			"cooldown": 5, "weight": 40, "note": "生成 P03 震波",
+			"hitbox": {"width": 180, "height": 120, "offset_front": 80, "lunge_distance": 60, "attack_move_ratio": 40, "projectile_id": "P03"}
+		},
+		{
+			"id": "EM05-A1", "enemy_id": "EM05", "enemy_name": "腐爆虫", "move_name": "冲撞",
+			"type": "近战", "element": "物理",
+			"startup_frames": 18, "active_frames": 5, "recovery_frames": 16,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 0.6, "stagger_frames": 14, "knockback_px": 120,
+			"cooldown": 2, "weight": 80, "note": "低伤害，用于贴脸",
+			"hitbox": {"width": 90, "height": 60, "offset_front": 50, "lunge_distance": 200, "attack_move_ratio": 120, "projectile_id": ""}
+		},
+		{
+			"id": "EM05-A2", "enemy_id": "EM05", "enemy_name": "腐爆虫", "move_name": "自爆",
+			"type": "爆发", "element": "物理",
+			"startup_frames": 36, "active_frames": 4, "recovery_frames": 0,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 2.0, "stagger_frames": 30, "knockback_px": 300,
+			"cooldown": 0, "weight": 20, "note": "自毁；范围判定 280×280，可用击杀打断",
+			"hitbox": {"width": 280, "height": 280, "offset_front": 0, "lunge_distance": 0, "attack_move_ratio": 0, "projectile_id": ""}
+		},
+		{
+			"id": "EM06-A1", "enemy_id": "EM06", "enemy_name": "缚魂祭司", "move_name": "灵魂弹",
+			"type": "投射", "element": "法术",
+			"startup_frames": 36, "active_frames": 3, "recovery_frames": 24,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 1.0, "stagger_frames": 14, "knockback_px": 70,
+			"cooldown": 3, "weight": 70, "note": "发射 P04，缓慢追踪",
+			"hitbox": {"width": 32, "height": 32, "offset_front": 32, "lunge_distance": 0, "attack_move_ratio": 0, "projectile_id": "P04"}
+		},
+		{
+			"id": "EM06-A2", "enemy_id": "EM06", "enemy_name": "缚魂祭司", "move_name": "召唤亡魂",
+			"type": "召唤", "element": "—",
+			"startup_frames": 48, "active_frames": 0, "recovery_frames": 30,
+			"hit_count": 1, "hit_interval_frames": 0,
+			"damage_multiplier": 0.0, "stagger_frames": 0, "knockback_px": 0,
+			"cooldown": 8, "weight": 30, "note": "召唤 2 只 EM03；场上上限 2，满上限时改用灵魂弹",
+			"hitbox": {"width": 0, "height": 0, "offset_front": 0, "lunge_distance": 0, "attack_move_ratio": 0, "projectile_id": ""}
+		}
+	]
+}

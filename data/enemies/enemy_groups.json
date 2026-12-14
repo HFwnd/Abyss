@@ -1,0 +1,103 @@
+{
+	"groups": [
+		{
+			"id": "A1-S1", "act": "Act1", "tier": "S", "total": 3, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM01", "count": 3}]
+			]
+		},
+		{
+			"id": "A1-M1", "act": "Act1", "tier": "M", "total": 5, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM01", "count": 3}],
+				[{"enemy_id": "EM02", "count": 2}]
+			]
+		},
+		{
+			"id": "A1-M2", "act": "Act1", "tier": "M", "total": 5, "weight": 0.8, "note": "自爆变体",
+			"waves": [
+				[{"enemy_id": "EM01", "count": 2}, {"enemy_id": "EM05", "count": 1}],
+				[{"enemy_id": "EM02", "count": 2}]
+			]
+		},
+		{
+			"id": "A1-T1", "act": "Act1", "tier": "T", "total": 4, "weight": 1, "note": "上下分层",
+			"waves": [
+				[{"enemy_id": "EM02", "count": 2}, {"enemy_id": "EM01", "count": 2}]
+			]
+		},
+		{
+			"id": "A1-L1", "act": "Act1", "tier": "L", "total": 5, "weight": 1, "note": "含 1 精英",
+			"waves": [
+				[{"enemy_id": "EM01", "count": 1, "elite": true}],
+				[{"enemy_id": "EM01", "count": 2}, {"enemy_id": "EM02", "count": 2}]
+			]
+		},
+		{
+			"id": "A2-S1", "act": "Act2", "tier": "S", "total": 4, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM03", "count": 2}, {"enemy_id": "EM01", "count": 2}]
+			]
+		},
+		{
+			"id": "A2-M1", "act": "Act2", "tier": "M", "total": 7, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM03", "count": 2}, {"enemy_id": "EM01", "count": 2}],
+				[{"enemy_id": "EM02", "count": 2}, {"enemy_id": "EM04", "count": 1}]
+			]
+		},
+		{
+			"id": "A2-M2", "act": "Act2", "tier": "M", "total": 7, "weight": 0.8, "note": "",
+			"waves": [
+				[{"enemy_id": "EM04", "count": 1}, {"enemy_id": "EM02", "count": 2}],
+				[{"enemy_id": "EM03", "count": 3}, {"enemy_id": "EM01", "count": 1}]
+			]
+		},
+		{
+			"id": "A2-T1", "act": "Act2", "tier": "T", "total": 6, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM03", "count": 2}, {"enemy_id": "EM02", "count": 2}, {"enemy_id": "EM04", "count": 2}]
+			]
+		},
+		{
+			"id": "A2-L1", "act": "Act2", "tier": "L", "total": 7, "weight": 1, "note": "含 1 精英",
+			"waves": [
+				[{"enemy_id": "EM04", "count": 1, "elite": true}],
+				[{"enemy_id": "EM04", "count": 2}, {"enemy_id": "EM03", "count": 2}, {"enemy_id": "EM01", "count": 2}]
+			]
+		},
+		{
+			"id": "A3-S1", "act": "Act3", "tier": "S", "total": 5, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM06", "count": 1}, {"enemy_id": "EM04", "count": 2}, {"enemy_id": "EM03", "count": 2}]
+			]
+		},
+		{
+			"id": "A3-M1", "act": "Act3", "tier": "M", "total": 8, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM06", "count": 1}, {"enemy_id": "EM04", "count": 2}, {"enemy_id": "EM02", "count": 2}],
+				[{"enemy_id": "EM03", "count": 3}]
+			]
+		},
+		{
+			"id": "A3-M2", "act": "Act3", "tier": "M", "total": 8, "weight": 0.8, "note": "",
+			"waves": [
+				[{"enemy_id": "EM04", "count": 3}, {"enemy_id": "EM03", "count": 2}],
+				[{"enemy_id": "EM06", "count": 1}, {"enemy_id": "EM02", "count": 2}, {"enemy_id": "EM01", "count": 1}]
+			]
+		},
+		{
+			"id": "A3-T1", "act": "Act3", "tier": "T", "total": 7, "weight": 1, "note": "",
+			"waves": [
+				[{"enemy_id": "EM06", "count": 1}, {"enemy_id": "EM04", "count": 3}, {"enemy_id": "EM03", "count": 3}]
+			]
+		},
+		{
+			"id": "A3-L1", "act": "Act3", "tier": "L", "total": 9, "weight": 1, "note": "含 1 精英",
+			"waves": [
+				[{"enemy_id": "EM06", "count": 1, "elite": true}],
+				[{"enemy_id": "EM04", "count": 3}, {"enemy_id": "EM03", "count": 3}, {"enemy_id": "EM02", "count": 2}]
+			]
+		}
+	]
+}
