@@ -1,12 +1,12 @@
 {
   "character": "em01_hound",
-  "display_name": "深渊猎犬（M0：ComfyUI AI v01）",
+  "display_name": "深渊猎犬（M1 正式版 v3：B+ 链全量重制）",
   "canvas": [
     192,
     192
   ],
   "feet_y": 181,
-  "source": "ComfyUI waiIllustriousSDXL_v170, art_source/derived/comfy_m0",
+  "source": "ComfyUI waiIllustriousSDXL_v170; B+ 链（tools/monster_full_rerun.py）：768 整数 4×（anchor f 见 _review/m1_full_rerun/<mid>_anchor/anchor_meta.json）img2img steps30 cfg6.5 dpmpp_2m/karras + key_cc_halo(absorb=140) + 现役验收板 P[mid] budget remap + 白灰边缘压深(8440fc6f rev2) + 1px 描边 #1A1A20（em03 无描边）+ 贴地色块清除六规则(34d58192) + 2026-12-08 shadow-strip；seed 固定逐帧记录（gen_log.json）；2026-12-14 全量重跑批（开工声明 39040a9a，EM04 先行复核 c4fcb309）",
   "placeholder": false,
   "animations": {
     "idle": {
@@ -20,14 +20,21 @@
       "fps": 12,
       "loop": true,
       "files": [
-        "em01_hound_move_01.png"
+        "em01_hound_move_01.png",
+        "em01_hound_move_02.png",
+        "em01_hound_move_03.png",
+        "em01_hound_move_04.png",
+        "em01_hound_move_05.png",
+        "em01_hound_move_06.png"
       ]
     },
     "telegraph": {
       "fps": 10,
       "loop": false,
       "files": [
-        "em01_hound_telegraph_01.png"
+        "em01_hound_telegraph_01.png",
+        "em01_hound_telegraph_02.png",
+        "em01_hound_telegraph_03.png"
       ]
     },
     "attack": {
@@ -52,6 +59,6 @@
       ]
     }
   },
-  "note": "M0: 每个动作仅 1 帧 ComfyUI AI v01；skeleton 占位帧已清理，待补 move/attack 循环帧。",
+  "note": "M1 v3：B+ 链全量重制（em01 另含 hurt/death 补帧替换 M0 蓝身旧帧）；旧版整目录备份 assets/enemies/_review/m1_full_rerun/prod_backup/。",
   "ai_generated": true
 }
