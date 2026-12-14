@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the animation map for ch01_fei / ch02_ling from the cropped Shaia set.
+"""Build the animation map for ch01_fu / ch02_ling from the cropped Shaia set.
 
 Run from the project root:
     python tools/build_anim_map.py
@@ -86,8 +86,8 @@ CORE = {
     "block": anim(BLOCK, 8, True),
 }
 
-FEI = dict(CORE)
-FEI.update(
+FU = dict(CORE)
+FU.update(
     {
         "heavy": anim(HEAVY, 12),
         "charge_slash": anim(CIRCLE_SLASH, 14),
@@ -99,7 +99,7 @@ FEI.update(
         "ultimate_enhanced": anim(ULTIMATE, 8, False, "演出层单独做，帧只做身体"),
     }
 )
-FEI_MISSING = [
+FU_MISSING = [
     "down_slam",
     "block_counter",
     "perfect_block_counter",
@@ -135,11 +135,11 @@ data = {
     "source_set": "Ruin Runners Shaia (picopico256), cropped 192x192",
     "canvas": CANVAS,
     "characters": {
-        "ch01_fei": {
+        "ch01_fu": {
             "display_name": "绋",
             "weapon": "greatsword + block",
-            "animations": FEI,
-            "missing": FEI_MISSING,
+            "animations": FU,
+            "missing": FU_MISSING,
         },
         "ch02_ling": {
             "display_name": "泠",

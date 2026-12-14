@@ -13,14 +13,14 @@
 
 用法（从项目根运行）：
   python tools/build_2px_keyframe.py \
-      art_source/concept/final/ch01_fei_concept_side_256.png \
-      art_source/concept/final/keyframes/ch01_fei_idle_side_256.png \
+      art_source/concept/final/ch01_fu_concept_side_256.png \
+      art_source/concept/final/keyframes/ch01_fu_idle_side_256.png \
       --head-box 108,44,170,100
 
   # 游戏内尺度：总高 128 px
   python tools/build_2px_keyframe.py \
-      art_source/concept/final/ch01_fei_concept_side_256.png \
-      art_source/concept/final/keyframes/ch01_fei_idle_ingame_256.png \
+      art_source/concept/final/ch01_fu_concept_side_256.png \
+      art_source/concept/final/keyframes/ch01_fu_idle_ingame_256.png \
       --head-box 108,44,170,100 --target-height 128
 """
 from __future__ import annotations

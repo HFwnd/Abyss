@@ -8,8 +8,8 @@
 
 用法（从项目根运行）：
   python tools/build_direct_keyframe.py \
-      art_source/concept/final/ch01_fei_concept_side_refined_256.png \
-      art_source/concept/final/keyframes/ch01_fei_idle_direct_256.png \
+      art_source/concept/final/ch01_fu_concept_side_refined_256.png \
+      art_source/concept/final/keyframes/ch01_fu_idle_direct_256.png \
       --target-height 128 --resample nearest
 """
 from __future__ import annotations

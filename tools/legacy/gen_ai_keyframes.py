@@ -20,7 +20,7 @@
 
 用法：
   python tools/gen_ai_keyframes.py                 # 全 12 帧
-  python tools/gen_ai_keyframes.py ch01_fei_idle_01
+  python tools/gen_ai_keyframes.py ch01_fu_idle_01
   python tools/gen_ai_keyframes.py --colors 44 --dilate 14
 """
 from __future__ import annotations
@@ -61,7 +61,7 @@ _NEG_COMMON = [
 
 # 分两遍：armor 只动服装，weapon 只动武器（docs §3.3）
 PROMPTS = {
-    "fei": {
+    "fu": {
         "armor": {
             "pos": ", ".join([
                 "pixel art game sprite, full-body female warrior, side view facing right",
@@ -159,12 +159,12 @@ PROMPTS = {
 #   own  = 只走武器遍，直接用它自己的 full 遮罩
 #   armor_only = 只走护甲遍（hurt 帧，manifest 明确「遮罩 armor、提示词组 F-BODY」）
 FRAMES = [
-    ("ch01_fei_idle_01", "fei", "sprites_common/common_00_idle_stand_A01.png", "body"),
-    ("ch01_fei_run_01", "fei", "sprites_common/common_12_run01.png", "body"),
-    ("ch01_fei_light_1_03", "fei", "sprites_attack/attack_01_cobination0103.png", "body"),
-    ("ch01_fei_light_3_04", "fei", "sprites_attack/attack_03_cobination0304.png", "body"),
-    ("ch01_fei_hurt_01", "fei", "sprites_damage/damage_01_damage_head.png", "armor_only"),
-    ("ch01_fei_block_01", "fei", "sprites_common/common_31_guard_stand01.png", "body"),
+    ("ch01_fu_idle_01", "fu", "sprites_common/common_00_idle_stand_A01.png", "body"),
+    ("ch01_fu_run_01", "fu", "sprites_common/common_12_run01.png", "body"),
+    ("ch01_fu_light_1_03", "fu", "sprites_attack/attack_01_cobination0103.png", "body"),
+    ("ch01_fu_light_3_04", "fu", "sprites_attack/attack_03_cobination0304.png", "body"),
+    ("ch01_fu_hurt_01", "fu", "sprites_damage/damage_01_damage_head.png", "armor_only"),
+    ("ch01_fu_block_01", "fu", "sprites_common/common_31_guard_stand01.png", "body"),
     ("ch02_ling_idle_01", "ling", "sprites_common/common_00_idle_stand_A01.png", "body"),
     ("ch02_ling_run_01", "ling", "sprites_common/common_12_run01.png", "body"),
     ("ch02_ling_light_1_03", "ling", "sprites_attack/attack_01_cobination0103.png", "body"),

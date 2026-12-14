@@ -39,14 +39,14 @@ BASE_NEGATIVE = (
 )
 
 CHARACTERS = {
-    "fei": {
+    "fu": {
         "label": "绋",
-        "sprite": "ch01_fei_idle_01_src_384.png",
-        "mask": "ch01_fei_idle_01_mask_armor.png",
+        "sprite": "ch01_fu_idle_01_src_384.png",
+        "mask": "ch01_fu_idle_01_mask_armor.png",
         "outfit": "dark fantasy blackened steel plate armor, short crimson front tabard, red cloth upper sleeves, compact shoulder line, leather straps, worn metal highlights, no oversized pauldrons, no cape",
         "weapon": "one massive two-handed greatsword",
         "palette": "deep crimson, charcoal black, cold steel grey, warm skin tone",
-        "prefix": "ai_rework/ch01_fei_idle",
+        "prefix": "ai_rework/ch01_fu_idle",
     },
     "ling": {
         "label": "泠",

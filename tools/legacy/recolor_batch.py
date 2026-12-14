@@ -7,7 +7,7 @@
 
 用法（Abyss 项目根）：
     python tools/recolor_batch.py            # 全部 12 帧
-    python tools/recolor_batch.py fei        # 只绋的 6 帧
+    python tools/recolor_batch.py fu        # 只绋的 6 帧
     python tools/recolor_batch.py ling --darken 0.55
 """
 
@@ -37,7 +37,7 @@ def _mask_192(target: str) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("who", nargs="?", default="all", choices=["all", "fei", "ling"])
+    ap.add_argument("who", nargs="?", default="all", choices=["all", "fu", "ling"])
     ap.add_argument("--darken", type=float, default=0.62)
     ap.add_argument("--colors", type=int, default=32)
     a = ap.parse_args()

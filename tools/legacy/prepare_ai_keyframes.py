@@ -40,7 +40,7 @@ NEUTRAL_GRAY = (127, 127, 127)
 
 # 自动检测头部会被长发/武器干扰的帧，直接给椭圆参数 (cx, cy, rx, ry)。
 HEAD_OVERRIDES = {
-    "ch01_fei_hurt_01": (150, 160, 50, 44),
+    "ch01_fu_hurt_01": (150, 160, 50, 44),
     "ch02_ling_sword_throw_05": (270, 292, 62, 58),
 }
 
@@ -196,7 +196,7 @@ def main() -> None:
         "",
         "## ComfyUI 使用",
         "",
-        "1. 打开 `AI改造_局部重绘_fei.json` 或 `AI改造_局部重绘_ling.json`。",
+        "1. 打开 `AI改造_局部重绘_fu.json` 或 `AI改造_局部重绘_ling.json`。",
         "2. 原始帧 LoadImage 选 `src_384/*_src_384.png`，遮罩 LoadImage 选同名 "
         "`src_masks/*_mask_armor.png`。",
         "3. 想精确控制时，把遮罩 PNG 放进 Aseprite/Photoshop 修改，白=重绘、黑=保留；"
